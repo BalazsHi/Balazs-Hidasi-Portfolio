@@ -442,6 +442,44 @@
             margin-top: 2px; /* Slight bump to align with first line of text */
             flex-shrink: 0; /* Prevents the icon from squeezing on smaller screens */
         }
+
+        /* Featured app link under the page title */
+        .featured-app {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 24px;
+            grid-column: 1 / -1;
+            padding: 1rem 1.5rem;
+            background-color: var(--light-blue);
+            border: 1px solid #BEE3F8;
+            border-radius: 12px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: border-color 0.2s ease;
+        }
+        .featured-app:hover, .featured-app:focus-visible {
+            border-color: var(--primary-blue);
+        }
+        .featured-app strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--primary-blue);
+        }
+        .featured-app .featured-text {
+            flex: 1 1 260px;
+            font-size: 0.92rem;
+        }
+        .featured-app .featured-action {
+            padding: 8px 18px;
+            background-color: var(--primary-blue);
+            border-radius: 6px;
+            color: #FFFFFF;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>
@@ -452,6 +490,13 @@
     </header>
 
     <div class="grid-container">
+        <a class="featured-app" href="learn-ai/">
+            <span class="featured-text">
+                <strong>Learn AI three ways</strong>
+                My free interactive app: start from everyday problems, see how the models work, or fix an AI system that is going wrong.
+            </span>
+            <span class="featured-action">Open the app</span>
+        </a>
         
         <div class="grid-section" style="display: contents;">
             <div class="tile photo-tile desk-span-1">
