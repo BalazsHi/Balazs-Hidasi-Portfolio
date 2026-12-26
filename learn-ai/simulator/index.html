@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI incident simulator</title>
+<meta name="claude:search" content="A flight-simulator style game for learning why AI systems fail in production. 25 incidents in five sections, one for each topic: how models work, training and improving models, building with AI, trust and safety, AI and society. The learner reads instruments, commits to a diagnosis, applies fixes and reruns the system. Dark cockpit strip with dials, teal and amber.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6efe9);--soft:light-dark(#4a5a63,#9fb2b8);
+--teal:light-dark(#0b6a73,#5ccbd1);--amber:light-dark(#a85a06,#f2a541);--card:light-dark(#ffffff,#17343f);
+--line:light-dark(#13242e2e,#ffffff2e);--sea:light-dark(#d9ebee,#0f2a33);--glow:light-dark(#ffe3ad,#5d3c0c);--ong:light-dark(#fff,#0d1c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #f2a541;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1320px;margin:auto;padding-inline:clamp(16px,2.5vw,36px)}
+.cock{background:#0c1d26;color:#eef4f1;padding-block:24px 26px}
+#brief .where{font-size:14px;opacity:.75;margin:0 0 6px}
+header{background:#13242e;color:#fbfbf2;padding:8px 20px;display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap}
+header h1{font-size:19px;font-weight:800;line-height:1.2}
+#secs,#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+#secs button{flex:none;background:none;border:1px solid #ffffff40;border-radius:999px;padding:6px 14px;min-height:44px;color:#fbfbf2;font-size:14px}
+#secs .on{background:#fbfbf2;color:#13242e;font-weight:600}#secs small{opacity:.65;font-size:12px;margin-left:6px}
+#topbar{background:#1d3543;padding:3px 20px}
+#tabs button{flex:none;background:none;border:0;border-radius:8px;padding:5px 12px;min-height:44px;color:#d7e4e8;font-size:15px}
+#tabs button:hover{background:#ffffff14}#tabs .on{background:#ffffff26;color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #f2a541}
+#tabs i{font-style:normal;opacity:.6;font-size:12px;margin-right:6px}#tabs .ok::after{content:" ✓";color:#5ccbd1;font-weight:800}
+.call{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 40px;align-items:center}
+.call h2{font-size:clamp(28px,3.4vw,44px);line-height:1.06;font-weight:800;margin-bottom:12px;text-wrap:balance}
+.call p{color:#cddadd;max-width:60ch}
+.dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dial{text-align:center}.dial svg{display:block;width:100%;height:auto}
+.dial b{display:block;font-size:clamp(21px,2.2vw,29px);font-weight:800;line-height:1.1;margin-top:-6px;font-variant-numeric:tabular-nums}
+.dial span{display:block;font-size:14px;color:#cddadd;line-height:1.25;margin-top:4px}.dial small{font-size:13px;color:#9fb2b8}
+.dial.bad b{color:#f2a541}.dial.good b{color:#5ccbd1}
+.nd{transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform-origin:80px 82px}
+.work{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);gap:28px;padding-block:26px 60px;align-items:start}
+h3{font-size:20px;font-weight:800;line-height:1.2;margin-bottom:4px}.sub{color:var(--soft);font-size:15px;margin-bottom:12px}
+.insts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.inst{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:46px;font-weight:600;text-align:left}
+.inst small{font-weight:400;color:var(--soft);font-size:14px;margin-left:6px}.inst.seen{border-color:var(--teal)}.inst.on{background:var(--ink);color:var(--bg)}.inst.on small{color:inherit}
+.panel{background:var(--sea);border-radius:16px;padding:clamp(16px,2vw,26px);min-height:330px}
+.panel h4{margin:0 0 10px;font-size:18px;font-weight:800}.panel p{margin-bottom:10px}.panel svg{display:block;width:100%;height:auto;margin-bottom:12px}.li .k{min-width:48px}.li .wide{min-width:155px}
+.panel svg text{font-family:Overpass,system-ui,sans-serif;fill:var(--ink)}
+.empty{display:grid;place-items:center;text-align:center;color:var(--soft)}
+.bub{background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:8px;max-width:88%}.bub.u{margin-left:auto;background:var(--ink);color:var(--bg)}.bub small{display:block;font-size:14px;opacity:.75}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;background:var(--card);padding:9px 14px;border-bottom:1px solid var(--line);align-items:baseline}
+.li:first-of-type{border-radius:10px 10px 0 0}.li:last-of-type{border-radius:0 0 10px 10px;border:0;margin-bottom:12px}.li em{font-style:normal;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}.li.hot{background:var(--glow)}
+.mono{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap}
+.bar{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 56px;gap:10px;align-items:center;margin-bottom:6px;font-size:15px}.bar span{height:20px;background:var(--card);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}.bar.hot i{background:var(--amber)}.bar em{font-style:normal;font-variant-numeric:tabular-nums}
+.box{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 1px 0 var(--line),0 8px 22px #0c1d2612}
+.box label{display:flex;gap:12px;align-items:center;min-height:46px;padding:5px 0;line-height:1.3;cursor:pointer}
+.box input[type=radio],.box input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--amber);margin:0}
+.box label.rng{display:block}.rng span{display:flex;justify-content:space-between}input[type=range]{width:100%;height:40px;accent-color:var(--amber);margin:0}
+.box.lock{opacity:.6}
+.opt{border:0;padding:0;margin:6px 0}.opt legend{padding:0;font-weight:600}
+.leg{display:flex;gap:6px 18px;flex-wrap:wrap;margin-bottom:8px;font-size:15px}.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:7px;vertical-align:-2px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:10px 18px;min-height:48px;font-weight:600}.btn.go{background:var(--amber);color:var(--ong);width:100%;margin-top:10px;font-size:17px}.btn.alt{background:none;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.5;cursor:default}
+.res{background:var(--glow);border-radius:14px;padding:16px 18px;margin-bottom:16px}.res b{display:block;font-size:18px;margin-bottom:4px;line-height:1.25}
+.res.win{background:light-dark(#bfe6e4,#14525a)}
+.log{list-style:none;margin:0;padding:0;font-size:15px}.log li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--line)}.log li span{color:var(--soft);font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#deb{background:light-dark(#0b4f57,#10424a);color:#f3f8f6}#deb .wrap{padding-block:34px 40px}#deb h2{font-size:clamp(26px,3vw,38px);line-height:1.08;font-weight:800;margin-bottom:20px;max-width:24ch}
+.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px}.dg h3{color:#ffca75;font-size:17px}#deb .btn{background:#f3f8f6;color:#0b4f57}#deb .btn.alt{background:none;color:#f3f8f6;border-color:#ffffff66}
+.foot{font-size:14px;color:var(--soft);padding-bottom:30px}
+.li span:empty{display:none}@media(min-width:561px){.li span:empty+em{grid-column:3}}
+@media(max-width:900px){.call,.work,.dg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){header{padding:6px 14px}#topbar{padding:3px 14px}}
+@media(max-width:560px){.panel svg text{font-size:18px}.li .wide{min-width:110px;max-width:110px}.dials{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:96px minmax(0,1fr) 54px}.li{grid-template-columns:auto minmax(0,1fr)}.li>:nth-child(3){grid-column:2}}
+@media(prefers-reduced-motion:reduce){.nd{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>AI incident simulator</h1><nav id="secs" aria-label="Sections"></nav></header>
+<div id="topbar"><nav id="tabs" aria-label="Topics"></nav></div>
+<div class="cock"><div class="wrap"><div class="call"><div id="brief"></div><div class="dials" id="dials" aria-live="polite"></div></div></div></div>
+<div id="deb" hidden></div>
+<main class="wrap work"><section><h3>Read the instruments</h3><p class="sub">Each one costs time. Open what you'd need to be sure.</p><div class="insts" id="insts"></div><div class="panel" id="panel"></div></section><section id="side"></section></main>
+<p class="wrap foot" id="foot"></p>
+<script src="kit.js?v=2"></script>
+<script src="incidents/how.js?v=2"></script>
+<script src="incidents/adapt.js?v=2"></script>
+<script src="incidents/build.js?v=2"></script>
+<script src="incidents/trust.js?v=2"></script>
+<script src="incidents/society.js?v=2"></script>
+<script src="engine.js?v=2"></script>
+<script src="../guide.js?v=2" data-route="simulator"></script>
+<script src="../tour.js?v=4" data-route="simulator"></script>
+</body>
+</html>
