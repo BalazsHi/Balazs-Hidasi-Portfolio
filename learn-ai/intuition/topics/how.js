@@ -1,0 +1,137 @@
+/* How models work: reasoning, vision & robotics, images/audio/video */
+{
+const{bars,say,paper,chat,tiles,line,pix,LH,PAL,rnd,rows,big,topic}=EN;
+
+/* ---------- reasoning ---------- */
+const maj=(n,p)=>{let s=0;const C=(n,k)=>{let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return r};for(let k=Math.floor(n/2)+1;k<=n;k++)s+=C(n,k)*p**k*(1-p)**(n-k);return s*100};
+topic({id:'reason',name:'Reasoning models',sec:'how',ch:[
+{id:'bat',n:'The bat and the ball',k:'tap',h:'Quick: how much is the ball?',
+ i:`A bat and a ball cost €1.10 together. The bat costs €1.00 more than the ball. Answer with the first number that comes to mind.`,
+ sc:v=>v===1?paper(`<p>Ball = 5 cents. Bat = 5 cents + €1.00 = €1.05.</p><p>Together: <b>€1.10</b>. It fits.</p>`,'Let’s check'):v===0?paper(`<p>Ball = 10 cents. Bat = 10 cents + €1.00 = €1.10.</p><p>Together: <b>€1.20</b>. That is too much.</p>`,'Let’s check'):tiles([['coin','€1.10','together'],['scale','€1.00','more for the bat'],['clock','No thinking','first number only']]),
+ o:[['10 cents','That’s what almost everyone blurts out. It sounds right, and a quick check shows it isn’t.'],['5 cents','Right. You probably had to stop, write something down in your head, and check it.',1]],
+ idea:'The answer that comes first is the one that sounds right.',
+ a:`<p>Ten cents feels right because the numbers in the question practically say it. A model that answers straight away falls into the same trap, for the same reason: it picks what fits.</p><p>You got out of the trap by slowing down. Can a machine do that?</p>`,
+ lim:`This puzzle is so famous that models have seen it many times. New puzzles with the same shape are the fairer test.`},
+{id:'paper',n:'Scrap paper',k:'run',h:'What changes when you can write things down?',
+ i:`Work out 47 × 36. First try it in your head, then use paper one line at a time.`,btn:'Write one more line',
+ f:[{sc:say('47 × 36 = <span class="blank">?</span>'),b:[['1,692',18],['1,682',15],['1,792',14],['1,592',12]],ask:'In your head, several answers look plausible.'},
+ {sc:paper('<p>47 × 30 = <b>1,410</b></p>','Scrap paper'),b:[['1,692',34],['1,682',17],['1,792',9]],ask:'An easy piece first. Now it’s on paper, and you don’t have to hold it in your head.'},
+ {sc:paper('<p>47 × 30 = 1,410</p><p>47 × 6 = <b>282</b></p>','Scrap paper'),b:[['1,692',71],['1,682',12],['1,792',5]],ask:'Another easy piece.'},
+ {sc:paper('<p>47 × 30 = 1,410</p><p>47 × 6 = 282</p><p>1,410 + 282 = <b>1,692</b></p>','Scrap paper'),b:[['1,692',97],['1,682',1],['1,792',1]],ask:'The hard question has become three easy ones.'}],
+ idea:'Every line you write down makes the next line easier.',
+ a:`<p>Remember that a model reads everything on the page before choosing its next word, including its own words. So if it writes the steps out first, the final answer has much more to lean on.</p><p>It has no other place to think than on the page. Let it write more, and it can think longer.</p><p>But who teaches it to write useful steps instead of rambling?</p>`,
+ lim:`The scrap paper isn’t always an honest diary. Researchers have found models whose written steps differ from what actually drove the answer.`},
+{id:'answers',n:'Answers at the back',k:'run',h:'How do you get good at puzzles with no teacher?',
+ i:`You have a book of a thousand puzzles. No explanations, just the answers at the back. You try each puzzle a few different ways.`,btn:'Continue',
+ f:[{sc:tiles([['note','Try 1','guesses straight away'],['note','Try 2','splits it into parts'],['note','Try 3','forgets a condition'],['note','Try 4','splits it, then checks']]),ask:'Four attempts at the same puzzle. Now look at the back of the book.'},
+ {sc:tiles([['note','Try 1','wrong','dim'],['note','Try 2','right','hot'],['note','Try 3','wrong','dim'],['note','Try 4','right','hot']]),ask:'You do more of whatever worked, and less of the rest.'},
+ {sc:`<div class="out">${line([['splits it up',[20,31,45,58,70,79],1],['checks',[8,15,27,42,58,71]],['just guesses',[72,54,38,25,15,9]]],[[0,'start'],[5,'many puzzles later']],100,{dy:{'checks':10,'splits it up':-4}})}</div>`,ask:'Nobody told you to split and check. Those habits won because they led to right answers.'}],
+ idea:'If answers can be checked, good thinking habits can grow by themselves.',
+ a:`<p>This is how today’s reasoning models are trained. They attempt huge numbers of maths and coding problems, the attempts are checked automatically, and whatever led to a right answer is strengthened.</p><p>Habits such as double-checking, or stopping to say “wait, that can’t be right”, appeared without being written into any rule.</p><p>It works best where there is an answer at the back. For a poem or a piece of advice, there isn’t one.</p>`},
+{id:'friends',n:'Ask several friends',k:'dial',h:'Is it better to ask once or fifteen times?',
+ i:`Your friends are decent at pub quizzes, but not great. You ask some of them separately and take the majority answer. Change how many you ask, and how good they are.`,
+ r:[['n','Friends you ask',1,25,1,2],['p','Each is right this often',35,85,65,5,v=>v+'%']],
+ out(v){const m=maj(v.n,v.p/100);return{sc:big(Math.round(m)+'%','chance that the majority is right'),b:bars([['Majority',m],['One friend',v.p]]),ask:v.p<=50?'If they are usually wrong, asking more of them makes the wrong answer more certain.':v.n==1?'Just one opinion so far.':`${v.n} answers cost ${v.n} times as much. Is it worth the extra ${Math.round(m-v.p)} points?`,win:v.n>=9}},
+ idea:'Many independent tries beat one, as long as each is better than a coin flip.',
+ a:`<p>A model can be its own group of friends. Because there’s a bit of dice rolling, it can solve the same problem fifteen times and go with the most common answer.</p><p>If there is a way to check, it’s even better: one right answer among fifteen is enough, because you can recognise it.</p><p>Both cost time and money. When is that worth it?</p>`,
+ lim:`This calculation assumes the friends make different mistakes. Copies of one model often share the same blind spot, so the real gain is smaller.`},
+{id:'when',n:'Worth thinking about?',k:'sort',h:'Which of these deserve a long think?',
+ i:`Thinking longer can cost ten times as much and makes people wait. Decide for each request.`,bins:['Answer quickly','Think first'],
+ items:[['“What time zone is Lisbon in?”',0,`You know it or you don’t. Pondering won’t help.`],['“Why does our payroll total differ by €3.17 from the bank?”',1,`Several steps, one right answer, and an early slip ruins everything.`],['“Make this email sound friendlier.”',0,`Language is what it does well straight away.`],['“Plan the database move so we can undo it if it fails.”',1,`Each step depends on the others, and mistakes are expensive.`],['“Which year did our company switch suppliers?”',0,`It needs to look that up. No amount of thinking replaces missing information.`],['“Seat 40 wedding guests with these 12 rules.”',1,`Lots of conditions to juggle and check.`]],
+ idea:'Thinking helps when there are steps to get wrong. It can’t replace facts.',
+ a:`<p>Many products now decide this for you, or give you a setting for how hard the model should try. On easy questions, more thinking can even make things worse, by talking itself out of a right answer.</p>`},
+{id:'names',n:'The proper names',k:'names',h:'You now know what a reasoning model is',i:`Your ideas, and what engineers call them. Tap one to go back.`,
+ rows:[['The first answer that sounds right','Direct answering',0],['Write the steps down first','Chain of thought',1],['Do more of what led to a checked answer','Reinforcement learning on verifiable rewards',2],['Ask fifteen times, take the majority','Self-consistency, best-of-n',3],['Decide how hard to try','Reasoning effort, test-time compute',4]],
+ qz:[['A model gets much better at maths from this kind of training, but hardly better at writing speeches. Why?',['Maths answers can be checked automatically','Speeches are harder to type'],0,'The method needs an answer at the back of the book. A speech has none.'],
+ ['It gives a wrong date for your last invoice. Will more thinking help?',['Yes, let it think longer','No, give it access to the invoice'],1,'Thinking rearranges what it already has. It doesn’t bring in new facts.']],
+ idea:'Let it write before it answers, and strengthen whatever kind of writing leads to right answers.',a:''}]});
+
+/* ---------- vision & robotics ---------- */
+const CAT=['wwwwwwwwwwwwwwww','wwbwwwwwwbwwwwww','wwbbwwwwbbwwwwww','wwbbbbbbbbwwwwww','wwbybbbbybwwwwww','wwbbbbbbbbwwwwbb','wwbbbrrbbbwwwwbb','wwwbbbbbbwwwwwbb','wwwwbbbbbbbbwwbb','wwwbbbbbbbbbbwbb','wwwbbbbbbbbbbbbb','wwwbbbbbbbbbbbbw','wwwbbwbbwbbwbbww','wwwbbwbbwbbwbbww','gggggggggggggggg','gggggggggggggggg'].map(r=>[...r].map(c=>PAL[c]));
+const tilesOf=on=>{const g=[120,140,150];return CAT.map((r,y)=>r.map((c,x)=>{const k=(y>>2)*4+(x>>2);return on.includes(k)?c:g.map(v=>v+((k+(k>>2))%2?8:-8))}))};
+const street=v=>{const box=(x,y,w,h,t,p)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--amber)" stroke-width="5"/><rect x="${x}" y="${y-28}" width="${t.length*11+14}" height="28" fill="var(--amber)"/><text x="${x+7}" y="${y-8}" font-size="18" font-weight="800" style="fill:var(--ong)">${t}</text>`;const seg=v===2;
+ return `<svg class="scene" viewBox="0 0 640 340" role="img" aria-label="A street with a house, a car and a person"><rect width="640" height="340" rx="16" fill="${seg?'#dfe9ea':'#bfe0ea'}"/><rect y="250" width="640" height="90" fill="${seg?'#6b5bb5':'#7b8a90'}"/><rect y="236" width="640" height="16" fill="#c9cfc8"/><path d="M50 130L150 60l100 70z" fill="${seg?'#128490':'#b4532a'}"/><rect x="68" y="128" width="164" height="110" fill="${seg?'#128490':'#f3ead8'}"/>${seg?'':'<path d="M130 238v-60h40v60zM88 150h30v30H88zM184 150h30v30h-30z" fill="#4d6b78"/>'}<path d="M300 290v-34l24-8 22-34h90l28 34 30 8v34z" fill="${seg?'#e0912a':'#0e7c86'}"/>${seg?'':'<path d="M350 222h32v26h-46zM392 222h38l20 26h-58z" fill="#d8eef2"/>'}<circle cx="338" cy="292" r="17" fill="${seg?'#e0912a':'#13242e'}"/><circle cx="454" cy="292" r="17" fill="${seg?'#e0912a':'#13242e'}"/><circle cx="560" cy="150" r="19" fill="${seg?'#d4552d':'#8a5a3c'}"/><path d="M538 258v-52q0-32 22-32t22 32v52z" fill="${seg?'#d4552d':'#efa92f'}"/>
+ ${v===1?box(46,56,208,184,'house')+box(296,210,202,102,'car')+box(532,128,56,134,'person'):''}</svg>`};
+topic({id:'vision',name:'Vision & robotics',sec:'how',ch:[
+{id:'jigsaw',n:'The covered photo',k:'run',h:'How much of a picture do you need?',
+ i:`A photo is covered by 16 square tiles. Lift a few at a time and say what you see.`,btn:'Lift more tiles',
+ f:[{sc:pix(tilesOf([5]),.55),b:[['a shoe',22],['a blanket',21],['a dog',17]],ask:'One tile. Something brown.'},
+ {sc:pix(tilesOf([5,0,4]),.55),b:[['a dog',37],['a cat',34],['a bear',15]],ask:'An ear and an eye. Alone they are just shapes. Next to each other they become a face.'},
+ {sc:pix(tilesOf([5,0,4,1,2,6]),.55),b:[['a cat',81],['a dog',11],['a fox',6]],ask:'Two pointed ears above two eyes.'},
+ {sc:pix(tilesOf([...Array(16).keys()]),.55),b:[['a cat',98],['a dog',1],['a fox',1]],ask:'The tail far to the right belongs to the ears far to the left. You connected them.'}],
+ idea:'A picture can be read tile by tile, like words in a sentence.',
+ a:`<p>No tile says “cat”. The meaning comes from how the tiles relate: this ear belongs with that eye and with that tail.</p><p>You have seen this trick before. If words can ask each other questions, tiles can too. Cut the photo into squares, treat each as a word, and the same machine that reads text can look at pictures.</p>`,
+ lim:`Real tiles are tiny, around 14 pixels wide, so one photo becomes hundreds of them. Very small details can still get lost.`},
+{id:'street',n:'One photo, four questions',k:'tap',h:'What do you want to know about this street?',
+ i:`The same photo is useful to different people in different ways. Pick a question and see what kind of answer it needs.`,sc:street,need:3,
+ o:[['What kind of place is it?','“A residential street.” One label for the whole picture is enough to sort holiday photos.'],['Where is each thing?','A box around each object. Enough to count cars in a car park.'],['Which dots belong to what?','Every single dot gets an owner. A self-driving car needs the exact edge of the road, and a doctor the exact edge of a tumour.'],['What’s going on?','“Someone is waiting by the road next to a parked teal car.” Now it needs language as well as eyes.']],
+ idea:'Seeing isn’t one skill. It depends on what you need to do next.',
+ a:`<p>For decades each of these needed its own specialised system. Now one model that has learned pictures and text together can do most of them, simply because you ask in words.</p><p>It still has weak spots that feel odd to us, such as counting many similar things or judging exact distances.</p><p>So it can see and it can talk. Can it also do something?</p>`},
+{id:'blindfold',n:'The blindfolded friend',k:'dial',h:'Can you guide someone over a bad phone line?',
+ i:`Your friend is blindfolded and you guide them to the sink by phone. Each time, you need three seconds to look and decide what to say. Each instruction keeps them moving for one second.`,
+ r:[['n','Instructions you give per call',1,6,1,1],['d','Seconds you need to think',1,5,3,1,v=>v+' s']],
+ out(v){const p=Math.min(1,v.n/v.d),cells=[...Array(24)].map((_,i)=>i%v.d<Math.min(v.n,v.d));return{sc:`<svg class="scene" viewBox="0 0 640 110" role="img" aria-label="When the friend moves and when they stand still">${cells.map((m,i)=>`<rect x="${8+i*26}" y="${m?18:52}" width="22" height="${m?56:22}" rx="5" fill="var(--${m?'teal':'card'})"/>`).join('')}<text x="8" y="102" font-size="17">24 seconds: tall means moving, low means standing still</text></svg>`+big(Math.round(p*100)+'%','of the time your friend is moving'),ask:p>=1?'Smooth. While they carry out your last list, you are already preparing the next.':'Step, freeze, step, freeze.',win:p>=1}},
+ idea:'Give a short list of moves at a time, and plan the next list meanwhile.',
+ a:`<p>A robot run by a large model has the same problem. The model needs a moment to think, and the arm can’t hang in the air until it’s done. So the model sends a bundle of tiny movements, often around fifty at once.</p><p>Many robots also split the work: a slow part that understands “put the mug in the sink”, and a fast part that handles the wrist.</p><p>And how did it learn which movements put a mug in a sink?</p>`,
+ lim:`If someone moves the mug in the middle of the list, the list is wrong. Longer lists are smoother but slower to react.`},
+{id:'towel',n:'Learning to fold a towel',k:'tap',h:'How would you teach a robot to fold towels?',
+ i:`Language models had the whole internet to read. Choose a way to teach a robot, and see what you get.`,col:1,need:3,
+ sc:tiles([['robot','Never folded','one robot arm'],['docs','A billion pages','about everything'],['people','A few helpers','with free afternoons']]),
+ o:[['Let it read everything about towels','It can now describe eleven ways to fold a towel and can’t do any of them. But it does know what a towel is, which helps later.'],['Show it a million videos of people folding','It sees what should happen next. It still doesn’t know what to do with its own motors, or how hard to grip.'],['Hold its hands and guide it, 200 times','This works best. It is also slow: every example costs a person’s time and a real robot.'],['Let it practise in a computer game','Millions of tries overnight. Then it meets a real towel, which is softer, damper and more annoying than the simulated one.']],
+ idea:'There is no internet full of robot movements.',
+ a:`<p>So builders mix all four. The model starts with what it knows from text and pictures, which is why it understands “sink” and “towel”. On top come simulation, and a precious pile of guided examples.</p><p>This shortage is the main reason robots lag behind chatbots.</p>`},
+{id:'today',n:'Ready or not?',k:'sort',h:'Which of these robots exist today?',
+ i:`As of December 2026. Sort each job by what robots really do, not by what you’ve seen in demo videos.`,bins:['Everyday reality','Not there yet'],
+ items:[['Driving paying passengers without a driver',0,`Waymo reached 500,000 paid rides a week in ten US cities in March 2026. In mapped cities, that is.`],['Tidying a home it has never seen',1,`The best robot models get stuck after about seven minutes in unfamiliar places, by their own maker’s report.`],['Picking parcels in a warehouse',0,`Repetitive, controlled and widely used.`],['Humanoids working any shift in any factory',1,`There are pilots, mostly with one narrow and repetitive task.`],['Inspecting pipes and power lines',0,`A narrow job in places people would rather not go.`]],need:4,
+ idea:'Robots do well where the world is predictable.',
+ a:`<p>A wrong word is embarrassing. A wrong movement can hurt someone. That’s why robots also have hard limits below the clever part: maximum force, emergency stops, and simple rules that no model can overrule.</p>`,
+ lim:`This moves fast. Treat every item here as a snapshot.`},
+{id:'names',n:'The proper names',k:'names',h:'You now know how machines see and act',i:`Your ideas, and what engineers call them. Tap one to go back.`,
+ rows:[['Read a picture tile by tile','Vision Transformer, patches',0],['Four questions about one photo','Classification, detection, segmentation, captioning',1],['A short list of moves at a time','Action chunking',2],['From “mug in the sink” to motor commands','Vision-language-action model',2],['Practising in a computer game','Simulation, sim-to-real gap',3]],
+ qz:[['A model describes a photo well but can’t say how many birds are on the wire. Surprising?',['Yes, counting is easier than describing','No, counting many similar things is a known weak spot'],1,'What is easy for you isn’t always easy for it. Tiles blur many small, similar objects together.'],
+ ['Why did chatbots improve faster than household robots?',['There was far more text to learn from than robot movement','Nobody was interested in robots'],0,'Text was already written. Robot experience has to be collected one movement at a time.']],
+ idea:'Cut the world into pieces, let the pieces ask each other questions, and turn the answer into movement.',a:''}]});
+
+/* ---------- images, audio & video ---------- */
+const NOI=(()=>{const r=rnd(4);return LH.map(x=>x.map(()=>{const k=r()*255;return[k,r()*255,r()*255]}))})();
+const den=t=>LH.map((r,y)=>r.map((c,x)=>c.map((v,k)=>v*t+NOI[y][x][k]*(1-t))));
+const house=v=>{const s=.55+v*.09,h=v/10,sun=16+v*13;return `<svg class="scene" viewBox="0 0 480 300" role="img" aria-label="A painted house"><rect width="480" height="300" rx="14" fill="${v<3?'#c9d6d8':v<8?'#bfe0ea':'#ff9d5c'}"/><rect y="230" width="480" height="70" fill="${v<8?'#5e9c86':'#1fae4b'}"/><circle cx="385" cy="80" r="${sun}" fill="${v<3?'#e9e2c4':'#ffc247'}"/>${v<3?'<path d="M60 238q40-110 90-20 40-140 100 20z" fill="#46766a"/>':''}<g transform="translate(200 238) scale(${s})"><path d="M-90-90L0-160l90 70z" fill="${v<3?'#6d6259':v<8?'#7c2f1a':'#7d0000'}"/><rect x="-74" y="-92" width="148" height="92" fill="${v<3?'#cdbfae':v<8?'#cf4a2c':'#ff0f00'}"/><path d="M-18 0v-50h36V0zM-58-70h28v28h-28zM30-70h28v28H30z" fill="#fff3d6"/></g></svg>`};
+const cats=m=>`<div class="pics">${[0,1,2,3,4].map(i=>{const c=m?'#d98a1f':['#d98a1f','#6b6f74','#d98a1f','#8a5a3c','#c9c2b4'][i],t=m?0:[0,1,2,0,1][i];return `<svg viewBox="0 0 100 110" aria-hidden="true"><rect width="100" height="110" rx="10" fill="var(--card)"/><path d="M0 92h100" stroke="var(--teal)" stroke-width="4"/><g transform="translate(${m?i*9-18:[-14,10,-4,14,0][i]} ${-[0,16,24,16,0][i]})"><ellipse cx="50" cy="74" rx="${t==1?27:21}" ry="14" fill="${c}"/><circle cx="70" cy="58" r="12" fill="${c}"/><path d="M61 52l2-13 8 8zM72 47l8-8 2 13z" fill="${c}"/><path d="M30 72q${t==2?-6:-16}-10 ${t==2?-2:-10}-26" stroke="${c}" stroke-width="6" fill="none"/>${t==1?'':'<circle cx="74" cy="57" r="2.4" fill="#13242e"/>'}</g><text x="8" y="106" font-size="12">${i+1}</text></svg>`}).join('')}</div>`;
+topic({id:'media',name:'Images, audio & video',sec:'how',ch:[
+{id:'clouds',n:'Shapes in the clouds',k:'dial',h:'Can you find a picture in pure noise?',
+ i:`You know how you can see a face in a cloud. Someone says “a lighthouse by the sea”, and you clean up the noise a little at a time, always towards what you were told to see.`,
+ r:[['t','Cleaning steps',0,20,0,1]],
+ out(v){return{sc:pix(den(Math.min(1,(v.t/20)**1.25)),.62),ask:v.t==0?'Pure noise. Nothing is hidden in there.':v.t<8?'Rough patches of light and dark. Big shapes come first.':v.t<16?'You can tell what it is. Details follow.':'A lighthouse, and it wasn’t in the noise when you started.',win:v.t>=18}},
+ idea:'To make a picture, start with noise and keep removing what doesn’t belong.',
+ a:`<p>The machine practises the other way round. It takes real photos, ruins them with more and more noise, and learns to guess what the noise was. Once it can clean up a ruined photo, it can also “clean up” noise that never was a photo.</p><p>Different noise at the start gives a different lighthouse. That’s why the same request never gives the same picture twice.</p>`,
+ lim:`Here, a stored picture is simply faded in. A real model has no picture to aim at. It works out each cleaning step from what it has learned and from your words.`},
+{id:'painter',n:'The literal painter',k:'dial',h:'How strictly should the painter follow you?',
+ i:`You order “a red house under a big sun”. Tell the painter how literally to take you.`,
+ r:[['v','How literally',0,10,1,1,v=>v<3?'loosely':v<8?'sensibly':'to the letter']],
+ out(v){return{sc:house(v.v),ask:v.v<3?'A lovely landscape. Red house? Big sun? The painter got distracted.':v.v<8?'What you asked for, and it still looks like a painting.':'RED house! BIG sun! Exactly what you said, and hard to look at.',win:v.v>=8}},
+ idea:'Obedience and beauty pull in different directions.',
+ a:`<p>At every cleaning step, the machine compares two versions: what it would do with your words, and what it would do without them. Then it exaggerates the difference. A little exaggeration helps, a lot burns the picture.</p><p>Most image tools choose this setting for you.</p>`},
+{id:'flipbook',n:'The flipbook',k:'tap',h:'Why isn’t a video just many pictures?',
+ i:`You need a flipbook of a jumping cat. You can order five separate drawings, or draw all pages with the whole jump in view.`,sc:v=>cats(v===1),
+ o:[['Order five separate drawings','Each page is fine. Flip through them, and the cat changes colour, tail and size mid-jump.'],['Draw all pages together','One cat, one jump. Each page was drawn while looking at the others.',1]],
+ idea:'A video has to agree with itself from start to end.',
+ a:`<p>So video models don’t cut a film into pictures. They cut it into little blocks that cover a patch of the image <i>and</i> a slice of time, and all the blocks look at each other while the noise is cleaned away.</p><p>Every extra second adds blocks that all need to agree. That’s why video costs so much more than a picture.</p>`,
+ lim:`Even good models lose track now and then: a glass refills itself, or someone walks behind a tree and comes out in a different coat.`},
+{id:'voice',n:'The call from Mum',k:'tap',h:'You know that voice. Do you trust it?',
+ i:`Your phone rings. It’s clearly your mother’s voice: “I’ve lost my bag, can you send €500 to this account? Quickly, please.”`,col:1,
+ sc:tiles([['phone','Unknown number',''],['mic','Her voice','exactly'],['clock','“Quickly”','']]),
+ o:[['It’s her voice, so I send the money','A few seconds of someone’s voice, from a video or a voicemail, are enough to make a copy. The voice proves nothing any more.'],['I listen carefully for a robotic tone','That used to work. Good copies now breathe, pause and laugh in the right places.'],['I hang up and call her usual number','Yes. You check through a channel the caller doesn’t control. A family code word works too.',1]],
+ idea:'A familiar voice is no longer proof of who is speaking.',
+ a:`<p>Voice models learn what makes voices different in general. A short sample then tells them where one particular voice sits, much like finding a word’s place on a map.</p><p>The same ability gives people who lost their voice through illness their own voice back. The tool is the same. The consent is what differs.</p>`},
+{id:'real',n:'Real or made?',k:'tap',h:'How could you prove where a picture came from?',
+ i:`A news desk receives a dramatic photo. Someone took a screenshot of it before sending it on. Which protection still helps?`,col:1,need:3,
+ sc:tiles([['photo','The original','with a signed label'],['phone','A screenshot','sent around'],['eye','Your desk','has to decide']]),
+ o:[['The signed label in the file','Strong while it’s there: it says who made the picture and how. A screenshot leaves it behind.'],['The invisible watermark in the pixels','It often survives a screenshot or a crop. It only tells you something if the tool that made the picture adds one.'],['Looking closely at hands and shadows','Worked in 2023. It gets less reliable every month.'],['Asking where it first appeared','Slow, old-fashioned and still one of the best methods.']],
+ idea:'It is easier to prove that something is real than to catch everything that is fake.',
+ a:`<p>No single protection is enough, so they are combined. Some cameras and newsrooms now sign real photos, and in the EU, AI-made content has to be marked.</p><p>A missing label means “unknown”, not “fake”.</p>`},
+{id:'names',n:'The proper names',k:'names',h:'You now know how pictures and voices are made',i:`Your ideas, and what engineers call them. Tap one to go back.`,
+ rows:[['Clean up noise step by step','Diffusion, denoising',0],['How literally to follow the words','Guidance scale',1],['Blocks of picture and time','Space-time patches',2],['Find one voice on the map of voices','Voice cloning, speaker embedding',3],['Signed label in the file','Content Credentials (C2PA)',4],['Hidden mark in the pixels','Watermark, for example SynthID',4]],
+ qz:[['You use the same prompt twice and get two different pictures. Why?',['It starts from different noise each time','It learned from your first picture'],0,'The words steer the cleaning. The starting noise decides which of the many possible pictures you get.'],
+ ['A photo has no label saying it was made by AI. What do you know?',['It is real','Nothing yet'],1,'Labels can be missing or stripped. Absence tells you nothing.']],
+ idea:'Learn to clean up ruined pictures, then clean up pure noise while listening to the words.',a:''}]});
+}
