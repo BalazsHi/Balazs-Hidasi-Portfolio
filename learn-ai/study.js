@@ -54,7 +54,7 @@ const words=q=>{const a=norm(q).split(' ').filter(Boolean),b=a.filter(w=>!STOP.h
 const rx=w=>new RegExp('(?:^| )'+w.replace(/[.$]/g,'\\$&')+(w.length<3?'(?= |$)':''),'g');
 C.forEach(c=>{c.nt=norm(c.t);c.na=[c.nt,...c.aka.map(norm)];c.nx=norm([c.t,...c.aka,c.m,c.pic].join(' '))});
 let IDX=null,wait=null,more={},last='';
-const load=()=>wait??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='search.js?v=7';s.onload=()=>{IDX=window.INDEX.map(([r,t,s,n,x,k])=>({r,t,s,n,x,nn:norm(n+' '+(TOPIC[t]||'')),nx:norm(x),nk:norm(k||'')}));ok()};s.onerror=()=>{wait=null;s.remove();no()};document.head.append(s)});
+const load=()=>wait??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='search.js?v=8';s.onload=()=>{IDX=window.INDEX.map(([r,t,s,n,x,k])=>({r,t,s,n,x,nn:norm(n+' '+(TOPIC[t]||'')),nx:norm(x),nk:norm(k||'')}));ok()};s.onerror=()=>{wait=null;s.remove();no()};document.head.append(s)});
 function find(q){const w=words(q);if(!w.length)return null;const ph=norm(q),pw=w.join(' '),R=w.map(rx),all=s=>R.every(r=>s.search(r)>=0),cnt=s=>R.reduce((n,r)=>n+Math.min(6,(s.match(r)||[]).length),0);
  const cs=C.map(c=>{let s=0;if(c.na.some(x=>x==ph||x==pw))s=1000;else if(c.nt.split(' ').some(x=>x==pw))s=700;else if(c.na.some(x=>all(x)))s=500-c.nt.length;else if(all(c.nx))s=20+cnt(c.nx);return[s,c]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);
  const top=cs.filter(x=>x[0]>400),cards=(top.length?top.slice(0,3):cs.slice(0,2)).map(x=>x[1]),lead=top[0]?.[0]>=700?top[0][1]:null;

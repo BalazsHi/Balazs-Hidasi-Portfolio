@@ -16,7 +16,7 @@ const LINKS={explained:'../explained/index.html',simulator:'../simulator/index.h
 const FULL={rlhf:'Reinforcement learning from human feedback (RLHF)',rag:'Retrieval-augmented generation (RAG)'};
 /* on a learning path of the website: the topic that comes next there ({id,name}) or the end of the path ({end}) */
 let PN=null;
-const SECS=[['start','Start here'],['how','How LLMs work'],['adapt','Training'],['build','Building'],['eval','Evaluation'],['trust','Trust & safety'],['beyond','Beyond text'],['soc','Society']];
+const SECS=[['start','Start here'],['how','How LLMs work'],['adapt','Training models'],['build','Building with AI'],['eval','Testing AI'],['trust','Trust & safety'],['beyond','Images, video & robots'],['soc','AI & society']];
 /* incident names in the simulator, by topic id */
 const INC={"before": "The translator that lost the second half",
 "transformer": "The clause it never read",

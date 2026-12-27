@@ -102,7 +102,7 @@ steps:[
  <div class="verdict ${i===2?'diff':'same'}">${['A great score here doesn’t tell you how it handles your e-mails.','A green light for every part doesn’t mean that they work together.','This is where most teams should start.','Closest to what matters, but slow, and it doesn’t tell you what to repair.'][i]}</div>`,
  tryTitle:'Try it: move up the levels',
  why:`<p>The levels answer different questions, so a result on one can’t replace another. If the application test fails, component tests show where. If the application test passes and customers still leave, the outcome level tells you that you tested the wrong thing.</p>`,
- deeper:`<p>There is a fifth level that no single company can measure: the effect on society, such as jobs, elections or the climate. That is what the section Society is about.</p>`})},
+ deeper:`<p>There is a fifth level that no single company can measure: the effect on society, such as jobs, elections or the climate. That is what the section AI &amp; society is about.</p>`})},
  bind(L){on('[data-l]',b=>{L.S('ev').l=+b.dataset.l;L.rerender()})}},
 {id:'ev-rules',name:'Six common mistakes',short:'repair a bad plan',focus:'all',
  render(L){const S=L.S('ev');S.r=S.r||{};const n=Object.keys(S.r).length;

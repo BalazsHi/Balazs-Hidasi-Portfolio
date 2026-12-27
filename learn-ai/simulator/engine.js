@@ -3,12 +3,12 @@ const $=s=>document.querySelector(s),{R,REG}=SX;
 /* Sections, topic names and order match the other two routes. */
 let PN=null;/* on a learning path of the website: the topic that comes next there, or its end */
 const SECS=[['how','How LLMs work',[['before','Before Transformers'],['transformer','Transformers'],['reason','Reasoning models']]],
-['adapt','Training',[['pretrain','Pre-training'],['finetune','Fine-tuning'],['rlhf','RLHF'],['distill','Distillation'],['rsi','Self-improvement']]],
-['build','Building',[['fit','When to use AI'],['models','AI models'],['platforms','Platforms'],['tools','Prompts & tools'],['rag','RAG'],['agents','AI agents'],['traces','Agent traces']]],
-['eval','Evaluation',[['evals','Evaluation basics'],['grading','Grading answers'],['validation','Metrics & tests'],['bench','Benchmarks'],['pipeline','Test pipelines'],['evalapps','Testing AI apps']]],
+['adapt','Training models',[['pretrain','Pre-training'],['finetune','Fine-tuning'],['rlhf','RLHF'],['distill','Distillation'],['rsi','Self-improvement']]],
+['build','Building with AI',[['fit','When to use AI'],['models','AI models'],['platforms','Platforms'],['tools','Prompts & tools'],['rag','RAG'],['agents','AI agents'],['traces','Agent traces']]],
+['eval','Testing AI',[['evals','Evaluation basics'],['grading','Grading answers'],['validation','Metrics & tests'],['bench','Benchmarks'],['pipeline','Test pipelines'],['evalapps','Testing AI apps']]],
 ['trust','Trust & safety',[['redteam','Red-teaming'],['safety','Safety'],['interp','Interpretability'],['rai','Responsible AI']]],
-['beyond','Beyond text',[['vision','Vision & robots'],['media','Images & video']]],
-['society','Society',[['society','Jobs & work'],['econ','Economics'],['dc','Data centres']]]];
+['beyond','Images, video & robots',[['vision','Vision & robots'],['media','Images & video']]],
+['society','AI & society',[['society','Jobs & work'],['econ','Economics'],['dc','Data centres']]]];
 /* Names used in links before every topic had an incident */
 const OLD={refund:'rag',churn:'finetune',loop:'agents',sure:'validation'};
 /* labs of the practice section that deepen an incident */

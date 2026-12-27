@@ -97,6 +97,6 @@ topic({id:'map',name:'AI on the map',sec:'start',ch:[
  qz:[['Why did the breakthrough to a general machine come with language?',['Words are easy for computers','Text touches almost everything people know about','AI can’t learn from anything else'],1,'Photos, sounds and movements can be learned from too. But no other material covers so many subjects at once.'],
  ['A lamp switches on at sunset, every day. What is that?',['Machine learning','A rule that someone wrote','Generative AI'],1,'Nothing was learned from examples here. Not everything that works by itself is AI.']],
  idea:'AI learns patterns from examples, and language turned out to be the richest set of examples we have.',
- a:`<p><b>Where the course goes from here</b></p><p><b>How LLMs work</b> takes the guessing game apart. <b>Training</b> shows how the machine gets good at it. <b>Building</b> connects it to files, tools and people. <b>Evaluation</b> asks how you know that it works, and <b>Trust & safety</b> what could go wrong. <b>Beyond text</b> covers pictures, sound and robots. <b>Society</b> looks at jobs, money and energy.</p>`}
+ a:`<p><b>Where the course goes from here</b></p><p><b>How LLMs work</b> takes the guessing game apart. <b>Training models</b> shows how the machine gets good at it. <b>Building with AI</b> connects it to files, tools and people. <b>Testing AI</b> asks how you know that it works, and <b>Trust & safety</b> what could go wrong. <b>Images, video & robots</b> covers AI that sees, draws and moves. <b>AI & society</b> looks at jobs, money and energy.</p>`}
 ]});
 }
