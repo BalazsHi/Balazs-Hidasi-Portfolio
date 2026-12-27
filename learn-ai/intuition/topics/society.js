@@ -1,9 +1,9 @@
-/* AI & society: work, economics, energy */
+/* Society: work, economics, energy */
 {
 const{bars,say,paper,chat,tiles,line,rows,big,topic}=EN;
 
 /* ---------- society & work ---------- */
-topic({id:'society',name:'Society & work',sec:'soc',ch:[
+topic({id:'society',name:'Jobs & work',sec:'soc',ch:[
 {id:'atm',n:'The cash machine',k:'tap',h:'What happened to bank clerks when cash machines arrived?',
  i:`In the 1970s a machine appeared that could do a bank clerk’s main task. Make your prediction, then look at US history.`,need:1,
  sc:v=>v==null?tiles([['person','Bank clerk','pays out cash'],['coin','Cash machine','pays out cash']]):rows([['Clerks per branch','21 in 1988, 13 in 2004'],['Branches in cities','43% more',1],['Clerks overall','stable for decades'],['After 2010, with phone banking','fewer and fewer',1]]),
@@ -36,7 +36,7 @@ topic({id:'society',name:'Society & work',sec:'soc',ch:[
  idea:'Technology changes tasks. People decide what becomes of the jobs and the gains.',a:''}]});
 
 /* ---------- economics ---------- */
-topic({id:'econ',name:'Economics of AI',sec:'soc',ch:[
+topic({id:'econ',name:'Economics',sec:'soc',ch:[
 {id:'light',n:'Cheap light',k:'dial',h:'If something gets cheaper, do you spend less on it?',
  i:`When lamps became cheap, people lit every room and then the streets. Set how much cheaper AI answers become, and how much more they are used.`,
  r:[['c','Cheaper by',1,100,10,1,v=>v+' times'],['u','Used more by',1,300,5,1,v=>v+' times']],
@@ -70,7 +70,7 @@ topic({id:'econ',name:'Economics of AI',sec:'soc',ch:[
  idea:'Ask who earns, what grows faster than what, and how long people have to be patient.',a:''}]});
 
 /* ---------- data centres ---------- */
-topic({id:'dc',name:'Data centres & energy',sec:'soc',ch:[
+topic({id:'dc',name:'Data centres',sec:'soc',ch:[
 {id:'kettle',n:'Questions and kettles',k:'dial',h:'How much electricity does a question use?',
  i:`Estimate a day of using AI, and compare it with things you know from home.`,
  r:[['q','Short questions',0,200,20,5],['a','Long tasks for an agent',0,50,2,1],['v','Five-second videos',0,5,0,1]],

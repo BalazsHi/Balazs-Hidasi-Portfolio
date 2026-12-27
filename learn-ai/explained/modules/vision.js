@@ -1,4 +1,4 @@
-/* Vision & robotics module */
+/* Vision & robots module */
 {
 const $=s=>document.querySelector(s);
 const IMG=['bbbbbbbbbbbbbbbb','bbbbsbbbbbbbbbbb','bbbbbsbbbbbbbbbb','bbbbsbbbbbbbgbbb','bbbbbsbbbbbbgbbb','bbbmmmmmbbbrrrbb','bbbmmmmmmbrrrrrb','bbbmmmmbmbrrrrrb','bbbmmmmbmbrrrrrb','bbbmmmmmmbrrrrrb','bbbmmmmmbbbrrrbb','tttttttttttttttt','tttttttttttttttt','dddddddddddddddd','dddddddddddddddd','dddddddddddddddd'];
@@ -29,7 +29,7 @@ const MM={
  video:{n:'Video',sl:'Length',r:[5,600,5],def:60,vf:v=>v<60?v+' s':(v/60).toFixed(1)+' min',f:v=>v*(256+6.25),how:'Frames sampled about once per second, each turned into roughly 256 image tokens, plus the soundtrack as audio tokens, with timestamps so the model knows when things happen.',cmp:t=>'a 1-hour video would be about '+Math.round(3600*262/1000)+'k tokens'}};
 const OMIX=[['Text',1.1],['Audio',.7],['Images',.35],['Video + audio',.3],['Video',.15]];
 
-(window.MODS_EXT=window.MODS_EXT||[]).push({id:'vision',name:'Vision & robotics',
+(window.MODS_EXT=window.MODS_EXT||[]).push({id:'vision',name:'Vision & robots',
 scene:{nodes:[
  {id:'instr',kind:'bubble',at:[2,0],label:'Instruction',sub:'"put the mug in the sink"'},
  {id:'world',kind:'world',at:[3,0],label:'Simulators and world models',sub:'practice data'},
@@ -80,7 +80,7 @@ steps:[
  render(L){const S=L.S('vr'),lat=S.lat??300,ch=S.ch??1;const cover=ch*20,busy=Math.min(1,cover/lat);
  let g=`<svg class="svgc" viewBox="0 0 400 80" role="img" aria-label="Robot motion over 2 seconds">`;const T=2000;let t=0;
  while(t<T){const m=Math.min(cover,lat);g+=`<rect x="${t/T*400}" y="18" width="${Math.max(.5,Math.min(m,T-t)/T*400)}" height="22" fill="var(--sea2)"/>`;if(lat>m)g+=`<rect x="${(t+m)/T*400}" y="18" width="${Math.min(lat-m,Math.max(0,T-t-m))/T*400}" height="22" fill="var(--mag)" opacity=".35"/>`;g+=`<line x1="${t/T*400}" x2="${t/T*400}" y1="8" y2="50" stroke="var(--ink)" stroke-width="1"/>`;t+=lat}
- g+=`<text x="0" y="68" font-size="11" fill="currentColor">0 s</text><text x="400" y="68" font-size="11" text-anchor="end" fill="currentColor">2 s</text><text x="200" y="68" font-size="11" text-anchor="middle" fill="currentColor">blue: moving · pink: waiting · lines: new model output</text></svg>`;
+ g+=`<text x="0" y="68" font-size="11" fill="currentColor">0 s</text><text x="400" y="68" font-size="11" text-anchor="end" fill="currentColor">2 s</text><text x="200" y="68" font-size="11" text-anchor="middle" fill="currentColor">teal: moving · amber: waiting · lines: new model output</text></svg>`;
  return L.page({lede:'A robot needs smooth motor commands about 50 times a second, but a big model takes hundreds of milliseconds to think. Set the model\'s speed and how many future commands it outputs at once (an "action chunk").',
  tryIt:`<div class="bub u"><small>Instruction</small>Put the mug in the sink.</div>
  <div class="slider"><label for="lat">Model latency</label><input type="range" id="lat" min="50" max="1000" step="10" value="${lat}"><b>${lat} ms</b></div>
@@ -108,7 +108,7 @@ steps:[
  <div style="display:grid;gap:8px;margin-top:6px">${HOR.map(([n,v],i)=>`<div><div style="display:flex;justify-content:space-between;font-size:14px"><b>${n}</b><span>${v>=60?Math.floor(v/60)+' min '+(v%60)+' s':v+' s'}</span></div><div style="height:12px;border-radius:6px;background:var(--chip)"><div style="height:100%;width:${lg?Math.log10(v)/Math.log10(mx)*100:v/mx*100}%;border-radius:6px;background:var(${i?'--sea2':'--mag'})"></div></div></div>`).join('')}</div>
  <p class="note">Time until 50% task progress across 300+ tasks in unseen environments. Source: Physical Intelligence, π1 report, Dec 2026 (vendor-reported).</p>
  <div class="grid2" style="margin-top:10px">
- <div class="tile"><b>Robotaxis are here</b><small>Waymo reached 500,000 paid driverless rides a week across 10 US cities in March 2026 and aimed for 1 million a week by year end.</small></div>
+ <div class="tile"><b>Robotaxis are here</b><small>Waymo ended 2026 with more than 925,000 paid driverless rides a week across 15 US cities, up from 500,000 in 10 cities in March.</small></div>
  <div class="tile"><b>Embodied reasoning as an API</b><small>Google DeepMind's Gemini Robotics-ER 2 (July 2026) plans tasks, tracks progress and coordinates several robots, available to any developer.</small></div>
  <div class="tile"><b>Humanoids</b><small>Figure, Tesla, 1X, Agility and others are piloting humanoids in factories and warehouses, mostly on narrow, repetitive tasks so far.</small></div>
  <div class="tile"><b>Open models</b><small>NVIDIA GR00T, OpenVLA and others let researchers fine-tune robot models; open ones trail the best closed ones by roughly 5 to 15 points on common benchmarks.</small></div></div>`,

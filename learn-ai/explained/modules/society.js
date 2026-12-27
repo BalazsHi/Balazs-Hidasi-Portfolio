@@ -28,7 +28,7 @@ const DIL=[
  ['Measuring it honestly','Companies rarely say when AI replaced roles; should they have to disclose it?'],
  ['Beyond work','Education, creativity, misinformation, loneliness, concentration of power in a few firms, and the energy and water used by data centres are also part of AI\'s social impact.']];
 
-(window.MODS_EXT=window.MODS_EXT||[]).push({id:'society',name:'Society & work',
+(window.MODS_EXT=window.MODS_EXT||[]).push({id:'society',name:'Jobs & work',
 scene:{nodes:[
  {id:'ai',kind:'model',at:[1,0],label:'AI'},
  {id:'auto',kind:'gear',at:[2,0],label:'Automated tasks'},
@@ -72,7 +72,7 @@ steps:[
  <p class="note">Per-task scores are illustrative, in the spirit of research by OpenAI and UPenn (2023), the IMF (2024) and the ILO (2025).</p>`,
  tryTitle:'Try it: build a job',
  why:`<p>Big studies agree on the shape: the IMF estimates about 40% of jobs worldwide (60% in advanced economies) are exposed to AI, and the ILO finds clerical work the most exposed. Exposure is not the same as replacement: in many jobs AI <b>augments</b> people (does part of the work so they do more or better), while in others it <b>automates</b> whole task bundles. Anthropic's December 2026 survey found workers think AI could do 44% of their tasks alone, up from 36% in April.</p>`,
- deeper:`<p>Unlike past automation, the most exposed jobs are often well-paid, educated office jobs (software, finance, law, marketing, translation, admin), while trades, care work, hospitality and construction are less exposed for now. Robotics (see Vision & robotics) could change that for physical work over the coming decade.</p>`})},
+ deeper:`<p>Unlike past automation, the most exposed jobs are often well-paid, educated office jobs (software, finance, law, marketing, translation, admin), while trades, care work, hospitality and construction are less exposed for now. Robotics (see Vision & robots) could change that for physical work over the coming decade.</p>`})},
  bind(L){document.querySelectorAll('#pane [data-tk]').forEach(c=>c.onchange=()=>{L.S('si').tk[+c.dataset.tk]=c.checked?1:0;L.rerender()})}},
 {id:'si-evidence',name:'What has happened so far',short:'the evidence, two ways',focus:['auto','aug','new','gains'],
  render(L){const S=L.S('si'),k=S.k??0,X=EV[k];

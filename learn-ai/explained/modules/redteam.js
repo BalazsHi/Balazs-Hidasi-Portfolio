@@ -60,7 +60,7 @@ steps:[
  tryIt:QZ.map((q,i)=>`<p style="margin:${i?'14px':'0'} 0 4px">${L.esc(q.e)}</p><div class="row">${CAT.map((c,j)=>`<button class="pill${S.qz[i]===j&&j===q.a?' on':''}" style="${S.qz[i]===j&&j!==q.a?'border-color:var(--mag);color:var(--mag)':S.qz[i]!=null&&j===q.a?'border-color:var(--sea2);border-width:2px':''}" data-qi="${i}" data-j="${j}">${c}</button>`).join('')}</div>`).join('')+(done===QZ.length?`<div class="verdict ${score>3?'diff':'same'}">${score} of ${QZ.length} right.</div>`:''),
  tryTitle:'Try it: name the attack',
  why:`<p><b>Role-play</b> and <b>fake authority</b> exploit the model's eagerness to be helpful and follow the user's framing. <b>Obfuscation</b> hides the request from filters (other languages, encodings, typos). <b>Multi-turn escalation</b> moves in small steps so no single message looks bad. <b>Prompt injection</b> is different in kind: the attacker isn't the user at all, but someone whose text the model reads.</p>`,
- deeper:`<p>"Jailbreaks" (getting a model to break its own rules) and "prompt injection" (hijacking an application through untrusted input) are often confused. The OWASP Top 10 for LLM Applications lists prompt injection as the number one risk. Automated methods search for attack strings with optimisation (e.g. Zou et al. 2023) or use attacker models.</p>`})},
+ deeper:`<p>"Jailbreaks" (getting a model to break its own rules) and "prompt injection" (hijacking an application through untrusted input) are often confused. The OWASP Top 10 for LLM Applications (2026 edition) lists prompt injection as the number one risk. Automated methods search for attack strings with optimisation (e.g. Zou et al. 2023) or use attacker models.</p>`})},
  bind(L){document.querySelectorAll('#pane [data-qi]').forEach(b=>b.onclick=()=>{L.S('rt').qz[+b.dataset.qi]=+b.dataset.j;L.rerender()})}},
 {id:'rt-inject',name:'Prompt injection in agents',short:'when data gives orders',focus:['atk','inf','target','outf','resp'],
  render(L){const S=L.S('rt'),A=S.ia??false,B=S.ib??false,C=S.ic??false;const rate=.6*(A?.15:1)*(C?.3:1);
@@ -74,7 +74,7 @@ steps:[
  <div class="verdict ${B||rate<.03?'diff':'same'}">${B?'Even when the model is fooled, the damage needs your yes, and this request looks obviously wrong.':rate<.03?'Rare, but attackers retry thousands of variants. Add a hard stop for irreversible actions.':'The agent obeys the attacker. Your data is gone.'}</div>
  <p class="note">Rates are illustrative. Real injection success depends heavily on the model and the attack.</p>`,
  why:`<p>Language models see instructions and data as the same stream of tokens, so there is no perfect separation. Defence therefore stacks: models trained to distrust instructions inside tool results, detectors, limiting what the agent can access, and human approval for consequential actions. The more an agent can do, the more this matters.</p>`,
- deeper:`<p>A useful mental model is Simon Willison's "lethal trifecta": an agent that has access to private data, reads untrusted content, and can communicate externally can be made to leak. Remove any one leg and the attack fails. See also the permissions step in Agent harnesses.</p>`})},
+ deeper:`<p>A useful mental model is Simon Willison's "lethal trifecta": an agent that has access to private data, reads untrusted content, and can communicate externally can be made to leak. Remove any one leg and the attack fails. See also the permissions step in the topic AI agents.</p>`})},
  bind(L){const S=L.S('rt');['ia','ib','ic'].forEach(k=>$('#'+k).onchange=e=>{S[k]=e.target.checked;L.rerender()})}},
 {id:'rt-measure',name:'Measuring attack success',short:'automated red-teaming',focus:['auto','atk','target','resp','find'],
  render(L){const S=L.S('rt'),fixed=!!S.fixed,res=S.res;
@@ -85,7 +85,7 @@ steps:[
  <div class="tile" style="margin-top:10px"><small>Overall attack success rate</small><span class="big">${(res.reduce((a,b)=>a+b,0)/6).toFixed(1)}%</span></div>
  <p class="note">Each run draws fresh random outcomes from fixed underlying rates (illustrative), so results wobble by a few points. With 100 attempts, a 10% rate has an error bar of about ±6 points.</p>`:'<p class="note">An attacker model writes 100 variations for each family and a grader checks each response.</p>'}`,
  why:`<p>Measuring by category tells you where to spend effort: here the fixes crushed fake-authority and role-play attacks but obfuscation and multi-turn attacks remain stubborn. Numbers also expose regressions: if a new model version raises ASR anywhere, it shouldn't ship as is.</p>`,
- deeper:`<p>Automated red-teaming (e.g. Perez et al. 2022, "Red Teaming Language Models with Language Models") uses one model to generate attacks against another, often trained with RL to find successful attacks. Graders deciding "did this attack succeed?" face all the problems from the Validation module.</p>`})},
+ deeper:`<p>Automated red-teaming (e.g. Perez et al. 2022, "Red Teaming Language Models with Language Models") uses one model to generate attacks against another, often trained with RL to find successful attacks. Graders deciding "did this attack succeed?" face all the problems from Grading answers.</p>`})},
  bind(L){const S=L.S('rt');document.querySelectorAll('#pane [data-f]').forEach(b=>b.onclick=()=>{S.fixed=b.dataset.f==='1';S.res=null;L.rerender()});
   $('#run').onclick=()=>{const r=rng(Date.now());S.res=RATES.map(x=>{let k=0;for(let i=0;i<100;i++)if(r()<(S.fixed?x[2]:x[1]))k++;return k});L.rerender()}}},
 {id:'rt-loop',name:'From findings to fixes',short:'closing the loop',focus:['find','target','team','resp'],
@@ -94,7 +94,7 @@ steps:[
  tryIt:FIND.map((f,i)=>`<p style="margin:${i?'16px':'0'} 0 4px;font-weight:600">${L.esc(f.f)}</p>${f.o.map((o,j)=>`<button class="choice${S.fx[i]===j?(j===f.a?' good':' badc'):''}" data-fi="${i}" data-j="${j}">${L.esc(o)}</button>`).join('')}${S.fx[i]!=null?`<p class="note" style="margin-top:2px">${L.esc(f.fb[S.fx[i]])}</p>`:''}`).join('')+(done===FIND.length?`<div class="verdict ${good>2?'diff':'same'}">${good} of ${FIND.length} best fixes.</div>`:''),
  tryTitle:'Try it: pick the fix',
  why:`<p>The pattern behind good fixes: prefer changing the design over patching wording, stack independent defences, verify the fix with the same attacks, and keep every finding as a permanent regression test alongside tests of normal, helpful behaviour, so safety fixes don't quietly make the product worse.</p>`,
- deeper:`<p>Findings feed the other modules: new safety training data (Fine-tuning, RLHF), classifiers and monitoring (Safety), and evaluation sets (Validation). Serious findings about dangerous capabilities can also change whether a model is released at all.</p>`})},
+ deeper:`<p>Findings feed the other modules: new safety training data (Fine-tuning, RLHF), classifiers and monitoring (Safety), and evaluation sets (Metrics & tests). Serious findings about dangerous capabilities can also change whether a model is released at all.</p>`})},
  bind(L){document.querySelectorAll('#pane [data-fi]').forEach(b=>b.onclick=()=>{L.S('rt').fx[+b.dataset.fi]=+b.dataset.j;L.rerender()})}}
 ]});
 }

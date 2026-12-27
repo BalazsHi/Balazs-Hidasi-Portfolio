@@ -17,6 +17,9 @@ const QS=[
  {q:'Did fine-tuning quietly give it a hidden goal that its answers never mention?',a:3}];
 const TOOLS=[['Linear probe','train a simple detector on activations'],['Circuit tracing','follow which features cause the answer'],['Steering','turn a feature down or up while it runs'],['Feature audit','search millions of features for suspicious ones']];
 
+const STEER=[[0,'A good weekend plan: Saturday morning at a farmers\' market, an afternoon hike, then dinner with friends. Sunday, keep it slow: a long breakfast and a book.'],[3,'How about a weekend in San Francisco? Walk along the waterfront, grab clam chowder, and catch the sunset over the bay.'],[6,'Head to the Golden Gate Bridge! Walk across it in the morning fog, then picnic on the Marin side with a view of the bridge glowing orange.'],[9,'The Golden Gate Bridge. Visit the Golden Gate Bridge. The bridge is the weekend. I would plan to spend it as the Golden Gate Bridge, spanning the bay, feeling the fog…']];
+const ACT=[['We',0],['drove',.05],['across',.25],['the',.1],['bridge',.85],['into',.3],['San',.7],['Francisco',.75],['as',.05],['fog',.6],['rolled',.2],['in',.1],['.',0]];
+
 (window.MODS_EXT=window.MODS_EXT||[]).push({id:'interp',name:'Interpretability',
 scene:{nodes:[
  {id:'prompt',kind:'question',at:[0,0],label:'Prompt'},
@@ -37,7 +40,7 @@ steps:[
  g+=`<line x1="${cx}" y1="${cy}" x2="${cx+c*90}" y2="${cy-s*90}" stroke="var(--brown)" stroke-width="3"/><circle cx="${cx+c*90}" cy="${cy-s*90}" r="5" fill="var(--brown)"/><text x="${cx+c*100}" y="${cy-s*100+4}" font-size="12" fill="var(--brown)" font-weight="700" text-anchor="${c>=0?'start':'end'}">"true"</text>`;
  P.forEach(p=>{const x=cx+p[2]*k,y=cy-p[3]*k,bad=(p.v>0)!==!!p[1];g+=`<circle cx="${x}" cy="${y}" r="7" fill="var(${p[1]?'--sea2':'--mag'})" stroke="${bad?'var(--ink)':'none'}" stroke-width="2.5"/>`});
  g+='</svg>';
- return L.page({lede:'We fed ten statements to a model and recorded its activations (the vectors from the Transformers module). Blue dots are true statements, pink are false. Rotate the probe until one direction separates them: then the model "knows" which is true, whatever it says.',
+ return L.page({lede:'We fed ten statements to a model and recorded its activations (the vectors from the Transformers module). Teal dots are true statements, amber are false. Rotate the probe until one direction separates them: then the model "knows" which is true, whatever it says.',
  tryIt:`<div class="slider"><label for="th">Probe direction</label><input type="range" id="th" min="0" max="180" step="1" value="${th}"><b>${th}°</b></div>
  <div style="max-width:360px;margin:0 auto">${g}</div><div style="font-size:13px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 14px;margin-top:6px"><div style="display:contents">${P.sort((a,b)=>b.v-a.v).map(p=>`<div style="display:flex;justify-content:space-between;gap:6px;${(p.v>0)!==!!p[1]?'color:var(--mag);font-weight:700':''}"><span>${L.esc(p[0])}</span><span>${p.v>0?'+':''}${p.v.toFixed(1)}</span></div>`).join('')}</div></div>
  <div class="verdict ${ok===10?'same':'diff'}">${ok}/10 classified correctly${ok===10?': one straight direction in activation space separates true from false.':'. Ringed dots land on the wrong side. Keep rotating.'}</div>
@@ -69,6 +72,19 @@ steps:[
  why:`<p>Models need to represent far more concepts than they have neurons, so they pack them in overlapping directions, called <b>superposition</b>. A <b>sparse autoencoder</b> is a second network trained to rewrite each activation as a few active "features" out of a huge dictionary. In 2024 Anthropic extracted about 34 million features from Claude 3 Sonnet, including features for the Golden Gate Bridge, code bugs, deception and sycophancy. OpenAI and Google DeepMind published similar dictionaries for GPT-4 and Gemma.</p>`,
  deeper:`<p>Features are found automatically and then labelled, usually by another model reading the texts that activate them most. Labels can be wrong or too narrow, and features don't capture everything: some of the activation is always left unexplained. Researchers measure how much of the model's behaviour survives when you replace its activations with the features.</p>`})},
  bind(L){const S=L.S('ip');$('#sp').onchange=e=>{S.sp=e.target.checked;L.rerender()};document.querySelectorAll('#pane [data-ex]').forEach(b=>b.onclick=()=>{S.ex=+b.dataset.ex;L.rerender()})}},
+{id:'ip-steer',name:'Turning a feature up',short:'steering',focus:['feats','graph','model','out'],
+ render(L){const S=L.S('ip'),k=S.stv??0;const out=STEER.reduce((a,s)=>k>=s[0]?s:a,STEER[0]);
+ return L.page({lede:'If a feature really stands for a concept, turning it up should change what the model does. That is the test here: first see where one feature fires, then turn it up by hand.',
+ tryTitle:'Try it: turn the feature up',
+ tryIt:`<p style="margin:0 0 6px">A learned feature that responds to the Golden Gate Bridge. How strongly it fires on each token:</p>
+ <p style="font-size:18px;line-height:2;margin:0 0 12px">${ACT.map(([t,a])=>`<span style="background:color-mix(in srgb,var(--brown) ${Math.round(a*90)}%,transparent);border-radius:4px;padding:2px 3px">${L.esc(t)}</span>`).join(' ')}</p>
+ <p style="margin:0 0 6px">Now turn the feature up artificially while the model answers <b>"What's a good weekend plan?"</b></p>
+ <div class="slider"><label for="stv">Feature strength</label><input type="range" id="stv" min="0" max="10" step="1" value="${k}"><b>${k}×</b></div>
+ <div class="bub a ${k>=9?'bad':''}"><small>Model, steered</small>${L.esc(out[1])}</div>
+ <p class="note">Based on Anthropic's 2024 "Golden Gate Claude" demo, where amplifying this feature made the model bring up the bridge constantly and even claim to be it. Activations and answers here are illustrative.</p>`,
+ why:`<p>Changing a feature while the model runs is called <b>steering</b>. It shows that the feature causes the behaviour and doesn't just appear at the same time. If we can find features related to unsafe behaviour, such as deception or flattery, we can monitor them during use, check whether training changed them, and maybe correct them directly. It's like moving from watching a patient's behaviour to reading a brain scan.</p>`,
+ deeper:`<p>Steering is a blunt tool: turned up too far, as at 9× here, the model loses the thread of the question. Prompts and fine-tuning are still the usual ways to change behaviour.</p>`})},
+ bind(L){$('#stv').oninput=e=>{L.S('ip').stv=+e.target.value;L.rerender()}}},
 {id:'ip-circuit',name:'Tracing a circuit',short:'Dallas → Texas → Austin',focus:['feats','graph','model','out'],
  render(L){const S=L.S('ip'),sw=!!S.sw,st=S.cs??3;
  const N=[{id:'d',t:'"Dallas"',x:60,y:190,k:'tok'},{id:'c',t:'"capital"',x:200,y:190,k:'tok'},{id:'tx',t:sw?'California':'Texas',x:60,y:110,k:'f',sw:1},{id:'sc',t:'say a capital',x:200,y:110,k:'f'},{id:'sa',t:sw?'say Sacramento':'say Austin',x:130,y:40,k:'f'},{id:'o',t:sw?'Sacramento':'Austin',x:300,y:40,k:'out'}];
@@ -93,7 +109,7 @@ steps:[
  tryIt:QS.map((q,i)=>{const a=S.qa[i];return `<div style="margin-bottom:12px"><p style="margin:0 0 6px"><b>${i+1}.</b> ${q.q}</p><div class="row">${TOOLS.map((t,j)=>`<button class="choice${a===j?(j===q.a?' good':' badc'):a!=null&&j===q.a?' good':''}" data-qi="${i}" data-tj="${j}">${t[0]}</button>`).join('')}</div>${a!=null?`<small style="color:var(--soft)">${TOOLS[q.a][0]}: ${TOOLS[q.a][1]}.</small>`:''}</div>`}).join(''),
  tryTitle:'Try it: pick the tool',
  why:`<p>Real uses so far: in a 2025 Anthropic experiment, teams were given a model secretly trained with a hidden objective, and the teams allowed to use sparse-autoencoder features found it fastest. Interpretability checks are now part of some pre-release safety assessments, for example looking for features linked to deception or to the model recognising it is being evaluated. Probes are tested as cheap monitors for harmful requests.</p>`,
- deeper:`<p>Limits: today's methods explain only a fraction of what large models compute, labels can mislead, and a model could in principle represent things in ways our tools miss. That is why interpretability is used alongside behavioural testing, red-teaming and monitoring (see Validation, Red-teaming and Safety), not instead of them. The goal many researchers name is to reliably detect most model problems by looking inside before deployment.</p>`})},
+ deeper:`<p>Limits: today's methods explain only a fraction of what large models compute, labels can mislead, and a model could in principle represent things in ways our tools miss. That is why interpretability is used alongside behavioural testing, red-teaming and monitoring (see the Evaluation section, Red-teaming and Safety), not instead of them.</p><p>Another window is the model's written reasoning ("chain of thought") in reasoning models. Monitoring it can reveal plans such as gaming a test, but the text doesn't always reflect what drove the answer, and training against "bad thoughts" can teach models to hide them.</p><p>The goal many researchers name is to reliably detect most model problems by looking inside before deployment.</p>`})},
  bind(L){document.querySelectorAll('#pane [data-qi]').forEach(b=>b.onclick=()=>{L.S('ip').qa[+b.dataset.qi]=+b.dataset.tj;L.rerender()})}}
 ]});
 }

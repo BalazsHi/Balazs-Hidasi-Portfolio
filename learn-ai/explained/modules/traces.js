@@ -54,7 +54,7 @@ steps:[
  <div class="tile" style="margin-top:10px;border-left:5px solid var(${sp.err?'--mag':KC[sp.k]})"><small>${sp.err?'Error span':'Span'} · started ${(sp.s/1000).toFixed(2)} s · took ${(sp.d/1000).toFixed(2)} s</small><b>${L.esc(sp.n)}</b>
  <pre class="code" style="margin:6px 0 0">${L.esc(Object.entries(sp.a).map(([k,v])=>k+': '+v).join('\n'))}</pre></div>
  <div class="stats"><div><b>${RUN.length-1}</b>spans</div><div><b>${(tin/1000).toFixed(1)}k / ${tout}</b>tokens in / out</div><div><b>14.2 s</b>total, 3.5 s waiting for a human</div></div>
- <p class="note">A made-up but realistic run. Colours: pink model calls, blue tools, brown retrieval, grey human approval; the red span is an error the agent recovered from.</p>`,
+ <p class="note">A made-up but realistic run. Colours: amber model calls, teal tools, violet retrieval, grey human approval; the tool call with its name in amber is an error the agent recovered from.</p>`,
  why:`<p>Notice what a plain chat log would hide: the refund first failed because of a spending limit, the agent asked a human, and the wait for approval was the slowest step. Traces answer "what happened, in what order, with what data, how long, how much" for every run, which is the foundation for debugging, evaluation, monitoring and audit.</p>`,
  deeper:`<p>Traces use the same model as distributed tracing in software (OpenTelemetry): a tree of spans, each with a start time, duration, status and attributes. OpenTelemetry has semantic conventions for generative-AI spans (model name, token counts, tool calls), and tools such as Langfuse, LangSmith, Arize Phoenix, Braintrust and W&B Weave store and visualise them.</p>`})},
  bind(L){document.querySelectorAll('#pane [data-sp]').forEach(b=>b.onclick=()=>{L.S('tr').sel=+b.dataset.sp;L.rerender()})}},
@@ -75,7 +75,7 @@ steps:[
  ${TR.map((t,j)=>`<tr><td>${t.id}</td><td>${t.ok?'yes':'no'}</td>${res[j].map(x=>x===null?'':`<td><span class="tag2 ${x?'ok':'no'}">${x?'pass':'fail'}</span></td>`).join('')}<td><b>${res[j].every(x=>x!==0)&&t.ok?'pass':'fail'}</b></td></tr>`).join('')}</tbody></table></div>
  <div class="grid2" style="margin-top:10px"><div class="tile"><small>Judged by final outcome only</small><span class="big">${okOnly}/8</span></div><div class="tile"><small>With trajectory checks</small><span class="big" style="color:var(--mag)">${TR.filter((t,j)=>t.ok&&res[j].every(x=>x!==0)).length}/8</span></div></div>
  <p class="note">Real checks over 8 made-up traces. Turn on more checks and watch "happy" runs that broke a rule get caught.</p>`,
- why:`<p>Trace-based evaluation combines cheap deterministic checks (was the policy tool called before the refund tool? did spending stay under the limit? how many steps?) with LLM judges for fuzzier questions (was the reply polite and accurate?). Run the same checks on a fixed test set before every change, and on a sample of live traffic afterwards. All the cautions from the Validation module apply.</p>`,
+ why:`<p>Trace-based evaluation combines cheap deterministic checks (was the policy tool called before the refund tool? did spending stay under the limit? how many steps?) with LLM judges for fuzzier questions (was the reply polite and accurate?). Run the same checks on a fixed test set before every change, and on a sample of live traffic afterwards. All the cautions from Grading answers apply. For more, see Testing AI apps.</p>`,
  deeper:`<p>Common agent metrics: task success, steps and tokens per task, tool error rate, policy violations, and human-escalation rate. For coding agents, the strongest check is often executable: do the tests pass in a clean environment?</p>`})},
  bind(L){document.querySelectorAll('#pane [data-c]').forEach(c=>c.onchange=()=>{L.S('tr').ck[+c.dataset.c]=c.checked?1:0;L.rerender()})}},
 {id:'tr-monitor',name:'Monitoring in production',short:'spot regressions fast',focus:['store','mon','audit'],
@@ -87,7 +87,7 @@ steps:[
  <div class="verdict ${al.length&&al.every(d=>d>=9&&d<=11)&&al.includes(9)?'diff':'same'}">${!al.length?'No alerts: the regression would go unnoticed.':al.some(d=>d<9||d>11)?`Alerts on days ${al.join(', ')}: some are false alarms on normal days. People learn to ignore noisy alerts.`:al.includes(9)?`Alerts on days ${al.join(', ')}: caught on the first day, no false alarms.`:`Alerts on days ${al.join(', ')}: caught, but late.`}</div>
  <p class="note">Made-up data. The fix shipped on day 12.</p>`,
  why:`<p>Model providers update models, prompts get edited, tools change their APIs, users change behaviour. Monitoring trace metrics (errors, cost, latency, success, escalations) catches regressions within hours. Safety teams also monitor traces for misuse patterns and prompt-injection attempts across many conversations, which no single conversation reveals.</p>`,
- deeper:`<p>Traces also serve as an <b>audit log</b>: who asked the agent to do what, which data it accessed and which actions it took, increasingly required for compliance in finance, health and under the EU AI Act's record-keeping rules for high-risk systems.</p>`})},
+ deeper:`<p>Traces also serve as an <b>audit log</b>: who asked the agent to do what, which data it accessed and which actions it took, increasingly required for compliance in finance, health and under the EU AI Act's record-keeping rules for high-risk systems (these apply from December 2027).</p>`})},
  bind(L){const S=L.S('tr');document.querySelectorAll('#pane [data-m]').forEach(b=>b.onclick=()=>{S.m=+b.dataset.m;L.rerender()});$('#th').oninput=e=>{S.th=S.th||{};S.th[S.m??0]=+e.target.value;L.rerender()}}},
 {id:'tr-data',name:'From traces to training data',short:'and other uses',focus:['store','evals','data','model'],
  render(L){const S=L.S('tr'),red=S.red??true;
@@ -100,7 +100,7 @@ steps:[
  <p style="margin:12px 0 6px;font-weight:600">What traces are used for</p>
  <div class="grid2">${USES.map(([a,b])=>`<div class="tile"><b>${a}</b><small>${b}</small></div>`).join('')}</div>`,
  tryTitle:'Try it: export a run as a training example',
- why:`<p>The loop closes here: agents produce traces, evaluations score them, the best become training data (Fine-tuning, RLHF, Self-improvement), failures become tests (Validation, Red-teaming), and monitoring watches the next version. Teams that log well improve fastest.</p>`,
+ why:`<p>The loop closes here: agents produce traces, evaluations score them, the best become training data (Fine-tuning, RLHF, Self-improvement), failures become tests (Test pipelines, Red-teaming), and monitoring watches the next version. Teams that log well improve fastest.</p>`,
  deeper:`<p>When using traces for training, filter by verified success (not just "the user didn't complain"), balance task types, remove personal data, and respect customer agreements: many business contracts forbid training on customer data, and providers' enterprise terms usually promise not to.</p>`})},
  bind(L){$('#red').onchange=e=>{L.S('tr').red=e.target.checked;L.rerender()}}}
 ]});

@@ -1,4 +1,4 @@
-/* Economics of AI module */
+/* Economics module */
 {
 const $=s=>document.querySelector(s);
 const PR=[
@@ -9,13 +9,13 @@ const PR=[
 const CAPEX=[['Amazon',220],['Alphabet',200],['Microsoft',170],['Meta',140]];
 const CHAIN=[
  {n:'Chips',k:'Nvidia',v:'Nvidia: $115.8B revenue in one quarter (Aug-Oct 2026), $107.6B of it from data centres, up 110% in a year.',m:'Highest margins in the chain; also AMD, Google TPUs, Amazon Trainium, Broadcom, TSMC (which manufactures almost all of them).'},
- {n:'Data centres and energy',k:'builders and utilities',v:'About $730B of 2026 capital spending by Amazon, Alphabet, Microsoft and Meta alone, much of it buildings, power and cooling (see Data centres & energy).',m:'Construction firms, power equipment makers and utilities are among the surprise winners.'},
+ {n:'Data centres and energy',k:'builders and utilities',v:'About $730B of 2026 capital spending by Amazon, Alphabet, Microsoft and Meta alone, much of it buildings, power and cooling (see Data centres).',m:'Construction firms, power equipment makers and utilities are among the surprise winners.'},
  {n:'Cloud platforms',k:'AWS, Azure, Google Cloud, Oracle',v:'Google Cloud revenue grew 103% to $30.7B in Q3 2026. Labs sign huge multi-year compute contracts: Anthropic has committed at least $121B to Alphabet, $110B to Amazon and $45B to Microsoft.',m:'They rent compute to labs and sell models to enterprises.'},
  {n:'Model labs',k:'Anthropic, OpenAI, Google DeepMind, xAI, open-model labs',v:'Annualised revenue: Anthropic about $81B (Oct 2026, listed on Nasdaq in Nov 2026); OpenAI about $50B (Nov 2026). Training and serving costs are enormous, so profits are uncertain.',m:'Revenue grows very fast, but so does spending on compute.'},
  {n:'Apps and services',k:'software companies, startups',v:'Coding tools, customer service, office copilots and vertical apps (legal, medical, finance) resell model capability with their own data and workflows.',m:'Competition is fierce and model prices keep falling, which squeezes thin wrappers but helps those with unique data or distribution.'},
- {n:'Users and the economy',k:'businesses, workers, consumers',v:'Labour productivity in AI-exposed US industries is up over 20% since late 2022, versus 3% elsewhere (Anthropic Economic Index, Dec 2026). Much of the value goes to users as cheaper or free services, which GDP statistics capture poorly.',m:'The open question: how gains are split between companies, workers and consumers (see Society & work).'}];
+ {n:'Users and the economy',k:'businesses, workers, consumers',v:'Labour productivity in AI-exposed US industries is up over 20% since late 2022, versus 3% elsewhere (Anthropic Economic Index, Dec 2026). Much of the value goes to users as cheaper or free services, which GDP statistics capture poorly.',m:'The open question: how gains are split between companies, workers and consumers (see Jobs & work).'}];
 
-(window.MODS_EXT=window.MODS_EXT||[]).push({id:'econ',name:'Economics of AI',
+(window.MODS_EXT=window.MODS_EXT||[]).push({id:'econ',name:'Economics',
 scene:{nodes:[
  {id:'chips',kind:'chip',at:[0,0],label:'Chips'},
  {id:'dc',kind:'racks',at:[1,0],label:'Data centres'},

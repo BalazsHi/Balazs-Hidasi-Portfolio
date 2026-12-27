@@ -6,9 +6,10 @@ const inSite=parent!==self,here=document.currentScript?.dataset.route||'home',wi
 const SWITCH=['','Another view, any time','The bar at the bottom opens the same idea in another route. The way back takes you exactly to where you left off.'];
 const T={
 home:[['.routes','Three ways into the same subject','Intuition builds on everyday problems. Explained shows the machinery in 3D. The Simulator gives you broken AI systems to fix.'],
+['.pr','Then practise on a whole system','The AI risk lab is longer than a simulator incident. You check a bank’s AI agent from the first test to the signed finding.'],
 ['.lv','Not sure? Answer three questions','They suggest a route for you. Nothing is marked.'],
-['#map','Or go straight to a topic','Every topic can be opened in each route. A tick shows what you have finished.'],
-['#bar','Always at the top','Learn AI brings you back to this page. The tabs continue each route where you left it. Study cards explain the words you keep hearing, and the search finds the rest.']],
+['#pt','Short on time? Take a path','Eight to ten topics in a good order. A bar at the top then shows where you are and takes you to the next topic. Below the paths you find all 30 topics.'],
+['#bar','Always at the top','Learn AI brings you back to this page. The first three tabs are for learning, and each continues where you left it. Behind the first line you test yourself with study cards and a quiz, and behind the second you practise in the AI risk lab.']],
 intuition:[['#intro','1. Read the situation first',()=>`Every chapter starts with a small everyday problem. It is always ${innerWidth>820?'here, at the top right':'at the top'}.`],
 ['#stage','2. Then have a go',()=>`This is where you try things out. You can’t break anything, and wrong guesses teach the most.`],
 ['#after','3. See what you noticed','After you have tried it, the idea behind it appears here, together with its technical term and the button to the next chapter.'],

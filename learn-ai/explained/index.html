@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How AI works</title>
-<meta name="claude:search" content="How AI works: an interactive, visual course on large language models and modern AI in five sections. How models work (Transformers and mixture of experts, reasoning models, vision, multimodal input and robotics, image, audio and video generation); training and improving models (pre-training with backpropagation, fine-tuning, RLHF, distillation, self-improvement of prompts, memory, harness, evaluators, weights and AI research); building with AI (when to use AI and which tasks fit, frontier and open models with benchmarks, platforms and tools by category, cloud, authentication and APIs, prompts, system prompts, MCP and plugins, RAG, agent harnesses, agent traces); trust and safety (benchmarks such as MMLU, GPQA, Humanity's Last Exam, SWE-bench and ARC-AGI, validation, red-teaming, safety, interpretability, responsible AI); AI and society (jobs and the labour market, economics of AI, data centres and energy). Each topic has a rotatable 3D diagram and hands-on examples before theory.">
+<meta name="claude:search" content="How AI works: an interactive, visual course on large language models and modern AI in seven sections. How LLMs work (Transformers and mixture of experts, reasoning models); training and improving models (pre-training with backpropagation, fine-tuning, RLHF, distillation, self-improvement of prompts, memory, harness, evaluators, weights and AI research); building with AI (when to use AI and which tasks fit, frontier and open models with benchmarks, platforms and tools by category, cloud, authentication and APIs, prompts, system prompts, MCP and plugins, RAG, agent harnesses, agent traces); evaluation (what to evaluate, grading closed, checkable and open tasks, rubrics, LLM judges, metrics and test sets, calibration, benchmarks such as MMLU, GPQA, Humanity's Last Exam, SWE-bench and ARC-AGI, evaluation pipelines, regression tests, A/B tests, drift, testing RAG and agents); trust and safety (red-teaming, safety, interpretability, responsible AI); vision, multimodal input and robotics, image, audio and video generation; AI and society (jobs and the labour market, economics of AI, data centres and energy). Each topic has a rotatable 3D diagram and hands-on examples before theory.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@ main{flex:1;display:grid;grid-template-columns:210px minmax(0,1fr) minmax(340px,
 #glfail{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--soft)}
 #pane{border-left:1px solid var(--line);overflow:auto;padding:20px clamp(16px,2vw,28px) 40px}
 #pane h2{font-size:clamp(28px,3vw,38px);line-height:1.05;margin:2px 0 10px;font-weight:800}
-.where{font-size:13px;color:var(--soft)}
+.where{font-size:13px;color:var(--soft)}.asof{white-space:nowrap;opacity:.85}.asof::before{content:"· "}
 .lede{font-size:17px;margin:0 0 16px}
 .try{background:var(--card);border-radius:14px;padding:16px;margin:0 0 18px;box-shadow:0 1px 0 var(--line),0 6px 20px #13242e0d}
 .try h3,.why h3{font-size:15px;margin:0 0 10px;color:var(--mag);font-weight:800}
@@ -137,7 +137,7 @@ svg text{font-family:Overpass,system-ui,sans-serif}
 .gen{font-size:20px;line-height:1.5;font-weight:600;margin:0 0 12px}
 .gen span.new{background:var(--mag);color:#fff;border-radius:4px;padding:0 3px}
 .gen span.old{color:var(--sea2)}
-.slider{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:10px;align-items:center;margin:6px 0}
+.slider{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(44px,auto);gap:10px;align-items:center;margin:6px 0}
 input[type=range]{width:100%;accent-color:var(--mag);height:32px}
 .steps{display:grid;gap:4px;margin:6px 0 0;padding:0;list-style:none}
 .steps button{width:100%;display:flex;justify-content:space-between;gap:8px;background:var(--chip);border:0;border-radius:8px;padding:8px 12px;min-height:44px;text-align:left}
@@ -216,32 +216,37 @@ label.chk{display:flex;gap:10px;align-items:center;min-height:44px;flex-wrap:now
 </main>
 <div id="probe"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="modules/icons3d.js?v=12"></script>
-<script src="modules/rag-map.js?v=12"></script>
-<script src="modules/rag.js?v=12"></script>
-<script src="modules/finetune.js?v=12"></script>
-<script src="modules/rlhf.js?v=12"></script>
-<script src="modules/distill.js?v=12"></script>
-<script src="modules/agents.js?v=12"></script>
-<script src="modules/rsi.js?v=12"></script>
-<script src="modules/validation.js?v=12"></script>
-<script src="modules/redteam.js?v=12"></script>
-<script src="modules/safety.js?v=12"></script>
-<script src="modules/pretrain.js?v=12"></script>
-<script src="modules/tools.js?v=12"></script>
-<script src="modules/traces.js?v=12"></script>
-<script src="modules/platforms.js?v=12"></script>
-<script src="modules/models.js?v=12"></script>
-<script src="modules/interp.js?v=12"></script>
-<script src="modules/rai.js?v=12"></script>
-<script src="modules/reason.js?v=12"></script>
-<script src="modules/vision.js?v=12"></script>
-<script src="modules/media.js?v=12"></script>
-<script src="modules/society.js?v=12"></script>
-<script src="modules/dc.js?v=12"></script>
-<script src="modules/fit.js?v=12"></script>
-<script src="modules/econ.js?v=12"></script>
-<script src="modules/bench.js?v=12"></script>
+<script src="modules/icons3d.js?v=16"></script>
+<script src="modules/before.js?v=16"></script>
+<script src="modules/rag-map.js?v=16"></script>
+<script src="modules/rag.js?v=16"></script>
+<script src="modules/finetune.js?v=16"></script>
+<script src="modules/rlhf.js?v=16"></script>
+<script src="modules/distill.js?v=16"></script>
+<script src="modules/agents.js?v=16"></script>
+<script src="modules/rsi.js?v=16"></script>
+<script src="modules/evals.js?v=16"></script>
+<script src="modules/grading.js?v=16"></script>
+<script src="modules/validation.js?v=16"></script>
+<script src="modules/pipeline.js?v=16"></script>
+<script src="modules/evalapps.js?v=16"></script>
+<script src="modules/redteam.js?v=16"></script>
+<script src="modules/safety.js?v=16"></script>
+<script src="modules/pretrain.js?v=16"></script>
+<script src="modules/tools.js?v=16"></script>
+<script src="modules/traces.js?v=16"></script>
+<script src="modules/platforms.js?v=16"></script>
+<script src="modules/models.js?v=16"></script>
+<script src="modules/interp.js?v=16"></script>
+<script src="modules/rai.js?v=16"></script>
+<script src="modules/reason.js?v=16"></script>
+<script src="modules/vision.js?v=16"></script>
+<script src="modules/media.js?v=16"></script>
+<script src="modules/society.js?v=16"></script>
+<script src="modules/dc.js?v=16"></script>
+<script src="modules/fit.js?v=16"></script>
+<script src="modules/econ.js?v=16"></script>
+<script src="modules/bench.js?v=16"></script>
 <script>
 {
 /* ============================================================
@@ -504,7 +509,7 @@ const STEPS=[
   <p style="margin:12px 0 0">In the 3D view the text enters at the bottom, flows up through the stacked blocks, and the bars at the top are this exact answer. Drag to turn it around.</p>`:''}
   </div>
   <section class="why"><h3>What's happening</h3>
-  <p>Every essay, poem or line of code a chatbot writes is produced by repeating this one guess, one token at a time. The model never plans the whole answer; it just gets very good at the next step.</p>
+  <p>Every essay, poem or line of code a chatbot writes is produced by repeating this one guess, one token at a time. It writes no draft first. Researchers have found, though, that a good guesser prepares ahead inside, for example picking a rhyme before the line begins (see Interpretability).</p>
   <p>Each step of this tour lights up one part of the machine:</p>
   <ol class="steps">${STEPS.slice(1).map(s=>`<li><button data-go="${s.id}">${esc(s.name)}<span>${esc(s.short)}</span></button></li>`).join('')}</ol></section>
   <details><summary>Go deeper: how big is the real thing?</summary><p>The 3D model is shaped like GPT-2 small (2019): 124 million learned numbers, 12 blocks, 12 attention heads per block, 768 numbers per token, a vocabulary of 50,257 tokens and room for 1,024 tokens of context.</p><p>Today's frontier models use the same recipe, much wider and deeper, with refinements such as rotary position embeddings, RMSNorm, SwiGLU feed-forward layers and mixture-of-experts.</p></details>`},
@@ -610,7 +615,7 @@ const STEPS=[
  ${p.neurons.map(([n,a],i)=>`<div class="neu"><span class="nm">${esc(n)}</span><button class="sw${st.ko[i]?' off':''}" data-ko="${i}" aria-pressed="${!!st.ko[i]}">${st.ko[i]?'Switched off':'Switch off'}</button><span class="act"><i style="width:${a*100}%"></i></span></div>`).join('')}
  <p style="margin:14px 0 0">Model's prediction${any?' with those neurons off':''}:</p>${bars(pr.slice(0,5))}
  <p class="note">Neuron names describe what they seem to respond to; real neurons are messier, and one neuron often mixes several ideas. The experiment mirrors research that located and edited facts inside feed-forward layers (Geva et al. 2021; Meng et al. 2022).</p></div>
- <section class="why"><h3>What's happening</h3><p>Each token's vector is blown up to four times its size (768 → 3,072 neurons), passed through a simple on/off-ish curve, and squeezed back down. Each neuron acts like a detector ("is this about the Eiffel Tower?") paired with something to write ("lean towards Paris"). About two-thirds of GPT-2's parameters are here.</p></section>
+ <section class="why"><h3>What's happening</h3><p>Each token's vector is blown up to four times its size (768 → 3,072 neurons), passed through a simple on/off-ish curve, and squeezed back down. Each neuron acts like a detector ("is this about the Eiffel Tower?") paired with something to write ("lean towards Paris"). About two-thirds of each block's parameters are here, a little under half of the whole model.</p></section>
  <details><summary>Go deeper: the math</summary><p><code>FFN(x) = W₂ · GELU(W₁x + b₁) + b₂</code>, with W₁ of size 3,072×768 and W₂ of size 768×3,072. Newer models often use a gated variant (SwiGLU) or route each token to a few of many expert FFNs (mixture-of-experts).</p></details>`},
  bind(){document.querySelectorAll('[data-ko]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ko;st.ko[i]=!st.ko[i];drawBars();renderPane()})}},
 {id:'moe',name:'Mixture of experts',short:'huge models, small cost per token',focus:['mlp','resid'],cam:[9,13,-.6,1.1],
@@ -665,13 +670,20 @@ const STEPS=[
  enter(){},
  bind(){$('#g1').onclick=()=>{if(st.gen<P().cont.length){st.gen++;build();renderPane();camFor(curStep())}};$('#g0').onclick=()=>{st.gen=0;build();renderPane();camFor(curStep())}}}
 ];
+/* when the facts were last checked; build.py makes sure that all three routes and the website say the same */
+const ASOF='December 2026';
 const EXT=window.MODS_EXT||[];
+/* on a learning path of the website: the topic that comes next there, or its end */
+let PN=null;
+const FULL={rlhf:'Reinforcement learning from human feedback (RLHF)',rag:'Retrieval-augmented generation (RAG)'};
 const SECTIONS=[
- {id:'how',name:'How models work',mods:['transformer','reason','vision','media']},
- {id:'adapt',name:'Training & improving models',mods:['pretrain','finetune','rlhf','distill','rsi']},
- {id:'build',name:'Building with AI',mods:['fit','models','platforms','tools','rag','agents','traces']},
- {id:'trust',name:'Trust & safety',mods:['bench','validation','redteam','safety','interp','rai']},
- {id:'soc',name:'AI & society',mods:['society','econ','dc']}];
+ {id:'how',name:'How LLMs work',mods:['before','transformer','reason']},
+ {id:'adapt',name:'Training',mods:['pretrain','finetune','rlhf','distill','rsi']},
+ {id:'build',name:'Building',mods:['fit','models','platforms','tools','rag','agents','traces']},
+ {id:'eval',name:'Evaluation',mods:['evals','grading','validation','bench','pipeline','evalapps']},
+ {id:'trust',name:'Trust & safety',mods:['redteam','safety','interp','rai']},
+ {id:'beyond',name:'Beyond text',mods:['vision','media']},
+ {id:'soc',name:'Society',mods:['society','econ','dc']}];
 const ALL=[{id:'transformer',name:'Transformers',steps:STEPS},...EXT];
 const MODS=SECTIONS.flatMap(sec=>sec.mods.map(id=>{const m=ALL.find(x=>x.id===id);if(m)m.sec=sec.id;return m}).filter(Boolean));
 SECTIONS.forEach(sec=>sec.mods=sec.mods.filter(id=>MODS.some(m=>m.id===id)));
@@ -799,10 +811,11 @@ let paneFor=null;
 function renderPane(){const m=curMod();const pane=$('#pane');
  const s=curStep(),i=m.steps.indexOf(s),nx=m.steps[i+1],pv=m.steps[i-1];
  const mi=MODS.indexOf(m),nm=MODS[mi+1];
- const tmp=document.createElement('div');tmp.innerHTML=`<p class="where">${esc((SECTIONS.find(x=>x.id===m.sec)||{}).name||"")} › ${esc(m.name)} · step ${i+1} of ${m.steps.length}</p><h2>${esc(s.name)}</h2>${s.render(LX)}
- <div class="nextbar">${pv?`<button class="btn alt" data-go="${pv.id}">← ${esc(pv.name)}</button>`:'<span></span>'}${nx?`<button class="btn" data-go="${nx.id}">${esc(nx.name)} →</button>`:nm?`<button class="btn mag" data-go="${nm.steps[0].id}">Next module: ${esc(nm.name)} →</button>`:''}</div>`;
+ const tmp=document.createElement('div');tmp.innerHTML=`<p class="where">${esc((SECTIONS.find(x=>x.id===m.sec)||{}).name||"")} › ${esc(FULL[m.id]||m.name)} · step ${i+1} of ${m.steps.length} <span class="asof">Checked ${ASOF}</span></p><h2>${esc(s.name)}</h2>${s.render(LX)}
+ <div class="nextbar">${pv?`<button class="btn alt" data-go="${pv.id}">← ${esc(pv.name)}</button>`:'<span></span>'}${nx?`<button class="btn" data-go="${nx.id}">${esc(nx.name)} →</button>`:PN?`<button class="btn mag" ${PN.id?`data-go="${MODS.find(x=>x.id===PN.id).steps[0].id}"`:'data-pathend'}>${PN.id?`Next on your path: ${esc(PN.name)} →`:`Path finished: ${esc(PN.end)}`}</button>`:nm?`<button class="btn mag" data-go="${nm.steps[0].id}">Next topic: ${esc(nm.name)} →</button>`:''}</div>`;
  if(paneFor===s.id)morph(pane,tmp);else{pane.replaceChildren(...tmp.childNodes);paneFor=s.id}
  s.bind&&s.bind(LX);
+ const pe=pane.querySelector('[data-pathend]');if(pe)pe.onclick=()=>parent.postMessage({pathend:1},'*');
  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go);pane.scrollTop=0;if(matchMedia('(max-width:900px)').matches)stage.scrollIntoView({behavior:reduce?'auto':'smooth'})})}
 function go(id){const prev=st.step;st.seen[prev]=1;if(prev==='mlp'&&id!=='mlp')st.ko={};
  const m=modOf(id)||MODS[0];const modChanged=m.id!==st.mod;st.mod=m.id;st.step=m.steps.some(s=>s.id===id)?id:m.steps[0].id;st.last[m.id]=st.step;const s=curStep();
@@ -825,7 +838,7 @@ SCR.forEach(([a,bl,br])=>{const m=$(a);const step=()=>Math.max(160,m.clientWidth
  m.addEventListener('scroll',modScrollUI)});
 addEventListener('resize',modScrollUI);
 let told;function renderAll(){if(parent!==self&&told!==st.step){told=st.step;parent.postMessage({at:st.mod,s:st.step},'*')}renderMods();renderRail();renderPane()}
-addEventListener('message',e=>{if(e.source===parent&&parent!==self&&modOf(e.data?.open)){const o=e.data.open,p=e.data.step;go(p&&modOf(p)?p:st.last[o]||o)}});
+addEventListener('message',e=>{if(e.source!==parent||parent===self)return;if('path'in(e.data||{})){if(JSON.stringify(PN)!==JSON.stringify(e.data.path)){PN=e.data.path;renderPane()}}if(modOf(e.data?.open)){const o=e.data.open,p=e.data.step;go(p&&modOf(p)?p:st.last[o]||o)}});
 window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);h=MOVED[h]||h;if(modOf(h)&&h!==st.step)go(h)});
 
 let TK=null,tkP=null;
@@ -844,6 +857,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d)):start(window.clau
 }
 </script>
 <script src="../guide.js?v=2" data-route="explained"></script>
-<script src="../tour.js?v=4" data-route="explained"></script>
+<script src="../tour.js?v=8" data-route="explained"></script>
 </body>
 </html>

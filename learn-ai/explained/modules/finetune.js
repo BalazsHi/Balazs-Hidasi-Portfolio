@@ -30,7 +30,7 @@ scene:{nodes:[
 steps:[
 {id:'ft-play',name:'Same model, new habits',short:'what fine-tuning changes',focus:'all',
  render(L){const S=L.S('ft'),i=S.stage??0,st=STAGES[i];
- return L.page({lede:'Fine-tuning is the next stage of training after pre-training (see How models work): labs use it to turn a base model into an assistant, and you can use it to adapt a model to your own task. A pretrained model already writes fluent English. Fine-tuning keeps that and teaches it habits: a style, a format, a skill, by showing it many examples of exactly what you want.',
+ return L.page({lede:'Fine-tuning is the next stage of training after pre-training (see Pre-training): labs use it to turn a base model into an assistant, and you can use it to adapt a model to your own task. A pretrained model already writes fluent English. Fine-tuning keeps that and teaches it habits: a style, a format, a skill, by showing it many examples of exactly what you want.',
  tryIt:`<p style="margin:0 0 6px"><b>Kiln &amp; Co.</b> (a made-up homeware shop) wants product copy in its own voice: lowercase, short, concrete, a little dry.</p>
  <div class="bub u"><small>Prompt</small>Write a product description for our ceramic mug.</div>
  <div class="slider"><label for="stg">Examples trained on</label><input type="range" id="stg" min="0" max="3" step="1" value="${i}"><b>${st.n}</b></div>
@@ -51,7 +51,7 @@ steps:[
  <div class="bub a ${bad.length?'bad':'good'}"><small>Model trained on your selection, asked about the mug</small>${L.esc(out)}</div>
  ${bad.length?`<div class="verdict same">It learned ${bad.map(e=>BADN[e.bad]).join(' and ')} from ${bad.length===1?'one example':'those examples'}.</div>`:good?'<div class="verdict diff">Clean, consistent examples give clean, consistent output.</div>':''}`,
  why:`<p>A handful of bad examples can noticeably bend a fine-tuned model, because each one is treated as "this is exactly what you should do". Good datasets are consistent in style, factually checked, varied in topic, and cover the tricky cases you care about. A few hundred excellent examples often beat tens of thousands of mediocre ones.</p>`,
- deeper:`<p>Teams usually hold back some examples as a validation set the model never trains on, to measure whether it generalises (see the last step and the Validation module). Synthetic data written by a stronger model is common, which links fine-tuning to distillation.</p>`})},
+ deeper:`<p>Teams usually hold back some examples as a validation set the model never trains on, to measure whether it generalises (see the last step and Metrics & tests). Synthetic data written by a stronger model is common, which links fine-tuning to distillation.</p>`})},
  bind(L){document.querySelectorAll('#pane [data-i]').forEach(c=>c.onchange=()=>{L.S('ft').inc[+c.dataset.i]=c.checked?1:0;L.rerender()})}},
 {id:'ft-grad',name:'Gradient descent',short:'how weights get nudged',focus:['loop','loss','base'],
  render(L){const S=L.S('ft');S.p=S.p||[-2,2];S.path=S.path||[S.p.slice()];const lr=S.lr??.1;const P=S.p;const loss=f(P[0],P[1]);
@@ -91,7 +91,7 @@ steps:[
  <div class="grid2" style="margin-top:10px"><div class="tile"><small>Full update, one matrix</small><span class="big">${fmt(full)}</span></div><div class="tile"><small>LoRA, one matrix</small><span class="big" style="color:var(--mag)">${fmt(lo)}</span></div></div>
  <p style="margin:10px 0 0">That's <b>${(ratio*100).toFixed(ratio<.01?2:1)}%</b> of the weights. Across ${layers} layers × ${mats} attention matrices: <b>${fmt(lo*layers*mats)}</b> trainable numbers instead of ${fmt(full*layers*mats)}.</p>
  <p class="note">Real arithmetic. 4,096 wide with 32 layers is roughly the shape of a 7-billion-parameter model.</p>`,
- why:`<p>The bet behind LoRA (Hu et al. 2021): the change fine-tuning needs is simple, so it can be written as a low-rank product A×B. Training only A and B uses far less memory, the result is a file of a few megabytes, and one base model can serve many adapters, one per task or customer, swapped in at run time.</p>`,
+ why:`<p>The bet behind LoRA (Hu et al. 2021): the change fine-tuning needs is simple, so it can be written as a low-rank product A×B. Training only A and B uses far less memory, the result is a file of some tens of megabytes instead of many gigabytes, and one base model can serve many adapters, one per task or customer, swapped in at run time.</p>`,
  deeper:`<p>QLoRA (2023) also stores the frozen base model in 4-bit precision, so fine-tuning a large model fits on a single GPU. LoRA is one of several parameter-efficient fine-tuning (PEFT) methods. Higher rank gives more capacity; ranks of 8 to 64 are typical.</p>`})},
  bind(L){const S=L.S('ft');$('#dd').oninput=e=>{S.d=[1024,2048,4096,8192][+e.target.value];L.rerender()};$('#rr').oninput=e=>{S.r=+e.target.value;L.rerender()}}},
 {id:'ft-stop',name:'Knowing when to stop',short:'overfitting and forgetting',focus:['loss','loop','ft','out'],

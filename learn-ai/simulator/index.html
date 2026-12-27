@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI incident simulator</title>
-<meta name="claude:search" content="A flight-simulator style game for learning why AI systems fail in production. 25 incidents in five sections, one for each topic: how models work, training and improving models, building with AI, trust and safety, AI and society. The learner reads instruments, commits to a diagnosis, applies fixes and reruns the system. Dark cockpit strip with dials, teal and amber.">
+<meta name="claude:search" content="A flight-simulator style game for learning why AI systems fail in production. 30 incidents in seven sections, one for each topic: how LLMs work, training and improving models, building with AI, trust and safety, AI and society. The learner reads instruments, commits to a diagnosis, applies fixes and reruns the system. Dark cockpit strip with dials, teal and amber.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -84,14 +84,15 @@ pre{background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 12px;
 <div id="deb" hidden></div>
 <main class="wrap work"><section><h3>Read the instruments</h3><p class="sub">Each one costs time. Open what you'd need to be sure.</p><div class="insts" id="insts"></div><div class="panel" id="panel"></div></section><section id="side"></section></main>
 <p class="wrap foot" id="foot"></p>
-<script src="kit.js?v=2"></script>
-<script src="incidents/how.js?v=2"></script>
-<script src="incidents/adapt.js?v=2"></script>
-<script src="incidents/build.js?v=2"></script>
-<script src="incidents/trust.js?v=2"></script>
-<script src="incidents/society.js?v=2"></script>
-<script src="engine.js?v=2"></script>
+<script src="kit.js?v=5"></script>
+<script src="incidents/how.js?v=5"></script>
+<script src="incidents/adapt.js?v=5"></script>
+<script src="incidents/build.js?v=5"></script>
+<script src="incidents/eval.js?v=5"></script>
+<script src="incidents/trust.js?v=5"></script>
+<script src="incidents/society.js?v=5"></script>
+<script src="engine.js?v=7"></script>
 <script src="../guide.js?v=2" data-route="simulator"></script>
-<script src="../tour.js?v=4" data-route="simulator"></script>
+<script src="../tour.js?v=8" data-route="simulator"></script>
 </body>
 </html>

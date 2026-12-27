@@ -69,11 +69,11 @@ const CH=[
  a:`<p>The last line never changed. The place did, from school to the airport to the station, because of what came before it.</p><p>This is the only game a model like ChatGPT or Claude is playing underneath: given everything so far, what comes next? It sounds small. But guessing well means picking up on people, places, plans and tone.</p><p>So how would you build a machine that is good at this?</p>`,
  lim:'Chat models get further training after this, to be helpful and follow instructions. The guessing game stays the foundation.'},
 {id:'peephole',n:'The peephole',h:'What if you only saw the last few words?',
- i:'A first idea is to look at the last couple of words and suggest what usually follows, much as older phone keyboards did. Widen the peephole and watch the guess.',
+ i:'Older phone keyboards looked at only the last few words. Widen the peephole and watch the guess.',
  stage(){const n=S.peep;return `<p class="peep say">${W.map((w,i)=>`<span class="${i<W.length-n?'hid':KEY[w]?'key':''}">${w}</span>`).join(' ')} <span class="blank">?</span></p>
  <label><span class="ask" style="display:block">You can see the last ${n} words</span><input type="range" id="peep" min="1" max="${W.length}" value="${n}"></label>${bars(peepGuess(n))}`},
  idea:'The word that matters most can be the one furthest away.',
- a:`<p>With a tiny peephole the guess is bland. Halfway it's worse: “German” comes into view and the guess is confident and wrong. Only when “Lisbon” appears, 21 words back, does the right answer show up.</p><p>There's no safe width for the peephole. The machine has to be able to reach back to any earlier word, however far away it is.</p><p>That solves one problem and creates the next. If everything is in view, what should it pay attention to?</p>`,
+ a:`<p>Only when “Lisbon” appears, 21 words back, does the right answer show up. The machine has to be able to reach back to any earlier word, however far away it is.</p><p>How earlier designs struggled with this is the story of Before Transformers. Here comes the next problem: if everything is in view, what should it pay attention to?</p>`,
  lim:'Real models do have a limit to how much they can see at once, but it is large: often hundreds of pages.'},
 {id:'it',n:'What does “it” mean?',h:'Which word is “it” talking about?',
  i:'Tap the object that “it” refers to. Then change one word at the end of the sentence and try again.',

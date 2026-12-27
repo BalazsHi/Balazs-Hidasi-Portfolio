@@ -1,4 +1,4 @@
-/* Training & improving models */
+/* Training */
 {
 const {sig,R,rng,gauss,bar,li,cols,line,inc}=SX;
 inc({id:'pretrain',tab:'The model that recites cookie banners',h:'Three times the data, and the model got worse',
