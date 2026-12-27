@@ -216,6 +216,7 @@ label.chk{display:flex;gap:10px;align-items:center;min-height:44px;flex-wrap:now
 </main>
 <div id="probe"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="narration.js"></script>
 <script src="modules/icons3d.js?v=16"></script>
 <script src="modules/before.js?v=16"></script>
 <script src="modules/rag-map.js?v=16"></script>
@@ -811,7 +812,7 @@ let paneFor=null;
 function renderPane(){const m=curMod();const pane=$('#pane');
  const s=curStep(),i=m.steps.indexOf(s),nx=m.steps[i+1],pv=m.steps[i-1];
  const mi=MODS.indexOf(m),nm=MODS[mi+1];
- const tmp=document.createElement('div');tmp.innerHTML=`<p class="where">${esc((SECTIONS.find(x=>x.id===m.sec)||{}).name||"")} › ${esc(FULL[m.id]||m.name)} · step ${i+1} of ${m.steps.length} <span class="asof">Checked ${ASOF}</span></p><h2>${esc(s.name)}</h2>${s.render(LX)}
+ const tmp=document.createElement('div');tmp.innerHTML=`<p class="where">${esc((SECTIONS.find(x=>x.id===m.sec)||{}).name||"")} › ${esc(FULL[m.id]||m.name)} · step ${i+1} of ${m.steps.length} <span class="asof">Checked ${ASOF}</span></p><h2>${esc(s.name)}</h2>${self.LISTEN?.html(s.id)||''}${s.render(LX)}
  <div class="nextbar">${pv?`<button class="btn alt" data-go="${pv.id}">← ${esc(pv.name)}</button>`:'<span></span>'}${nx?`<button class="btn" data-go="${nx.id}">${esc(nx.name)} →</button>`:PN?`<button class="btn mag" ${PN.id?`data-go="${MODS.find(x=>x.id===PN.id).steps[0].id}"`:'data-pathend'}>${PN.id?`Next on your path: ${esc(PN.name)} →`:`Path finished: ${esc(PN.end)}`}</button>`:nm?`<button class="btn mag" data-go="${nm.steps[0].id}">Next topic: ${esc(nm.name)} →</button>`:''}</div>`;
  if(paneFor===s.id)morph(pane,tmp);else{pane.replaceChildren(...tmp.childNodes);paneFor=s.id}
  s.bind&&s.bind(LX);
