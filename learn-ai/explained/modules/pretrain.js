@@ -18,7 +18,7 @@ const STAGES=[
  {n:'Mid-training',d:'Continue on curated data: long documents to extend the context window, more code, maths and reasoning, recent data.'},
  {n:'Supervised fine-tuning',d:'Train on example conversations written or checked by people, so it answers as an assistant.'},
  {n:'Preference and RL training',d:'RLHF, RLAIF and reinforcement learning with verifiable rewards make answers more helpful, honest and better at reasoning.'},
- {n:'Safety testing and release',d:'Red-teaming, capability evaluations and safeguards before release (see the Evaluation section, Red-teaming and Safety).'}];
+ {n:'Safety testing and release',d:'Red-teaming, capability evaluations and safeguards before release (see the Testing AI section, Red-teaming and Safety).'}];
 const WHY=[
  {t:'A question',p:'What is the capital of Australia?',b:'What is the capital of Austria? What is the capital of Belgium? What is the capital of Brazil? Test your knowledge with our geography quiz!',g:'The capital of Australia is Canberra (not Sydney, which is the largest city).',why:'It continues the text like a web page full of quiz questions instead of answering.',fix:'supervised fine-tuning on example conversations (Fine-tuning tab).'},
  {t:'An instruction',p:'Write a polite email declining a meeting on Friday.',b:'Write a polite email declining a meeting on Friday. Write a formal letter of complaint. Write a cover letter for a job. These are common writing exercises for English learners.',g:'Hi Anna, thanks for the invitation. Unfortunately I can\'t make Friday. Could we find another time next week? Best, Sam',why:'It doesn\'t know it is being asked to do something; instructions look like any other text.',fix:'instruction fine-tuning (Fine-tuning tab).'},

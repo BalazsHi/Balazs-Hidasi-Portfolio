@@ -216,38 +216,38 @@ label.chk{display:flex;gap:10px;align-items:center;min-height:44px;flex-wrap:now
 </main>
 <div id="probe"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="narration.js"></script>
-<script src="modules/icons3d.js?v=16"></script>
-<script src="modules/before.js?v=16"></script>
-<script src="modules/rag-map.js?v=16"></script>
-<script src="modules/rag.js?v=16"></script>
-<script src="modules/finetune.js?v=16"></script>
-<script src="modules/rlhf.js?v=16"></script>
-<script src="modules/distill.js?v=16"></script>
-<script src="modules/agents.js?v=16"></script>
-<script src="modules/rsi.js?v=16"></script>
-<script src="modules/evals.js?v=16"></script>
-<script src="modules/grading.js?v=16"></script>
-<script src="modules/validation.js?v=16"></script>
-<script src="modules/pipeline.js?v=16"></script>
-<script src="modules/evalapps.js?v=16"></script>
-<script src="modules/redteam.js?v=16"></script>
-<script src="modules/safety.js?v=16"></script>
-<script src="modules/pretrain.js?v=16"></script>
-<script src="modules/tools.js?v=16"></script>
-<script src="modules/traces.js?v=16"></script>
-<script src="modules/platforms.js?v=16"></script>
-<script src="modules/models.js?v=16"></script>
-<script src="modules/interp.js?v=16"></script>
-<script src="modules/rai.js?v=16"></script>
-<script src="modules/reason.js?v=16"></script>
-<script src="modules/vision.js?v=16"></script>
-<script src="modules/media.js?v=16"></script>
-<script src="modules/society.js?v=16"></script>
-<script src="modules/dc.js?v=16"></script>
-<script src="modules/fit.js?v=16"></script>
-<script src="modules/econ.js?v=16"></script>
-<script src="modules/bench.js?v=16"></script>
+<script src="../narration.js"></script>
+<script src="modules/icons3d.js?v=17"></script>
+<script src="modules/before.js?v=17"></script>
+<script src="modules/rag-map.js?v=17"></script>
+<script src="modules/rag.js?v=17"></script>
+<script src="modules/finetune.js?v=17"></script>
+<script src="modules/rlhf.js?v=17"></script>
+<script src="modules/distill.js?v=17"></script>
+<script src="modules/agents.js?v=17"></script>
+<script src="modules/rsi.js?v=17"></script>
+<script src="modules/evals.js?v=17"></script>
+<script src="modules/grading.js?v=17"></script>
+<script src="modules/validation.js?v=17"></script>
+<script src="modules/pipeline.js?v=17"></script>
+<script src="modules/evalapps.js?v=17"></script>
+<script src="modules/redteam.js?v=17"></script>
+<script src="modules/safety.js?v=17"></script>
+<script src="modules/pretrain.js?v=17"></script>
+<script src="modules/tools.js?v=17"></script>
+<script src="modules/traces.js?v=17"></script>
+<script src="modules/platforms.js?v=17"></script>
+<script src="modules/models.js?v=17"></script>
+<script src="modules/interp.js?v=17"></script>
+<script src="modules/rai.js?v=17"></script>
+<script src="modules/reason.js?v=17"></script>
+<script src="modules/vision.js?v=17"></script>
+<script src="modules/media.js?v=17"></script>
+<script src="modules/society.js?v=17"></script>
+<script src="modules/dc.js?v=17"></script>
+<script src="modules/fit.js?v=17"></script>
+<script src="modules/econ.js?v=17"></script>
+<script src="modules/bench.js?v=17"></script>
 <script>
 {
 /* ============================================================
@@ -679,12 +679,12 @@ let PN=null;
 const FULL={rlhf:'Reinforcement learning from human feedback (RLHF)',rag:'Retrieval-augmented generation (RAG)'};
 const SECTIONS=[
  {id:'how',name:'How LLMs work',mods:['before','transformer','reason']},
- {id:'adapt',name:'Training',mods:['pretrain','finetune','rlhf','distill','rsi']},
- {id:'build',name:'Building',mods:['fit','models','platforms','tools','rag','agents','traces']},
- {id:'eval',name:'Evaluation',mods:['evals','grading','validation','bench','pipeline','evalapps']},
+ {id:'adapt',name:'Training models',mods:['pretrain','finetune','rlhf','distill','rsi']},
+ {id:'build',name:'Building with AI',mods:['fit','models','platforms','tools','rag','agents','traces']},
+ {id:'eval',name:'Testing AI',mods:['evals','grading','validation','bench','pipeline','evalapps']},
  {id:'trust',name:'Trust & safety',mods:['redteam','safety','interp','rai']},
- {id:'beyond',name:'Beyond text',mods:['vision','media']},
- {id:'soc',name:'Society',mods:['society','econ','dc']}];
+ {id:'beyond',name:'Images, video & robots',mods:['vision','media']},
+ {id:'soc',name:'AI & society',mods:['society','econ','dc']}];
 const ALL=[{id:'transformer',name:'Transformers',steps:STEPS},...EXT];
 const MODS=SECTIONS.flatMap(sec=>sec.mods.map(id=>{const m=ALL.find(x=>x.id===id);if(m)m.sec=sec.id;return m}).filter(Boolean));
 SECTIONS.forEach(sec=>sec.mods=sec.mods.filter(id=>MODS.some(m=>m.id===id)));
@@ -791,7 +791,7 @@ function renderMods(){const cm=curMod(),cs=SECTIONS.find(x=>x.id===cm.sec)||SECT
  $('#subs').innerHTML=cs.mods.map((id,i)=>{const m=MODS.find(x=>x.id===id);return `<button role="tab" aria-selected="${m===cm}" class="${m===cm?'on':''}" data-mod="${m.id}"><i>${i+1}</i>${esc(m.name)}</button>`}).join('');
  document.querySelectorAll('#mods [data-sec]').forEach(b=>b.onclick=()=>{const x=SECTIONS.find(y=>y.id===b.dataset.sec);const m=MODS.find(y=>y.id===(st.lastSec[x.id]||x.mods[0]));go(st.last[m.id]||m.steps[0].id);$('#pane').scrollTop=0});
  document.querySelectorAll('#subs [data-mod]').forEach(b=>b.onclick=()=>{const m=MODS.find(x=>x.id===b.dataset.mod);go(st.last[m.id]||m.steps[0].id);$('#pane').scrollTop=0});
- ['#mods','#subs'].forEach(q=>{const on=$(q+' .on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})});setTimeout(modScrollUI,400)}
+ ['#mods','#subs'].forEach(q=>{const on=$(q+' .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})});setTimeout(modScrollUI,400)}
 function renderRail(){const m=curMod();
  $('#rail').innerHTML=`<div class="group">${esc(m.name)}</div>`+m.steps.map((s,i)=>`<button data-go="${s.id}" class="${s.id===st.step?'on':''}${st.seen[s.id]&&s.id!==st.step?' done':''}" ${s.id===st.step?'aria-current="step"':''}><i>${i+1}</i>${esc(s.name)}</button>`).join('');
  $('#rail').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -812,7 +812,7 @@ let paneFor=null;
 function renderPane(){const m=curMod();const pane=$('#pane');
  const s=curStep(),i=m.steps.indexOf(s),nx=m.steps[i+1],pv=m.steps[i-1];
  const mi=MODS.indexOf(m),nm=MODS[mi+1];
- const tmp=document.createElement('div');tmp.innerHTML=`<p class="where">${esc((SECTIONS.find(x=>x.id===m.sec)||{}).name||"")} › ${esc(FULL[m.id]||m.name)} · step ${i+1} of ${m.steps.length} <span class="asof">Checked ${ASOF}</span></p><h2>${esc(s.name)}</h2>${self.LISTEN?.html(s.id)||''}${s.render(LX)}
+ const tmp=document.createElement('div');tmp.innerHTML=`<p class="where">${esc((SECTIONS.find(x=>x.id===m.sec)||{}).name||"")} › ${esc(FULL[m.id]||m.name)} · step ${i+1} of ${m.steps.length} <span class="asof">Checked ${ASOF}</span></p><h2>${esc(s.name)}</h2>${self.LISTEN?.html('explained/'+s.id)||''}${s.render(LX)}
  <div class="nextbar">${pv?`<button class="btn alt" data-go="${pv.id}">← ${esc(pv.name)}</button>`:'<span></span>'}${nx?`<button class="btn" data-go="${nx.id}">${esc(nx.name)} →</button>`:PN?`<button class="btn mag" ${PN.id?`data-go="${MODS.find(x=>x.id===PN.id).steps[0].id}"`:'data-pathend'}>${PN.id?`Next on your path: ${esc(PN.name)} →`:`Path finished: ${esc(PN.end)}`}</button>`:nm?`<button class="btn mag" data-go="${nm.steps[0].id}">Next topic: ${esc(nm.name)} →</button>`:''}</div>`;
  if(paneFor===s.id)morph(pane,tmp);else{pane.replaceChildren(...tmp.childNodes);paneFor=s.id}
  s.bind&&s.bind(LX);

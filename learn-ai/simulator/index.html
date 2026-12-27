@@ -27,7 +27,7 @@ header h1{font-size:19px;font-weight:800;line-height:1.2}
 #secs,#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
 #secs button{flex:none;background:none;border:1px solid #ffffff40;border-radius:999px;padding:6px 14px;min-height:44px;color:#fbfbf2;font-size:14px}
 #secs .on{background:#fbfbf2;color:#13242e;font-weight:600}#secs small{opacity:.65;font-size:12px;margin-left:6px}
-#topbar{background:#1d3543;padding:3px 20px}
+#topbar{background:#1d3543;padding:3px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;justify-content:space-between}
 #tabs button{flex:none;background:none;border:0;border-radius:8px;padding:5px 12px;min-height:44px;color:#d7e4e8;font-size:15px}
 #tabs button:hover{background:#ffffff14}#tabs .on{background:#ffffff26;color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #f2a541}
 #tabs i{font-style:normal;opacity:.6;font-size:12px;margin-right:6px}#tabs .ok::after{content:" ✓";color:#5ccbd1;font-weight:800}
@@ -79,11 +79,12 @@ pre{background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 12px;
 </head>
 <body>
 <header><h1>AI incident simulator</h1><nav id="secs" aria-label="Sections"></nav></header>
-<div id="topbar"><nav id="tabs" aria-label="Topics"></nav></div>
+<div id="topbar"><nav id="tabs" aria-label="Topics"></nav><div data-narration="simulator" data-short></div></div>
 <div class="cock"><div class="wrap"><div class="call"><div id="brief"></div><div class="dials" id="dials" aria-live="polite"></div></div></div></div>
 <div id="deb" hidden></div>
 <main class="wrap work"><section><h3>Read the instruments</h3><p class="sub">Each one costs time. Open what you'd need to be sure.</p><div class="insts" id="insts"></div><div class="panel" id="panel"></div></section><section id="side"></section></main>
 <p class="wrap foot" id="foot"></p>
+<script src="../narration.js"></script>
 <script src="kit.js?v=5"></script>
 <script src="incidents/how.js?v=5"></script>
 <script src="incidents/adapt.js?v=5"></script>
@@ -91,7 +92,7 @@ pre{background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 12px;
 <script src="incidents/eval.js?v=5"></script>
 <script src="incidents/trust.js?v=5"></script>
 <script src="incidents/society.js?v=5"></script>
-<script src="engine.js?v=7"></script>
+<script src="engine.js?v=8"></script>
 <script src="../guide.js?v=2" data-route="simulator"></script>
 <script src="../tour.js?v=8" data-route="simulator"></script>
 </body>
