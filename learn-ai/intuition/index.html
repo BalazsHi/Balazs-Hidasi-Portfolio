@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How AI works, by intuition</title>
-<meta name="claude:search" content="An intuition-first, interactive course on how AI works, in an opening topic that places AI on the map and 25 topics from Transformers, training and reasoning to RAG, agents, safety, jobs and energy. Each topic starts with everyday problems to solve, such as finishing a cut-off message or sorting a chef's recipes, and then gives the technical term for each idea. Teal and amber, with a hands-on scene in every chapter.">
+<meta name="claude:search" content="An intuition-first, interactive course on how AI works, in an opening topic that places AI on the map and 30 topics from Transformers, training and reasoning to RAG, agents, evaluation, safety, jobs and energy. Each topic starts with everyday problems to solve, such as finishing a cut-off message or sorting a chef's recipes, and then gives the technical term for each idea. Teal and amber, with a hands-on scene in every chapter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@ header h1{font-size:19px;font-weight:800;line-height:1.2}
 #topbar{background:#1d3543;padding:5px 20px}
 #tops button{flex:none;background:none;border:0;border-radius:8px;padding:5px 12px;min-height:40px;color:#d7e4e8;font-size:15px}
 #tops button:hover{background:#ffffff14}#tops .on{background:#ffffff26;color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #f2a541}
-#tops i{font-style:normal;opacity:.6;font-size:12px;margin-right:6px}#secs small{opacity:.65;font-size:12px;margin-left:6px}.where{font-size:14px;color:var(--soft);margin:0 0 6px}
+#tops i{font-style:normal;opacity:.6;font-size:12px;margin-right:6px}#secs small{opacity:.65;font-size:12px;margin-left:6px}.where{font-size:14px;color:var(--soft);margin:0 0 6px}.asof{white-space:nowrap;opacity:.85}.asof::before{content:"· "}
 #tops .ok::after{content:" ✓";color:#5ccbd1;font-weight:800}
 main{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(330px,420px);grid-template-areas:"rail stage intro" "rail stage after";grid-template-rows:auto 1fr;min-height:calc(100vh - 108px)}
 #rail{grid-area:rail;border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
@@ -148,17 +148,19 @@ input[type=range]{width:100%;height:44px;accent-color:var(--amber)}
 <section id="stage" aria-label="Try it"></section>
 <section id="after" aria-live="polite"></section>
 </main>
-<script src="engine.js?v=6"></script>
-<script src="topics/start.js?v=6"></script>
-<script src="topics/transformer.js?v=6"></script>
-<script src="topics/how.js?v=6"></script>
-<script src="topics/adapt.js?v=6"></script>
-<script src="topics/build.js?v=6"></script>
-<script src="topics/trust.js?v=6"></script>
-<script src="topics/society.js?v=6"></script>
-<script src="topics/terms.js?v=6"></script>
+<script src="engine.js?v=10"></script>
+<script src="topics/start.js?v=10"></script>
+<script src="topics/before.js?v=10"></script>
+<script src="topics/transformer.js?v=10"></script>
+<script src="topics/how.js?v=10"></script>
+<script src="topics/adapt.js?v=10"></script>
+<script src="topics/build.js?v=10"></script>
+<script src="topics/eval.js?v=10"></script>
+<script src="topics/trust.js?v=10"></script>
+<script src="topics/society.js?v=10"></script>
+<script src="topics/terms.js?v=10"></script>
 <script>EN.start()</script>
 <script src="../guide.js?v=2" data-route="intuition"></script>
-<script src="../tour.js?v=4" data-route="intuition"></script>
+<script src="../tour.js?v=8" data-route="intuition"></script>
 </body>
 </html>

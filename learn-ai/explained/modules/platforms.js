@@ -15,7 +15,7 @@ const USERS=[
  {n:'Perplexity',v:37.9,m:'monthly app users',s:'Similarweb, Feb 2026'}];
 const WEB=[{n:'ChatGPT',v:56.72},{n:'Gemini',v:25.46},{n:'Claude',v:6.02},{n:'All others',v:11.8}];
 const PRICE=[
- {n:'Claude Fable 5.2',i:8,o:40},{n:'GPT-6.2 Astra',i:8,o:40},{n:'Gemini 4 Neon',i:3,o:15},{n:'GPT-6.2 Sol',i:2,o:10},
+ {n:'Claude Fable 5.2',i:8,o:40},{n:'GPT-6.3 Astra',i:8,o:40},{n:'Claude Opus 5.6',i:4,o:20},{n:'Gemini 4 Neon',i:3,o:15},{n:'GPT-6.2 Sol',i:2,o:10},
  {n:'Gemini 4 Hydrogen',i:1.5,o:7.5},{n:'GLM-5.4',i:1.4,o:4.4},{n:'Amazon Ergo (open weights)',i:1,o:3}];
 const LEVELS=[
  {n:'Autocomplete',d:'The model suggests the next line or block as you type. You accept with Tab.',ex:'GitHub Copilot and Cursor tab completion, built into most editors',rev:'each suggestion, instantly',t:'seconds'},
@@ -51,7 +51,7 @@ const SEC=[
  ['region','Pick the region and data-retention settings (for example EU-only, no training on your data)','Data may otherwise be processed or kept where your rules forbid.'],
  ['limit','Set rate limits, budgets and logging','One runaway loop or abusive user can cost thousands in an hour, and you can\'t investigate what you didn\'t log.']];
 
-(window.MODS_EXT=window.MODS_EXT||[]).push({id:'platforms',name:'Platforms & tools',
+(window.MODS_EXT=window.MODS_EXT||[]).push({id:'platforms',name:'Platforms',
 scene:{nodes:[
  {id:'chat',kind:'bubble',at:[2,0],label:'Chat apps'},
  {id:'lab',kind:'model',at:[3,0],label:'Frontier models'},
@@ -92,7 +92,7 @@ steps:[
  <div class="grid2" style="margin-top:10px">
  <div class="tile"><b>Built into what you already use</b><small>Microsoft Copilot (Windows, Office), Gemini (Android, Gmail, Docs), Meta AI (WhatsApp, Instagram), Apple Intelligence (iPhone)</small></div>
  <div class="tile"><b>Specialised assistants</b><small>Perplexity (search with sources), NotebookLM (your documents), character and companion apps</small></div></div>`,
- why:`<p>Chat assistants are the product most people mean by "AI". They wrap a model with a lot more: a system prompt, memory of past chats, web search, file uploads, image generation, voice, connectors to your email or drive, and increasingly agents that do multi-step tasks. Two apps using similar models can behave very differently because of that wrapper (see Agent harnesses).</p>`,
+ why:`<p>Chat assistants are the product most people mean by "AI". They wrap a model with a lot more: a system prompt, memory of past chats, web search, file uploads, image generation, voice, connectors to your email or drive, and increasingly agents that do multi-step tasks. Two apps using similar models can behave very differently because of that wrapper (see AI agents).</p>`,
  deeper:`<p>Most offer a free tier with a smaller or rate-limited model, a paid tier (typically around $20 a month) for the best models, and business plans that promise not to train on your data and add admin controls. Check the data settings: on many consumer plans your chats may be used to improve models unless you opt out.</p>`})},
  bind(L){document.querySelectorAll('#pane [data-v]').forEach(b=>b.onclick=()=>{L.S('pf').view=b.dataset.v;L.rerender()})}},
 {id:'pf-dev',name:'APIs and clouds',short:'what it costs to build on',focus:['api','cloud','lab'],
@@ -105,7 +105,7 @@ steps:[
  <div style="display:grid;gap:7px;margin-top:8px">${rows.map(r=>`<div><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><b>${r.n}</b><span>$${Math.round(r.c).toLocaleString('en')} / month</span></div><div style="height:10px;border-radius:5px;background:var(--chip)"><div style="height:100%;width:${Math.max(1,r.c/mx*100)}%;border-radius:5px;background:var(--brown)"></div></div><small style="color:var(--soft)">$${r.i} in / $${r.o} out per million tokens</small></div>`).join('')}</div>
  <p class="note">List prices per million tokens, Dec 2026 (Artificial Analysis and provider pages). Real bills are often lower with prompt caching and batch discounts, and higher if the model "thinks" with many hidden reasoning tokens.</p>`,
  tryTitle:'Try it: estimate your monthly bill',
- why:`<p>Output tokens cost several times more than input tokens, so long answers and reasoning are expensive. The cheapest model that passes your own tests (see Validation) is usually the right one, and many products route easy requests to a small model and hard ones to a big one.</p>
+ why:`<p>Output tokens cost several times more than input tokens, so long answers and reasoning are expensive. The cheapest model that passes your own tests (see Evaluation basics) is usually the right one, and many products route easy requests to a small model and hard ones to a big one.</p>
  <div class="grid2"><div class="tile"><b>Direct from the lab</b><small>Anthropic, OpenAI, Google APIs: newest models first, simplest setup</small></div><div class="tile"><b>Through your cloud</b><small>AWS Bedrock, Google Vertex AI, Microsoft Azure AI Foundry: your existing contracts, regions and security controls</small></div><div class="tile"><b>Routers</b><small>OpenRouter and similar: one API key, hundreds of models, easy switching</small></div><div class="tile"><b>Open-model hosts</b><small>Many companies host open-weight models cheaply. Quality varies by host (see Frontier &amp; open models)</small></div></div>`,
  deeper:`<p>A typical API call is an HTTPS request with a model name, a list of messages, optional tool definitions, and settings like the maximum output length. The response streams back token by token. SDKs wrap this for Python, TypeScript and other languages, and agent SDKs add the tool loop on top.</p>`})},
  bind(L){const S=L.S('pf');['req','tin','tout'].forEach(k=>$('#'+k).oninput=e=>{S[k]=+e.target.value;L.rerender()})}},
@@ -122,7 +122,7 @@ steps:[
  tryTitle:'Try it: who, and what may they do?',
  why:`<p>Cloud platforms (AWS, Azure, Google Cloud) matter here because they already hold a company's identities, permissions, networks, logs and contracts. Running models through them (Bedrock, Foundry, Vertex) means the same <b>IAM</b> roles, private networks, encryption keys, audit logs and data-residency guarantees apply to AI as to everything else.</p>
  <p>The building blocks: <b>APIs</b> (HTTPS requests in, JSON out); <b>API keys</b> or short-lived tokens to authenticate apps; <b>SSO</b> (SAML, OpenID Connect) to authenticate people; <b>OAuth</b> to let an AI act on a user's behalf with limited scopes; and <b>role-based access</b> to authorise what each identity may do.</p>`,
- deeper:`<p>Agents make this harder: an agent is a new kind of identity that acts on its own. Good practice is to give each agent its own credentials, the narrowest scopes, human approval for risky actions, and full traces (see Agent traces). MCP's remote servers use OAuth for exactly this reason, and enterprise platforms add central admin controls over which connectors and models staff may use.</p>`})},
+ deeper:`<p>Agents make this harder: it is a new kind of identity that acts on its own. What an agent should be allowed to do is covered in the topic AI agents. MCP's remote servers use OAuth for exactly this reason, and enterprise platforms add central admin controls over which connectors and models staff may use.</p>`})},
  bind(L){const S=L.S('pf');document.querySelectorAll('#pane [data-az]').forEach(b=>b.onclick=()=>{S.az[+b.dataset.az]=b.dataset.k;L.rerender()});document.querySelectorAll('#pane [data-sec]').forEach(c=>c.onchange=()=>{S.sec[c.dataset.sec]=c.checked;L.rerender()})}},
 {id:'pf-code',name:'Coding tools',short:'from autocomplete to agents',focus:['user','code','cloud'],
  render(L){const S=L.S('pf'),lv=S.lv??0,X=LEVELS[lv];
@@ -132,7 +132,7 @@ steps:[
  <p style="margin:4px 0"><b>Examples:</b> ${X.ex}</p><p style="margin:4px 0"><b>You review:</b> ${X.rev}</p><p style="margin:4px 0"><b>Typical task length:</b> ${X.t}</p></div>
  <div class="row" style="margin-top:8px">${LEVELS.map((x,i)=>`<button class="pill${i===lv?' on':''}" data-lv="${i}">${i+1}. ${x.n}</button>`).join('')}</div>`,
  tryTitle:'Try it: delegate more',
- why:`<p>Each step up means fewer, bigger checkpoints for the human. At level 4 the agent runs the tests itself and you review a finished pull request, so good tests and readable traces matter more than ever. All of these tools are model plus harness (see Agent harnesses): they add file search, a terminal, permission rules, and project instructions such as CLAUDE.md or AGENTS.md files.</p>`,
+ why:`<p>Each step up means fewer, bigger checkpoints for the human. At level 4 the agent runs the tests itself and you review a finished pull request, so good tests and readable traces matter more than ever. All of these tools are model plus harness (see AI agents): they add file search, a terminal, permission rules, and project instructions such as CLAUDE.md or AGENTS.md files.</p>`,
  deeper:`<p>Benchmarks such as Terminal-Bench and SWE-bench-style tests measure how often agents finish real coding tasks (see Frontier &amp; open models). Most of these tools let you pick the underlying model and extend them with MCP servers and plugins (see Prompts &amp; tools).</p>`})},
  bind(L){$('#lv').oninput=e=>{L.S('pf').lv=+e.target.value;L.rerender()};document.querySelectorAll('#pane [data-lv]').forEach(b=>b.onclick=()=>{L.S('pf').lv=+b.dataset.lv;L.rerender()})}},
 {id:'pf-local',name:'Running models yourself',short:'will it fit on my machine?',focus:['user','local','open'],
@@ -147,7 +147,7 @@ steps:[
  <p class="note">${M.n}: ${M.p}B parameters${M.a<M.p?`, ${M.a}B active`:''}, ${M.lic}. Rule of thumb only: laptops share memory with the system, so about ¾ is usable here. Real use varies with context length and settings.</p>`,
  tryTitle:'Try it: will it fit?',
  why:`<p><b>Quantisation</b> stores each weight in fewer bits. Going from 16 to 4 bits cuts memory by 4× for a small quality loss, which is why 4-bit is the default in local tools. Models in the 25 to 35B range are the sweet spot: in December 2026, 16 of the 20 most-downloaded open model families were 40B or smaller (BenchLM).</p>`,
- deeper:`<p>Local is great for privacy, offline work, experiments and fixed costs, but you give up the strongest models (the best open models are now trillion-parameter mixtures that need a server rack) and you handle updates and safety filters yourself. Companies often self-host the same open models on their own cloud GPUs with servers like vLLM.</p>`})},
+ deeper:`<p>Local is great for privacy, offline work, experiments and fixed costs, but you give up the strongest models (the best open models are now trillion-parameter mixtures that need a server rack) and you handle updates and safety filters yourself. Companies often self-host the same open models on their own cloud GPUs with servers like vLLM.</p><p>Many small models owe their quality to a larger one: see Distillation.</p>`})},
  bind(L){const S=L.S('pf');['mi','bi','di'].forEach(k=>document.querySelectorAll(`#pane [data-${k}]`).forEach(b=>b.onclick=()=>{S[k]=+b.dataset[k];L.rerender()}))}}
 ]});
 }

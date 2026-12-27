@@ -1,4 +1,4 @@
-/* Images, audio & video generation module */
+/* Images & video generation module */
 {
 const $=s=>document.querySelector(s);
 const PICS={
@@ -14,7 +14,7 @@ const VID=[['Wan 3.0','Alibaba',1175,.2,0],['Utopai X','Utopai Studios',1170,nul
 const EDITS=[['Crop and resize',[1,1,1]],['Screenshot of the image',[0,1,1]],['Heavy filter and recompress',[0,.6,.5]],['Upload to a social network that strips metadata',[0,1,1]]];
 const SIG=[['Content Credentials (C2PA metadata)','A signed record attached to the file: which tool made it, and what edits followed.'],['Invisible watermark (e.g. SynthID)','A pattern hidden in the pixels or audio by the generator itself.'],['AI-image detector','A classifier that guesses from the content alone. Never certain.']];
 
-(window.MODS_EXT=window.MODS_EXT||[]).push({id:'media',name:'Images, audio & video',
+(window.MODS_EXT=window.MODS_EXT||[]).push({id:'media',name:'Images & video',
 scene:{nodes:[
  {id:'prompt',kind:'note',at:[0,0],label:'Prompt'},
  {id:'text',kind:'vector',at:[1,0],label:'Text encoder',sub:'words become numbers'},
@@ -59,7 +59,7 @@ steps:[
  <p class="note">Artificial Analysis video arena with audio, via MarkTechPost, Nov 13, 2026. Token counts are a rough illustration.</p>`,
  tryTitle:'Try it: size a video job',
  why:`<p>Since OpenAI's Sora (2024) and Google's Veo, video models have become diffusion Transformers over space-time patches. 2025-2026 models generate <b>synchronised sound</b> (dialogue, effects, music) together with the picture. Chinese labs (Alibaba, MiniMax, ByteDance, Kuaishou) lead this leaderboard, and prices have fallen to a few cents per second of video.</p>`,
- deeper:`<p>Video models also learn a rough sense of physics: objects fall, liquids pour, cameras move consistently. That is why they are being repurposed as <b>world models</b> for training robots and agents (see Vision & robotics). They still struggle with long scenes, hands, text, and exact cause and effect.</p>`})},
+ deeper:`<p>Video models also learn a rough sense of physics: objects fall, liquids pour, cameras move consistently. That is why they are being repurposed as <b>world models</b> for training robots and agents (see Vision & robots). They still struggle with long scenes, hands, text, and exact cause and effect.</p>`})},
  bind(L){const S=L.S('gm');$('#sec').oninput=e=>{S.sec=+e.target.value;L.rerender()};document.querySelectorAll('#pane [data-res]').forEach(b=>b.onclick=()=>{S.res=+b.dataset.res;L.rerender()})}},
 {id:'gm-voice',name:'Speech and voices',short:'text-to-speech and cloning',focus:['text','den','dec','out'],
  render(L){const S=L.S('gm'),ref=S.ref??10;const sim=Math.min(97,55+Math.log2(ref+1)*9);
@@ -80,7 +80,7 @@ steps:[
  <p class="note">Typical behaviour; robustness varies by method and by how hard someone tries to remove the label.</p>`,
  tryTitle:'Try it: edit the image',
  why:`<p>No single method is enough. <b>C2PA Content Credentials</b> are cryptographically signed but are simply stripped by a screenshot. <b>Invisible watermarks</b> such as Google's SynthID survive ordinary edits but can be weakened by determined attackers, and only work if the generator adds them. <b>Detectors</b> guess and make mistakes both ways. The practical answer combines all three, plus checking the source.</p>`,
- deeper:`<p>The EU AI Act requires providers to mark AI-generated content in a machine-readable way and deployers to disclose deepfakes. Camera makers and news organisations are adding Content Credentials to real photos too, so that authenticity can be proven rather than fakery detected. See Responsible AI for the wider picture.</p>`})},
+ deeper:`<p>Since August 2026 the EU AI Act requires providers to mark AI-generated content in a machine-readable way and deployers to disclose deepfakes; systems already on the market got until 2 December 2026 for the marking. Camera makers and news organisations are adding Content Credentials to real photos too, so that authenticity can be proven rather than fakery detected. See Responsible AI for the wider picture.</p>`})},
  bind(L){document.querySelectorAll('#pane [data-ed]').forEach(c=>c.onchange=()=>{L.S('gm').ed[+c.dataset.ed]=c.checked?1:0;L.rerender()})}}
 ]});
 }

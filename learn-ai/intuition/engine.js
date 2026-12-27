@@ -13,9 +13,13 @@
 const EN=(()=>{
 const $=s=>document.querySelector(s);
 const LINKS={explained:'../explained/index.html',simulator:'../simulator/index.html'};
-const SECS=[['start','Start here'],['how','How models work'],['adapt','Training & improving models'],['build','Building with AI'],['trust','Trust & safety'],['soc','AI & society']];
+const FULL={rlhf:'Reinforcement learning from human feedback (RLHF)',rag:'Retrieval-augmented generation (RAG)'};
+/* on a learning path of the website: the topic that comes next there ({id,name}) or the end of the path ({end}) */
+let PN=null;
+const SECS=[['start','Start here'],['how','How LLMs work'],['adapt','Training'],['build','Building'],['eval','Evaluation'],['trust','Trust & safety'],['beyond','Beyond text'],['soc','Society']];
 /* incident names in the simulator, by topic id */
-const INC={"transformer": "The clause it never read",
+const INC={"before": "The translator that lost the second half",
+"transformer": "The clause it never read",
 "pretrain": "The model that recites cookie banners",
 "reason": "The helpdesk that overthinks",
 "vision": "The robot that freezes at four",
@@ -31,8 +35,12 @@ const INC={"transformer": "The clause it never read",
 "rag": "The invented refund",
 "agents": "The agent that never stops",
 "traces": "The zeros that disappeared",
+"evals": "The assistant everyone loved",
+"grading": "The judge who liked long letters",
 "bench": "The champion that failed",
 "validation": "The confident claims checker",
+"pipeline": "The small fix on Friday",
+"evalapps": "The booking that never happened",
 "redteam": "The letter that gave orders",
 "safety": "The health line that says no",
 "interp": "The ruler in the picture",
@@ -40,6 +48,8 @@ const INC={"transformer": "The clause it never read",
 "society": "The team that stopped checking",
 "econ": "The success that loses money",
 "dc": "The call from the power company"};
+/* when the facts were last checked; build.py makes sure that all three routes and the website say the same */
+const ASOF='December 2026';
 const TP=[];
 /* technical terms by chapter: [words to highlight, term, explanation, study card id], from topics/terms.js */
 const TM={},qt=x=>x.replace(/’/g,"'");
@@ -133,11 +143,11 @@ const tell=()=>{save();if(inSite)parent.postMessage({route:'intuition',at:T.id,s
 function after(){const open=C.k=='names'||shown(C.id),L=S.step==T.ch.length-1,nx=TP[TP.indexOf(T)+1];
  const h=(open?`<h3>${C.k=='names'?'The whole idea in one sentence':'What you just noticed'}</h3><p class="idea">${C.idea}</p>${lit(C.a||'',TM[key()]?.[0])}${TM[key()]?`<div class="term"><small>The technical term</small><b>${TM[key()][1]}</b><p>${TM[key()][2]}</p>${inSite&&TM[key()][3]?`<button data-a="out:cards:${TM[key()][3]}">Open the study card</button>`:''}</div>`:''}${C.lim?`<details><summary>Where this picture is too simple</summary><p style="margin-top:6px">${C.lim}</p></details>`:''}`:`<p style="color:var(--soft)">Try it first. What it tells you will appear here.</p>`)
  +(L?`<div class="on2">${INC[T.id]?`<button data-a="out:simulator:${T.id}"><b>Now fix one: ${INC[T.id]}</b><span>Diagnose a failing system in the simulator</span></button>`:''}${T.sec=='start'?'':`<button data-a="out:explained:${T.id}"><b>See ${T.name} in the explained route</b><span>The same topic with a 3D model and more detail</span></button>`}</div>`:'')
- +`<div class="nav">${S.step?'<button class="btn alt" data-a="back">Back</button>':''}${open?(L?(nx?`<button class="btn" data-a="topic:${nx.id}">Next topic: ${nx.name}</button>`:'<button class="btn" data-a="topic:map">Back to the first topic</button>'):`<button class="btn" data-a="next">Next: ${T.ch[S.step+1].n}</button>`):'<button class="btn alt" data-a="reveal">Skip to the explanation</button>'}</div>`;
+ +`<div class="nav">${S.step?'<button class="btn alt" data-a="back">Back</button>':''}${open?(L?(PN?`<button class="btn" data-a="${PN.id?'topic:'+PN.id:'pathend'}">${PN.id?'Next on your path: '+PN.name:'Path finished: '+PN.end}</button>`:nx?`<button class="btn" data-a="topic:${nx.id}">Next topic: ${nx.name}</button>`:'<button class="btn" data-a="topic:map">Back to the first topic</button>'):`<button class="btn" data-a="next">Next: ${T.ch[S.step+1].n}</button>`):'<button class="btn alt" data-a="reveal">Skip to the explanation</button>'}</div>`;
  const A=$('#after');if(A.dataset.h!==h){A.innerHTML=h;A.dataset.h=h;rail();if(open)tell()}}
 function rail(){$('#rail').innerHTML=T.ch.map((x,i)=>`<button data-a="ch:${i}" class="${i==S.step?'on':S.open[T.id+'/'+x.id]?'done':''}" ${i==S.step?'aria-current="step"':''}><i>${i+1}</i>${x.n}</button>`).join('')}
 function render(prev,focus){const s=cs();if(C.k=='names')show();
- $('#intro').innerHTML=`<p class="where">${SECS.find(x=>x[0]==T.sec)[1]} › ${T.name} · chapter ${S.step+1} of ${T.ch.length}</p><h2>${C.h}</h2><p>${C.i}</p>`;
+ $('#intro').innerHTML=`<p class="where">${SECS.find(x=>x[0]==T.sec)[1]} › ${FULL[T.id]||T.name} · chapter ${S.step+1} of ${T.ch.length} <span class="asof">Checked ${ASOF}</span></p><h2>${C.h}</h2><p>${C.i}</p>`;
  $('#stage').innerHTML=C.stage?C.stage(s):K[C.k].st(C,s);C.post?.(prev,s);after();rail();
  if(focus)(document.querySelector(`#stage [data-a="${focus}"]:not([disabled])`)||document.getElementById(focus)||$('#stage .btn')||$('#stage button'))?.focus({preventScroll:true})}
 const mid=(r,b)=>{if(b)r.scrollLeft=b.offsetLeft-r.offsetLeft-r.clientWidth/2+b.clientWidth/2};
@@ -146,7 +156,7 @@ function go(t,i){T=TP.find(x=>x.id==t)||TP[0];if(typeof i=='string'){const j=T.c
  $('#tops').innerHTML=TP.filter(x=>x.sec==T.sec).map((x,i)=>`<button data-a="topic:${x.id}" class="${x==T?'on ':''}${doneT(x)?'ok':''}" ${x==T?'aria-current="page"':''}><i>${i+1}</i>${x.name}</button>`).join('');
  history.replaceState(null,'','#'+T.id+(S.step?'-'+(S.step+1):''));$('#after').dataset.h='';
  render();scrollTo(0,0);mid($('#rail'),$('#rail .on'));mid($('#tops'),$('#tops .on'));mid($('#secs'),$('#secs .on'));tell()}
-const NAV={ch:i=>go(T.id,+i),next:()=>go(T.id,S.step+1),back:()=>go(T.id,S.step-1),topic:t=>go(t),sec:x=>go(TP.find(t=>t.sec==x).id),reveal(){show();render()},
+const NAV={ch:i=>go(T.id,+i),next:()=>go(T.id,S.step+1),back:()=>go(T.id,S.step-1),topic:t=>go(t),sec:x=>go(TP.find(t=>t.sec==x).id),reveal(){show();render()},pathend:()=>parent.postMessage({pathend:1},'*'),
  out(r,id){if(inSite)parent.postMessage({go:r,at:id},'*');else{const a=document.createElement('a');a.href=LINKS[r];a.target='_blank';a.rel='noopener';a.click()}}};
 const act=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[k,...x]=b.dataset.a.split(':');if(NAV[k])return NAV[k](...x);
  const prev={gl:S.tf.gl,mag:S.tf.mag,s:{...cs()}};(C.act||((k,x)=>K[C.k].act(C,cs(),k,x)))(k,x,cs());render(prev,b.dataset.a);save()};
@@ -156,13 +166,13 @@ document.addEventListener('input',e=>{const id=e.target.id;if(!e.target.closest(
  if(C.input){C.input(cs());if(C.stage){const t=document.createElement('div');t.innerHTML=C.stage(cs());const a=[...$('#stage').children],b=[...t.children];a.forEach((x,i)=>{if(!x.querySelector('input'))x.innerHTML=b[i].innerHTML;else{const l=x.querySelector('.ask');if(l)l.innerHTML=b[i].querySelector('.ask').innerHTML}})}after()}
  else if(K[C.k].inp(C,cs()))render(null,id);save()});
 const parse=()=>{const m=location.hash.slice(1).match(/^([a-z]+)(?:-(\d+)|\/([a-z]+))?$/);return m&&TP.some(t=>t.id==m[1])?[m[1],m[2]?m[2]-1:m[3]]:null};
-addEventListener('message',e=>{if(e.source===parent&&inSite&&TP.some(t=>t.id==e.data?.open))go(e.data.open,e.data.step||undefined)});
+addEventListener('message',e=>{if(e.source===parent&&inSite&&'path'in(e.data||{})){PN=e.data.path;after()}if(e.source===parent&&inSite&&TP.some(t=>t.id==e.data?.open))go(e.data.open,e.data.step||undefined)});
 addEventListener('hashchange',()=>{const p=parse();if(p&&(p[0]!=T.id||(p[1]!=null&&p[1]!=S.step)))go(...p)});
 let onTf=()=>{};
 return{topic:t=>TP.push(t),terms,TP,SECS,bars,opt,show,shown,say,paper,chat,tiles,ic,line,pix,LH,PAL,rnd,rows,big,get tf(){return S.tf},set onTf(f){onTf=f},
  start(){document.body.classList.toggle('in',inSite);if(inSite)$('#ttl').hidden=true;
-  const order=['map','transformer','reason','vision','media','pretrain','finetune','rlhf','distill','rsi','fit','models','platforms','tools','rag','agents','traces','bench','validation','redteam','safety','interp','rai','society','econ','dc'];
+  const order=['map','before','transformer','reason','pretrain','finetune','rlhf','distill','rsi','fit','models','platforms','tools','rag','agents','traces','evals','grading','validation','bench','pipeline','evalapps','redteam','safety','interp','rai','vision','media','society','econ','dc'];
   TP.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
-  const boot=d=>{try{const o=d?.S||JSON.parse(localStorage.getItem('intuition-v2')||'null');if(o?.open)S={...fresh(),...o,tf:{...tf0(),...o.tf}}}catch{}if(S.open['pretrain/hospital'])S.open['transformer/hospital']=1;onTf(S.tf);const p=parse();p?go(...p):go(S.t)};
+  const boot=d=>{try{const o=d?.S||JSON.parse(localStorage.getItem('intuition-v2')||'null');if(o?.open)S={...fresh(),...o,tf:{...tf0(),...o.tf}}}catch{}if(S.open['pretrain/hospital'])S.open['transformer/hospital']=1;if(S.open['bench/coin'])S.open['validation/coin']=1;onTf(S.tf);const p=parse();p?go(...p):go(S.t)};
   const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));if(hot?.ready)hot.ready(boot);else boot(hot?.data)}};
 })();

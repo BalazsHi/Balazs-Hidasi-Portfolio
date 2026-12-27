@@ -9,6 +9,14 @@ map/read|no other single material touches so many subjects|Large language model|
 map/gap|Facts, everyday physics, feelings and sums all come along, because the sentences are full of them.|Next-word prediction|Filling the gap is the training task of a language model. You will meet it again as next-token prediction.|llm
 map/steer|a machine that is good with words can be plugged in at a great many places|Tool use|When the assistant’s words set another program in motion, that is called tool use or tool calling.|toolcall
 map/nest|it is worth asking which box they mean|Generative AI|Everything that makes new text, pictures or sound is generative AI. Language models are the best-known part of it.|genai
+before/tally|The further back you look, the more often you stand there with a line that nobody has ever filled in|N-gram model|The tally sheet is an n-gram model. The n says how many words each line covers: pairs are bigrams, triples are trigrams.|ngram
+before/hamster|What the model learns about cats now moves over to hamsters|Word vectors|The place on the map is a word vector, also called an embedding. A network that uses them to guess the next word is a neural language model.|embedding
+before/card|every rewriting loses a little|Recurrent neural network (RNN)|The card is the hidden state of a recurrent neural network. The fading trace during training is known as the vanishing gradient.|rnn
+before/porter|small gates around the memory|Long short-term memory (LSTM)|The porter’s decisions are the forget, input and output gates of an LSTM.|rnn
+before/queue|word 500 can’t be read until word 499 is done|Sequential processing|Waiting for the note is sequential processing. Work that can be shared out is called parallel, and graphics chips are built for it.|gpu
+before/telephone|Such links have to climb through round after round|Convolutional neural network (CNN)|The row of neighbours is a convolutional network. How far a place has heard is its receptive field.|cnn
+before/postcard|look back at every word of the original and choose for itself where to look|Encoder–decoder with attention|The reader is the encoder, the writer is the decoder. The postcard is the bottleneck, and looking back at the letter is attention.|attention
+before/crazy|Because nothing waits, you can add chips and text almost without limit|Transformer|Attention without the passing on: that is the Transformer. Machines that mix it with a running memory are called hybrids.|transformer
 transformer/message|guessing well means picking up on people, places, plans and tone|Next-token prediction|Guessing how the message continues is next-token prediction. A token is a word or a piece of a word.|token
 transformer/peephole|The machine has to be able to reach back to any earlier word, however far away it is.|Context window|The context window is the width of your peephole: how much text a model can have in view at one time.|context
 transformer/it|Each word has to work out for itself, in this sentence, which other words to connect with.|Attention|You linked “it” to the right object because the rest of the sentence told you to. In a model, this linking is called attention.|attention
@@ -91,14 +99,38 @@ traces/receipt|If you only keep the answer, you have only the receipt.|Trace|The
 traces/route|you test the route as well|Trajectory evaluation|The route is called the trajectory. Judging it, and not only the final answer, is trajectory evaluation.|evals
 traces/smoke|With AI, it keeps smiling.|Observability|Watching the numbers all the time is monitoring. Being able to find out why they moved is observability.|trace
 traces/film|train the version after that|Redaction|Before recordings are reused, names and private details are blacked out. That is redaction.|trace
+evals/spoon|the same cases and the same marking for the old version and the new one|Vibe check|Trying a few questions and liking the answers is a vibe check. The same cases with the same marking are an evaluation, or eval.|vibecheck
+evals/target|what it has to do, how we check it, and which result is good enough|Success criteria|What counts as good, written down beforehand, are the success criteria. The result you need is the threshold.|evals
+evals/flat|Which sides matter most depends on the job.|Evaluation dimensions|The sides of “good” are called dimensions: quality, safety and fairness, reliability, speed and cost.|evals
+evals/rat|So set a few musts first.|Hard gate|A must is a hard gate, or must-pass criterion. An average can’t make up for failing it.|gate
+evals/parcel|Test the parts so you know where a fault is.|Model, system and outcome evaluation|The three levels are model, system (or application) and outcome evaluation.|evals
+grading/homework|Always use the simplest marking that fits.|Closed, verifiable and open-ended tasks|One right answer: closed. Many answers that can be tried out: verifiable, or checkable. No fixed answer: open-ended.|grader
+grading/graders|first check whether the marking has changed|Grader|Whoever or whatever marks the answers is the grader. It can be an exact match, a set of rules, or another model.|grader
+grading/sudoku|look for the checkable part in every task|Verifiable task|A task whose answer a program can check is verifiable. Checking it by running something is code-based grading.|grader
+grading/cake|“Does the letter name the delivery date?” doesn’t.|Rubric|The list of small questions is a rubric. It makes marking by people and by AI more even.|rubric
+grading/coffee|people see two answers without names and choose the better one|Pairwise comparison|Two answers side by side are a pairwise comparison. A ranking made from many of them often uses Elo ratings.|elo
+grading/jury|they like what comes first, what is long, and what sounds like themselves|LLM as a judge|An AI juror is an LLM judge. Its three weaknesses are called position, length and self-preference bias.|judge
+grading/referee|bad ones caught, good ones let through|Judge calibration|Checking an AI judge against people is called calibrating or validating the judge. Cohen’s kappa measures agreement beyond luck.|judge
+validation/lessons|ordinary cases as they really happen, rare ones that would be dangerous, and everything that has gone wrong before|Test set|The collection is the test set. If experts have approved the answers, it is often called a golden set.|goldenset
+validation/toast|how many real cases does it catch, and how many of its alarms are real?|Recall and precision|The share of real fires that it catches is recall. The share of alarms that are real is precision.|precision
+validation/river|break every result down|Slices|The groups are called slices or subgroups. A result per group is a sliced evaluation.|goldenset
+validation/umbrella|how much their “sure” is worth|Calibration|If “90 percent sure” is right 90 percent of the time, a system is well calibrated.|calibration
+validation/coin|a point or two on a small test means nothing|Margin of error|The range in which luck alone could explain the result is the margin of error, or confidence interval.|ci
+validation/oldexam|some questions may have been in the reading pile|Contamination|Test questions that were already in the training data are contamination. Clean ones form a held-out test set.|contamination
 bench/theory|Before you look at the score, look at the questions.|Benchmark|A public test for AI models is a benchmark. MMLU is a theory test, SWE-bench a road test.|benchmark
 bench/top|unless you know how old the test is, and what the others get|Saturation|When everyone gets an A, a benchmark is saturated and no longer separates good from better.|benchmark
 bench/ad|best of all is a small test of your own, with tasks from your own work|Goodhart’s law|When a score becomes the goal, it stops being a good measure. That is Goodhart’s law. A small test of your own is called an eval.|evals
-bench/coin|a point or two on a small test means nothing|Margin of error|The range in which luck alone could explain the result is the margin of error, or confidence interval.|ci
-validation/graders|first check whether the marking has changed|Grader|Whoever or whatever marks the answers is the grader. It can be an exact match, a set of rules, or another model.|evals
-validation/toast|how many real cases does it catch, and how many of its alarms are real?|Recall and precision|The share of real fires that it catches is recall. The share of alarms that are real is precision.|precision
-validation/oldexam|some questions may have been in the reading pile|Contamination|Test questions that were already in the training data are contamination. Clean ones form a held-out test set.|contamination
-validation/jury|they like what comes first, what is long, and what sounds like themselves|LLM as a judge|An AI juror is an LLM judge. Its three weaknesses are called position, length and self-preference bias.|judge
+pipeline/complaints|write one line about each, and group the lines|Error analysis|Reading failures and grouping them is error analysis. The groups are the failure modes.|erroranalysis
+pipeline/boiler|the whole list runs again after each change|Regression test|When something that worked breaks again, that is a regression. The list that catches it is the regression test.|regression
+pipeline/cockpit|every change starts the test by itself|Release gate|Tests that start with every change are part of continuous integration (CI). The rule that blocks a bad version is a release gate.|regression
+pipeline/menu|the other tables keep the old menu in the same week|Canary release and A/B test|A few users first is a canary release. Two groups at the same time is an A/B test. Both are online evaluation.|abtest
+pipeline/oldmap|what goes wrong in real life becomes a new test case|Drift|When real questions slowly move away from your test, that is drift. The circle that keeps up with it is often called the evaluation flywheel.|drift
+evalapps/shopper|check two things separately|Component evaluation|Finding pages is retrieval, writing the answer is generation. Testing them separately is component evaluation.|faithfulness
+evalapps/footnote|go through an answer claim by claim|Faithfulness|An answer that says only what its sources support is faithful, or grounded.|faithfulness
+evalapps/kitchen|look at the world afterwards|Outcome check|Looking at the final state instead of the message is an outcome check, or end-state evaluation.|trajectory
+evalapps/taxi|what must never happen on the way|Trajectory|The way an agent takes is its trajectory. Check it for broken rules, not for one ideal route.|trajectory
+evalapps/juggler|run each test case several times|pass@k and pass^k|pass@k: at least one of k attempts works. pass^k: all k attempts work.|passk
+evalapps/actors|a second AI plays the customer|Simulated user|The pretend customer is a simulated user. A test over a whole conversation is a multi-turn evaluation.|usersim
 redteam/burglar|This one asks how it can be made to fail.|Red-teaming|Hiring your own burglar is red-teaming.|redteam
 redteam/tricks|If one works, its relatives are tried as well.|Jailbreak|A trick that gets a model to break its own rules is a jailbreak.|jailbreak
 redteam/letter|nothing marks which of them has a say|Prompt injection|Orders hidden in a letter, a web page or an email are prompt injection. It is indirect when they come through something that the assistant reads.|injection

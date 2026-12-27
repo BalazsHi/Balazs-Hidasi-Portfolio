@@ -35,7 +35,7 @@ topic({id:'fit',name:'When to use AI',sec:'build',ch:[
  idea:'Use it where mistakes are easy to notice and cheap to fix.',a:''}]});
 
 /* ---------- models ---------- */
-topic({id:'models',name:'Frontier & open models',sec:'build',ch:[
+topic({id:'models',name:'AI models',sec:'build',ch:[
 {id:'restaurant',n:'Restaurant or recipe',k:'tap',h:'You love a dish. What can you get hold of?',
  i:`Three restaurants serve the same sauce. They differ in what they let you take home.`,need:3,
  sc:v=>tiles([['house','Eat here','they cook, you pay',v===0?'hot':''],['cup','A jar to go','use it at home',v===1?'hot':''],['docs','The full recipe','with the shopping list',v===2?'hot':'']]),
@@ -68,7 +68,7 @@ topic({id:'models',name:'Frontier & open models',sec:'build',ch:[
  idea:'Know what you get, choose for the job, and expect the ranking to change.',a:''}]});
 
 /* ---------- platforms ---------- */
-topic({id:'platforms',name:'Platforms & tools',sec:'build',ch:[
+topic({id:'platforms',name:'Platforms',sec:'build',ch:[
 {id:'eat',n:'Where shall we eat?',k:'sort',h:'Four ways to get dinner. Which one fits?',
  i:`You can go to a restaurant, book a caterer for your event, hire a chef for your kitchen, or cook from your own garden. With AI there are four similar routes.`,bins:['Chat app','Built into your product','Coding agent','Your own machine'],
  items:[['“Sum up this rental contract, I’m on the bus.”',0,`Restaurant: walk in, order, done. ChatGPT, Claude, Gemini and others.`],['“Our shop website should answer 40,000 questions a month.”',1,`Caterer: their cooking at your event. Your software calls the model and you pay by use.`],['“Fix the bugs in our app and show me what you changed.”',2,`A chef in your kitchen: it works directly in your files. Claude Code, Codex, Cursor and others.`],['“Patient notes must never leave this building.”',3,`Your own garden: more work, all yours. A downloadable model on your own hardware.`]],need:4,
@@ -180,7 +180,7 @@ topic({id:'rag',name:'RAG',sec:'build',ch:[
  idea:'Find the right piece, put it on the desk, and let it read instead of remember.',a:''}]});
 
 /* ---------- agents ---------- */
-topic({id:'agents',name:'Agent harnesses',sec:'build',ch:[
+topic({id:'agents',name:'AI agents',sec:'build',ch:[
 {id:'dinner',n:'Dinner on Friday',k:'run',h:'What is the difference between an answer and a result?',
  i:`You ask a friend: “Can you sort out dinner for six on Friday?”`,btn:'What happens next?',
  f:[{sc:chat([['u','Can you sort out dinner for six on Friday?'],['a','Sure! Popular options are Bella, Taj and Umami. You could call them.']]),ask:'That’s an answer. You still have all the work.'},

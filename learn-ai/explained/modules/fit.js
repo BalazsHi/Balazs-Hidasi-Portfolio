@@ -20,7 +20,7 @@ const CR=[
  ['vol','How often is it done?',['Rarely','Weekly','Many times a day'],[0,1,2]],
  ['acc','Must a person be accountable for each decision?',['Yes, by law or ethics','Somewhat','No']]];
 const CAP=[
- {n:'Coding and software tasks',s:1,e:'The strongest area. Best agents solve about two-thirds of Terminal-Bench 4.1 tasks; METR estimates top models can finish tasks that take experts around 40 hours, half of the time (Nov 2026).'},
+ {n:'Coding and software tasks',s:1,e:'The strongest area. Best agents solve almost three-quarters of Terminal-Bench 4.1 tasks (Dec 2026); METR estimates top models finish tasks that take experts up to about 27 hours, half of the time (Nov 2026).'},
  {n:'Writing, editing, summarising',s:1,e:'Fast, fluent and usually accurate when the source text is provided.'},
  {n:'Translation (major languages)',s:1,e:'Near-professional for common language pairs; weaker for rare languages and specialised terminology.'},
  {n:'Extraction and classification at scale',s:1,e:'Pulling fields from documents, sorting and tagging: cheap, fast and measurable.'},
@@ -29,7 +29,7 @@ const CAP=[
  {n:'Exact facts and citations from memory',s:0,e:'Hallucination risk: always ground in sources (see RAG and Responsible AI).'},
  {n:'Judgement that is hard to verify',s:0,e:'METR finds models still show worse judgement than human experts on tasks that are hard to check.'},
  {n:'Long, open-ended autonomy',s:0,e:'Success drops as tasks get longer and costlier; models did about 3× worse on METR\'s costlier task subset.'},
- {n:'Physical work',s:0,e:'The best robot models keep a real task going for about 7 minutes before getting stuck (see Vision & robotics).'},
+ {n:'Physical work',s:0,e:'The best robot models keep a real task going for about 7 minutes before getting stuck (see Vision & robots).'},
  {n:'Decisions about people',s:0,e:'Hiring, credit, medical and legal decisions need human accountability and bias testing, often by law.'},
  {n:'Precise visual details',s:0,e:'Counting many objects, exact measurements and spatial relations remain error-prone.'}];
 
@@ -63,7 +63,7 @@ steps:[
  <div class="tile" style="margin-top:12px;border-left:6px solid var(${mode.c})"><small>Suggested approach (score ${sum}/12)</small><b style="font-size:18px">${mode.n}</b>${block?`<p style="margin:4px 0 0">${block}</p>`:''}</div>`,
  tryTitle:'Try it: check a task',
  why:`<p>Two questions dominate: <b>can you verify the output cheaply?</b> and <b>what does a mistake cost?</b> Cheap verification plus cheap mistakes means you can automate; expensive mistakes mean a human stays in the loop; no way to verify means AI should only assist. Volume decides whether building a dedicated workflow is worth it, or whether a chat assistant is enough.</p>`,
- deeper:`<p>This is a rule of thumb, not a law. Many organisations also classify use cases by risk (the EU AI Act does this formally: minimal, limited, high and unacceptable risk) and require a named owner, an evaluation set and monitoring before anything goes into production (see Validation and Responsible AI).</p>`})},
+ deeper:`<p>This is a rule of thumb, not a law. Many organisations also classify use cases by risk (the EU AI Act does this formally: minimal, limited, high and unacceptable risk) and require a named owner, an evaluation set and monitoring before anything goes into production (see the Evaluation section and Responsible AI).</p>`})},
  bind(L){document.querySelectorAll('#pane [data-c]').forEach(b=>b.onclick=()=>{L.S('fit').c[b.dataset.c]=+b.dataset.j;L.rerender()})}},
 {id:'fit-jagged',name:'Strong and weak spots today',short:'the jagged frontier',focus:['model','person','check'],
  render(L){const S=L.S('fit'),k=S.k??0,X=CAP[k];
@@ -73,7 +73,7 @@ steps:[
  <div class="tile" style="margin-top:8px;border-left:6px solid var(${X.s?'--sea2':'--mag'})"><small>${X.s?'Strong':'Weak or risky'}</small><b>${X.n}</b><p style="margin:4px 0 0">${X.e}</p></div>`,
  tryTitle:'Try it: explore capabilities',
  why:`<p>The frontier moves fast: METR estimates the length of tasks AI can complete has doubled roughly every 3 to 4 months, so "not yet" often means "not yet this year". Re-test your own hard cases with each new model generation rather than relying on last year's impression.</p>`,
- deeper:`<p>Sources: METR time-horizon update (Nov 2026), Artificial Analysis Terminal-Bench 4.1, Physical Intelligence π1 report (Dec 2026), lab announcements. Benchmarks measure narrow tasks; the best test is always a small set of your own real tasks (see Validation).</p>`})},
+ deeper:`<p>Sources: METR time-horizon update (Nov 2026), Artificial Analysis Terminal-Bench 4.1, Physical Intelligence π1 report (Dec 2026), lab announcements. Benchmarks measure narrow tasks; the best test is always a small set of your own real tasks (see the Evaluation section).</p>`})},
  bind(L){document.querySelectorAll('#pane [data-k]').forEach(b=>b.onclick=()=>{L.S('fit').k=+b.dataset.k;L.rerender()})}},
 {id:'fit-roi',name:'Is it worth it?',short:'a value calculator',focus:['auto','draft','value'],
  render(L){const S=L.S('fit');const n=S.n??400,m=S.m??20,r=S.r??5,e=S.e??3,ec=S.ec??200,h=S.h??60,ai=S.ai??.5;

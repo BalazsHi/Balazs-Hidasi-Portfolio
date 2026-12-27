@@ -79,7 +79,7 @@ steps:[
  tryIt:TASK.map(([t,a],i)=>{const v=S.wq[i];return `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px"><span>${L.esc(t)}</span><div class="row" style="margin:0">${['Fast','Think hard'].map((x,j)=>`<button class="choice${v===j?(j===a?' good':' badc'):v!=null&&j===a?' good':''}" data-wq="${i}" data-wa="${j}">${x}</button>`).join('')}</div></div>`}).join('')+(Object.keys(S.wq).length===TASK.length?`<div class="stats"><div><b>${right}/6</b>matches</div></div>`:''),
  tryTitle:'Try it: fast or slow?',
  why:`<p>Use reasoning for multi-step problems with a right answer: maths, debugging, planning, analysis, agent tasks. Use fast models for lookups, rewriting, translation and high-volume classification, where thinking adds cost and delay but little quality.</p>`,
- deeper:`<p>Watch-outs: the written reasoning is not always a faithful record of what drove the answer, and models trained against "bad thoughts" can learn to hide them, which matters for safety monitoring (see Interpretability and Safety). Long reasoning also gives more room to drift, so agent harnesses add checkpoints and tests (see Agent harnesses).</p>`})},
+ deeper:`<p>Watch-outs: the written reasoning is not always a faithful record of what drove the answer, and models trained against "bad thoughts" can learn to hide them, which matters for safety monitoring (see Interpretability and Safety). Long reasoning also gives more room to drift, so agent harnesses add checkpoints and tests (see AI agents).</p>`})},
  bind(L){document.querySelectorAll('#pane [data-wq]').forEach(b=>b.onclick=()=>{L.S('rs').wq[+b.dataset.wq]=+b.dataset.wa;L.rerender()})}}
 ]});
 }

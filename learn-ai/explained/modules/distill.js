@@ -57,17 +57,18 @@ steps:[
   $('#tr').onclick=()=>{for(let k=0;k<10;k++){const p=sm(TL.slice(0,4),2),q=sm(S.z,2);S.z=S.z.map((z,i)=>Math.max(-4,Math.min(6,z-3*(q[i]-p[i]))))}S.steps=(S.steps||0)+10;upd()};
   $('#rz').onclick=()=>{S.z=[0,0,0,0];S.steps=0;upd()}}},
 {id:'dist-size',name:'Why size matters',short:'memory and cost',focus:['student','deploy','teacher'],
- render(L){const S=L.S('dist'),lg=S.lg??1.9,bits=S.bits||16;const params=Math.pow(10,lg)*1e9/1e9;const gb=params*bits/8;
+ render(L){const S=L.S('dist'),k=S.sz??0,V=[['Large teacher','671 billion parameters, 8 bits each',671],['Distilled student','8 billion parameters, 16 bits each',16],['Student, compressed','the same 8 billion, 4 bits each',4]],gb=V[k][2];
  const dev=[['Phone',6],['Laptop (16 GB)',12],['One data-centre GPU (80 GB)',70],['Server with 8 GPUs',560]];const fits=dev.find(d=>gb<=d[1]);
- return L.page({lede:'Why distil at all? Because every parameter has to sit in memory and be read for every token generated. Smaller models are cheaper, faster, and can run on your own device.',
- tryIt:`<div class="slider"><label for="pg">Parameters</label><input type="range" id="pg" min="0" max="2.7" step="0.05" value="${lg}"><b>${params<10?params.toFixed(1):Math.round(params)} B</b></div>
- <div class="row" style="margin:6px 0">${[16,8,4].map(b=>`<button class="pill${bits===b?' on':''}" data-b="${b}">${b}-bit numbers</button>`).join('')}</div>
- <div class="grid2"><div class="tile"><small>Memory just for the weights</small><span class="big">${gb<10?gb.toFixed(1):Math.round(gb)} GB</span></div><div class="tile"><small>Smallest thing it fits on</small><span class="big" style="font-size:22px">${fits?fits[0]:'A cluster of servers'}</span></div></div>
+ return L.page({lede:'Why distil at all? Because every parameter has to sit in memory, and the ones in use are read again for every token. Smaller models are cheaper, faster, and can run on your own device.',
+ tryIt:`<div class="row">${V.map((x,i)=>`<button class="pill${i===k?' on':''}" data-sz="${i}">${x[0]}</button>`).join('')}</div>
+ <p style="margin:10px 0">${V[k][1]}</p>
+ <div class="grid2"><div class="tile"><small>Memory just for the weights</small><span class="big">${gb} GB</span></div><div class="tile"><small>Smallest thing it fits on</small><span class="big" style="font-size:22px">${fits?fits[0]:'More than one server'}</span></div></div>
  <div class="bars" style="margin-top:12px">${dev.map(d=>`<div class="br${fits&&d===fits?' top':''}${gb>d[1]?' off':''}"><span class="t">${d[0]}</span><span class="track"><span class="fill" style="display:block;width:${Math.min(100,gb/d[1]*100)}%"></span></span><span class="v">${gb<=d[1]?'fits':'no'}</span></div>`).join('')}</div>
- <p class="note">Real arithmetic: parameters × bytes per number. Device limits are rough usable memory; running a model also needs room for the KV cache, so real requirements are higher.</p>`,
- why:`<p>Generation speed is mostly limited by how fast the weights can be read from memory, so a model ten times smaller is roughly ten times cheaper per token. Distillation (fewer parameters) and quantisation (fewer bits per parameter) are often combined: a distilled 8-billion-parameter model at 4 bits needs about 4 GB.</p>`,
+ <p class="note">Sizes as for DeepSeek-R1 and its distilled 8B version (January 2025). Real arithmetic: parameters × bytes per number. Running a model needs some extra room for the conversation.</p>`,
+ tryTitle:'Try it: teacher or student?',
+ why:`<p>Generation speed is mostly limited by how fast the weights can be read from memory, so a model ten times smaller is roughly ten times cheaper per token. Distillation (fewer parameters) and quantisation (fewer bits per parameter) are often combined, as in the third button.</p><p>To check whether a model fits your own computer, go to Running models yourself in Platforms &amp; tools.</p>`,
  deeper:`<p>Other compression tricks: pruning (removing weights that matter little), mixture-of-experts (only part of the model runs per token), and speculative decoding, where a small "draft" model proposes tokens and the large model checks several at once.</p>`})},
- bind(L){const S=L.S('dist');$('#pg').oninput=e=>{S.lg=+e.target.value;L.rerender()};document.querySelectorAll('#pane [data-b]').forEach(b=>b.onclick=()=>{S.bits=+b.dataset.b;L.rerender()})}},
+ bind(L){document.querySelectorAll('#pane [data-sz]').forEach(b=>b.onclick=()=>{L.S('dist').sz=+b.dataset.sz;L.rerender()})}},
 {id:'dist-synth',name:'Distilling with generated data',short:'learning from written answers',focus:['prompts','teacher','student','deploy'],
  render(L){const S=L.S('dist'),n=S.n??2,filt=S.filt??false;const xs=Array.from({length:41},(_,i)=>i/10);const stu=(x,f)=>34+(f?42:33)*(1-Math.exp(-x*.9));
  return L.page({lede:'With today\'s large models, you often can\'t see the teacher\'s probabilities, only its text. So the teacher writes answers (often with step-by-step reasoning), and the student is fine-tuned on them.',

@@ -1,11 +1,11 @@
 /* Quiz section of the start page: choose number, level and topic, answer, see why, look at what went wrong.
-   QUIZ({P,save,MAP,TOPIC}) needs LINKS. questions.js is only loaded when the quiz opens. Links use data-j, which study.js handles. */
-window.QUIZ=({P,save,MAP,TOPIC})=>{
+   QUIZ({P,save,MAP,TOPIC,ov}) needs LINKS. questions.js is only loaded when the quiz opens. Links use data-j, which study.js handles. */
+window.QUIZ=({P,save,MAP,TOPIC,ov})=>{
 const box=document.querySelector('#quiz'),$=s=>box.querySelector(s),L=window.LINKS;
-const LV=[['Mixed','Some of each level, from easy to hard.'],['Easy','The ideas in everyday words. No technical terms needed.'],['Medium','The technical terms, and how things work.'],['Hard','Real situations: what is going on, and what would you do?']];
+const LV=[['Mixed','Some of each level, from easy to hard.'],['Easy','The ideas in everyday words. No technical terms needed.'],['Medium','The technical terms, how things work, and simple situations.'],['Hard','Real cases with figures or conflicting signs. Several answers sound right, and some need a short calculation.']];
 const Z=P.quiz={n:10,lv:0,tp:'all',got:{},run:null,...P.quiz};let QS=null,wait=null,by={};
 const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
-const load=()=>wait??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='questions.js?v=1';s.onload=()=>{let t='';QS=[];window.QUESTIONS.trim().split('\n').forEach(l=>{if(l[0]=='#'){t=l.slice(2);return}const[lv,c,q,...a]=l.split('|');QS.push({id:t+'-'+hash(q),t,lv:+lv,i:t+'/'+c,q,a:a.slice(0,4),why:a[4]})});by=Object.fromEntries(QS.map(q=>[q.id,q]));if(Z.run?.ids.some(id=>!by[id]))Z.run=null;ok()};s.onerror=()=>{wait=null;s.remove();no()};document.head.append(s)});
+const load=()=>wait??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='questions.js?v=5';s.onload=()=>{let t='';QS=[];window.QUESTIONS.trim().split('\n').forEach(l=>{if(l[0]=='#'){t=l.slice(2);return}const[lv,c,q,...a]=l.split('|');QS.push({id:t+'-'+hash(q),t,lv:+lv,i:t+'/'+c,q,a:a.slice(0,4),why:a[4]})});by=Object.fromEntries(QS.map(q=>[q.id,q]));if(Z.run?.ids.some(id=>!by[id]))Z.run=null;ok()};s.onerror=()=>{wait=null;s.remove();no()};document.head.append(s)});
 const topics=tp=>tp=='all'?Object.keys(TOPIC):/^s\d$/.test(tp)?MAP[tp[1]][1].map(x=>x[0]):[tp];
 const pool=()=>{const t=new Set(topics(Z.tp));return QS.filter(q=>t.has(q.t)&&(!Z.lv||q.lv==Z.lv))};
 const tpName=tp=>tp=='all'?'all topics':/^s\d$/.test(tp)?MAP[tp[1]][0]:TOPIC[tp];
@@ -23,7 +23,7 @@ function setup(){const right=QS.filter(q=>Z.got[q.id]).length;
 <form class="qset"><fieldset><legend>How many questions?</legend><div class="num"><button type="button" data-n="-5" aria-label="Five fewer">−</button><input id="qn" type="number" inputmode="numeric" min="1" max="${QS.length}" value="${Z.n}" aria-label="Number of questions"><button type="button" data-n="5" aria-label="Five more">+</button></div></fieldset>
 <fieldset><legend>Which level?</legend><div class="flt">${LV.map((l,i)=>`<button type="button" data-lv="${i}" class="${Z.lv==i?'on':''}" aria-pressed="${Z.lv==i}">${l[0]}</button>`).join('')}</div><p class="hint">${LV[Z.lv][1]}</p></fieldset>
 <fieldset><legend><label for="qt">Which topic?</label></legend><select id="qt">${opt('all','All topics')}${opt('map',TOPIC.map)}${MAP.map(([n,t],i)=>`<optgroup label="${n}">${opt('s'+i,'Everything in '+n)}${t.map(x=>opt(x[0],x[1])).join('')}</optgroup>`).join('')}</select></fieldset>
-<div class="qgo"><button class="btn" type="submit">Start the quiz</button><p id="qnote" role="status">${note()}</p></div></form>${right?`<p class="hint">So far you have answered ${right} of ${QS.length} questions correctly. <button class="ln" data-z="forget">Start from zero</button></p>`:''}</div>`}
+<div class="qgo"><button class="btn" type="submit">Start the quiz</button><p id="qnote" role="status">${note()}</p></div></form>${Object.keys(Z.got).length?`<div class="hint">So far you have answered ${right} of ${QS.length} questions correctly. ${ov('quiz','Start over','Clear your quiz results?')}</div>`:''}</div>`}
 function ask(){const r=Z.run,q=by[r.ids[r.i]],o=r.ord[r.i],a=r.ans[r.i],n=r.ids.length,done=a!=null,ok=a===0;
  box.innerHTML=`<div class="in qrun"><div class="qh"><p>Question ${r.i+1} of ${n}</p><button class="ln" data-z="quit">End the quiz</button></div><div class="qp" aria-hidden="true">${r.ids.map((_,i)=>`<i class="${r.ans[i]==null?i==r.i?'c':'':r.ans[i]===0?'y':'x'}"></i>`).join('')}</div>
 <p class="qtag">${TOPIC[q.t]} · ${LV[q.lv][0]}</p><h1 tabindex="-1">${q.q}</h1><div class="qo">${o.map((k,i)=>`<button data-a="${k}" ${done?'disabled':''} class="${done?k===0?'y':k===a?'x':'':''}"><i aria-hidden="true">${'ABCD'[i]}</i><span>${q.a[k]}</span>${done&&k===0?'<em>Right answer</em>':done&&k===a?'<em>Your answer</em>':''}</button>`).join('')}</div>
@@ -44,7 +44,7 @@ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dis
  if(d.n){const v=Z.n+ +d.n;setN(v<1?1:Z.n==1&&+d.n>0?5:v);$('#qn').value=Z.n}
  if(d.lv){Z.lv=+d.lv;save();box.querySelectorAll('[data-lv]').forEach((x,i)=>{x.classList.toggle('on',i==Z.lv);x.setAttribute('aria-pressed',i==Z.lv)});$('.hint').textContent=LV[Z.lv][1];$('#qnote').textContent=note()}
  if(d.a)answer(+d.a);
- if(d.z){const r=Z.run;if(d.z=='next')r.i++;if(d.z=='quit')Z.run=null;if(d.z=='again')start(r.ids.filter((_,i)=>r.ans[i]!==0).map(id=>by[id]));if(d.z=='new')start(pick());if(d.z=='forget')Z.got={};save();draw(Z.run?'h1':'[type=submit]');top()}});
+ if(d.z){const r=Z.run;if(d.z=='next')r.i++;if(d.z=='quit')Z.run=null;if(d.z=='again')start(r.ids.filter((_,i)=>r.ans[i]!==0).map(id=>by[id]));if(d.z=='new')start(pick());save();draw(Z.run?'h1':'[type=submit]');top()}});
 addEventListener('keydown',e=>{if(box.offsetParent&&!document.querySelector('dialog[open]')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.('input,select')&&/^[1-4a-d]$/i.test(e.key)&&Z.run)box.querySelectorAll('.qo button')[/\d/.test(e.key)?e.key-1:'abcd'.indexOf(e.key.toLowerCase())]?.click()});
 return{show(){if(QS)return draw();box.innerHTML='<div class="in ch"><p>Loading…</p></div>';load().then(()=>draw(),()=>{box.innerHTML='<div class="in ch"><p>The questions could not be loaded. Check your connection and open the quiz again.</p></div>'})},
  name:()=>Z.run&&QS?Z.run.i<Z.run.ids.length?`Question ${Z.run.i+1} of ${Z.run.ids.length}`:'Your result':'Test yourself'}};

@@ -1,4 +1,4 @@
-/* Data centres & energy module */
+/* Data centres module */
 {
 const $=s=>document.querySelector(s);
 const ACTS=[
@@ -15,7 +15,7 @@ const SITES=[
 const SITESC=[['Microsoft Fairwater Wisconsin',2.35],['Meta Hyperion',2.06],['Anthropic-Amazon New Carlisle',1.93],['xAI Colossus 2',1.78],['OpenAI Stargate New Mexico',1.75]];
 const NOW=[['xAI Colossus 2',1.25],['Anthropic-Amazon New Carlisle',1.04],['Meta Prometheus',.83],['OpenAI Stargate Abilene',.82],['Microsoft Fairwater Atlanta',.64]];
 
-(window.MODS_EXT=window.MODS_EXT||[]).push({id:'dc',name:'Data centres & energy',
+(window.MODS_EXT=window.MODS_EXT||[]).push({id:'dc',name:'Data centres',
 scene:{nodes:[
  {id:'grid',kind:'pylon',at:[0,0],label:'Power grid',sub:'gas, renewables, nuclear'},
  {id:'dc',kind:'racks',at:[1,0],label:'Data centre',sub:'racks of GPUs'},

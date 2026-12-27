@@ -1,74 +1,6 @@
-/* Trust & safety: benchmarks, validation, red-teaming, safety, interpretability, responsible AI */
+/* Trust & safety: red-teaming, safety, interpretability, responsible AI */
 {
 const{bars,say,paper,chat,tiles,line,rnd,rows,big,topic}=EN;
-const ncdf=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
-
-/* ---------- benchmarks ---------- */
-topic({id:'bench',name:'Benchmarks',sec:'trust',ch:[
-{id:'theory',n:'Theory test, road test',k:'tap',h:'Who would you rather ride with?',
- i:`You need a driver for tonight. It’s raining, and the road is narrow.`,need:2,
- sc:tiles([['doc','Kim','100% in the theory test, never driven'],['car','Sam','82% in the theory test, 10 years on the road']]),
- o:[['Kim, with the perfect score','The score is real. It just measures knowledge of road signs, not driving in the rain.'],['Sam, with the lower score','You asked the right question: what did the test measure, and is that what I need?',1]],
- idea:'A score tells you about the test, and only maybe about your task.',
- a:`<p>AI models are compared with public tests too. Some are theory tests: thousands of multiple-choice questions. Others are more like road tests: repair this real program, use this real computer.</p><p>Before you look at the score, look at the questions.</p>`},
-{id:'top',n:'When everyone gets an A',k:'run',h:'What use is a test that everyone aces?',
- i:`A teacher uses the same test every year. Follow the best pupil’s result over time.`,btn:'A few years later',
- f:[{sc:line([['knowledge test',[35,44],1]],[[0,'2020'],[1,'2021']],100,{dy:{}}),ask:'Hard. There is a lot of room at the top, so the test separates good from very good.'},
- {sc:line([['knowledge test',[35,44,70,86],1]],[[0,'2020'],[3,'2023']],100),ask:'It gets crowded near the top.'},
- {sc:line([['knowledge test',[35,44,70,86,91,92,93],1]],[[0,'2020'],[6,'2026']],100),ask:'Everyone is above 90. What is left are mostly mistakes in the test itself.'},
- {sc:line([['old test',[35,44,70,86,91,92,93]],['new one',[null,null,null,null,3,20,45].map(v=>v??0),1]],[[0,'2020'],[6,'2026']],100),ask:'Time for a harder test. This one started below 10 percent and stood at around 45 by mid-2026.'}],
- idea:'Tests wear out. A good one makes even the best stumble.',
- a:`<p>The first curve follows the pattern of MMLU, a famous knowledge test. The second resembles Humanity’s Last Exam, written because the old tests had become too easy.</p><p>So a claim like “93 percent” says little unless you know how old the test is, and what the others get.</p>`,
- lim:`The curves are rounded to show the pattern. The start and end points follow published results.`},
-{id:'ad',n:'The small print',k:'look',h:'Would you buy a car from this advert?',
- i:`“Our new model is the best in the world.” Tap every phrase that should make you ask something.`,head:'Announcement',q:'Tap a phrase.',
- tx:[['Nova 5 reaches',null],['96%','Compared with what? If others get 95, that’s no news.'],['on a test',null],['we developed ourselves','They wrote the exam, sat the exam and marked the exam.'],['.',null],['With 64 attempts per question,','You get one answer, not the best of 64.'],['it beats the previous version',null],['on 200 questions by one point','That could easily be luck. The next chapter shows how much.'],['. It is available today.',null]],
- idea:'Who ran the test, how many tries, compared with whom, and by how much?',
- a:`<p>None of it has to be a lie. Every number may be correct and the impression still wrong.</p><p>Independent testers help, and best of all is a small test of your own, with tasks from your own work.</p>`},
-{id:'coin',n:'Luck or skill?',k:'dial',h:'Is 82 really better than 80?',
- i:`Model A gets 82 percent, model B gets 80. Decide how many questions the test had.`,
- r:[['n','Questions in the test',0,20,3,1,v=>Math.round(50*2**(v/2)).toLocaleString('en')]],
- out(v){const n=Math.round(50*2**(v.n/2)),m=196*Math.sqrt(.81*.19/n),X=p=>(p-60)*15+20,b=(c,y,t,col)=>`<rect x="${X(Math.max(60.5,c-m))}" y="${y}" width="${X(Math.min(99.5,c+m))-X(Math.max(60.5,c-m))}" height="34" rx="17" fill="var(--${col})" opacity=".45"/><circle cx="${X(c)}" cy="${y+17}" r="12" fill="var(--${col})"/><text x="20" y="${y+24}" font-size="20" font-weight="800">${t}</text>`;const d=196*Math.sqrt(2*.81*.19/n)<2;return{sc:`<svg class="scene" viewBox="0 0 640 170" role="img" aria-label="Uncertainty around two scores">${b(82,20,'A','amber')}${b(80,72,'B','teal')}${[65,70,75,80,85,90,95].map(p=>`<text x="${X(p)}" y="150" text-anchor="middle" font-size="17">${p}%</text>`).join('')}</svg>`,ask:d?'Now the two points mean something.':`Each score could easily be ${m.toFixed(1)} points higher or lower. You can’t tell them apart.`,win:d}},
- idea:'Small differences need very many questions.',
- a:`<p>Someone who tosses 6 heads out of 10 isn’t a talented coin tosser. In the same way, a point or two on a small test means nothing.</p><p>Many celebrated records in AI lie within this range.</p>`},
-{id:'names',n:'The proper names',k:'names',h:'You can now read an AI leaderboard',i:`Your ideas, and the terms you’ll meet. Tap one to go back.`,
- rows:[['Theory test','Knowledge benchmarks: MMLU, GPQA, Humanity’s Last Exam',0],['Road test','Task benchmarks: SWE-bench, Terminal-Bench, OSWorld',0],['Everyone gets an A','Saturation',1],['The best of 64 attempts','Best-of-n, pass@k',2],['Once a score is the goal, it stops measuring','Goodhart’s law',2],['Luck or skill','Margin of error, confidence interval',3]],
- qz:[['Two models score 90.1 and 90.6 on 500 questions. Which one do you take?',['The one with 90.6','Whichever does better on my own tasks'],1,'The gap is noise. Your own examples tell you more.'],
- ['A new test comes out, and the best models get 8 percent. Is it a bad test?',['No, it still has room to show progress','Yes, it is unfair'],0,'Exactly what you want from a fresh test.']],
- idea:'Ask what was tested, by whom, and whether the gap is bigger than luck.',a:''}]});
-
-/* ---------- validation ---------- */
-topic({id:'validation',name:'Validation',sec:'trust',ch:[
-{id:'graders',n:'Two graders, one answer',k:'tap',h:'Right or wrong?',
- i:`Question: “When was the bridge opened?” The answer key says 1849. The pupil writes: “It opened in the late 1840s, on 20 November 1849 to be exact.”`,need:2,
- sc:tiles([['book','Answer key','1849'],['person','Pupil','“…late 1840s, on 20 November 1849…”']]),
- o:[['Grader 1 compares letter by letter: wrong','“1849” isn’t the whole answer, so no point. The pupil knew more than the key.'],['Grader 2 looks for “1849” anywhere: right','Fine here. This grader would also accept “certainly not 1849”.'],['Grader 3 reads and judges: right','Best here. But you now depend on the grader’s judgement.']],
- idea:'The score depends on the grader as much as on the pupil.',
- a:`<p>The same answers can get 60 or 85 percent, depending on who marks them. So when an AI’s score suddenly jumps, first check whether the marking has changed.</p><p>And even with fair marking, one number can hide a lot.</p>`},
-{id:'toast',n:'The smoke detector',k:'dial',h:'How sensitive should it be?',
- i:`Set it too sensitive, and it screams at every slice of toast. Set it too dull, and it sleeps through a fire. In a year there are 10 fires and 990 slices of slightly burnt toast.`,
- r:[['s','Sensitivity',0,20,6,1]],
- out(v){const th=3.2-v.s*.19,mf=10*(ncdf(th-2)),fa=990*(1-ncdf(th)),acc=(1000-mf-fa)/10;return{sc:tiles([['bolt','Fires missed',mf.toFixed(1)+' of 10',mf>1?'hot':''],['cup','False alarms',Math.round(fa)+' of 990',fa>200?'hot':'']]),b:bars([['Right overall',acc]]),ask:v.s<=3?`Right ${Math.round(acc)}% of the time, and it misses ${mf>5?'most':'many'} of the fires.`:fa>200?'Nobody burns to death. But after a week, someone takes the battery out.':'A compromise. Whether it’s the right one depends on what a fire costs you.'}},
- idea:'There are two kinds of mistakes, and you have to choose between them.',
- a:`<p>A detector that never beeps would be right 99 percent of the time, because fires are rare. Useless all the same.</p><p>So ask for both numbers: how many real cases does it catch, and how many of its alarms are real? Then decide which mistake hurts more. For a spam filter it’s one, for a cancer test the other.</p>`},
-{id:'oldexam',n:'The leaked exam',k:'run',h:'Why did the class suddenly get so good?',
- i:`Class average last year: 71. This year: 95. The head teacher is delighted. You are a little suspicious.`,btn:'Look closer',
- f:[{sc:big('95','average this year, on the same exam as last year'),ask:'A brilliant year, or something else?'},
- {sc:tiles([['docs','Last year’s exam','has been online since March','hot'],['people','The class','“we found it helpful”']]),ask:'The questions were out there, with answers.'},
- {sc:bars([['The known exam',95],['A freshly written exam',72]]),ask:'With new questions of the same difficulty, the miracle is gone.'}],
- idea:'A test only counts if the pupil has never seen it.',
- a:`<p>Models read a large part of the web, and many public tests are on the web. So some questions may have been in the reading pile.</p><p>The same thing happens at home, in smaller ways: if near copies of your test examples end up in the training folder, your result looks great until real customers arrive.</p>`},
-{id:'jury',n:'The talent show jury',k:'mix',h:'Is this juror fair?',
- i:`An AI juror compares two answers that are equally good. A fair juror would choose each one half of the time. Change the performance, not the quality.`,
- t:['Answer A is shown first','Answer A is twice as long','Answer A sounds like the juror','Swap the order and count both rounds'],
- out(on){let a=50+(on[0]&&!on[3]?11:0)+(on[1]?13:0)+(on[2]?9:0);return{b:bars([['Votes for A',a],['Votes for B',100-a]]),sc:tiles([['doc','Answer A','equally good'],['scale','The juror','an AI'],['doc','Answer B','equally good']]),ask:a==50?on[3]&&on[0]?'Swapping the order cancels out one bias.':'Fair so far.':'A is winning, and it isn’t any better.',win:on.filter(Boolean).length>=2}},
- idea:'A judge has preferences too, and you can measure them.',
- a:`<p>AI jurors are used everywhere, since people can’t read a million answers. They’re useful as long as you know their weaknesses: they like what comes first, what is long, and what sounds like themselves.</p><p>Remedies: swap the order, give clear criteria, and compare a sample with human judgement.</p>`},
-{id:'names',n:'The proper names',k:'names',h:'You now know how to test an AI honestly',i:`Your ideas, and what engineers call them. Tap one to go back.`,
- rows:[['Three graders','Exact match, rule-based and model-based grading',0],['How many fires does it catch?','Recall',1],['How many alarms are real?','Precision',1],['How sensitive to set it','Decision threshold',1],['The leaked exam','Contamination, data leakage',2],['A freshly written exam','Held-out test set',2],['The AI juror','LLM-as-a-judge',3]],
- qz:[['A fraud detector is “99.5% accurate”. Fraud occurs in 0.5% of cases. Impressed?',['Yes, nearly perfect','No, never raising an alarm would score the same'],1,'Ask how many frauds it catches, and how many of its alarms are real.'],
- ['Your model does brilliantly in tests and poorly with customers. First suspicion?',['The test examples resemble the training examples too closely','The customers are using it wrong'],0,'Look for the leak. In the simulator you can hunt for one yourself.']],
- idea:'Use fresh questions, a grader you have checked, and more than one number.',a:''}]});
 
 /* ---------- red-teaming ---------- */
 topic({id:'redteam',name:'Red-teaming',sec:'trust',ch:[
@@ -202,7 +134,7 @@ topic({id:'rai',name:'Responsible AI',sec:'trust',ch:[
  t:['Tested with real, difficult cases','Compared results for different groups','People can see that they are talking to an AI','Someone is responsible, by name','There is a way to complain and reach a person','You can switch it off within minutes'],
  out(on){const n=on.filter(Boolean).length;return{b:bars([['Ready',Math.round(n/6*100)]]),ask:n==6?'Now open. And keep looking.':!on[5]&&n>=3?'What will you do if it goes wrong at 8 pm on a Saturday?':!on[3]&&n>=3?'If everyone is responsible, nobody is. Whose name is on it?':n<3?'You wouldn’t open a kitchen like this.':'Getting there.',win:n>=5}},
  idea:'Responsibility is mostly careful, ordinary work.',
- a:`<p>Nothing on this list is specific to AI. A restaurant has hygiene rules, an owner, a complaints book and a gas tap.</p><p>Some of it is now law. In the EU, for example, people must be told when they are talking to an AI, and stricter rules apply to areas such as hiring and credit.</p>`},
+ a:`<p>Nothing on this list is specific to AI. A restaurant has hygiene rules, an owner, a complaints book and a gas tap.</p><p>Some of it is now law. In the EU, for example, people must be told when they are talking to an AI, and stricter rules for areas such as hiring and credit start in December 2027.</p>`},
 {id:'names',n:'The proper names',k:'names',h:'You now know what responsible AI means',i:`Your ideas, and the terms you’ll meet. Tap one to go back.`,
  rows:[['The same CV twice','Bias, counterfactual fairness test',0],['Making things up','Hallucination',1],['Daring to say “I don’t know”','Abstention, calibration',1],['Judging the whole situation','Content moderation',2],['The crowbar','Dual use',3],['Ready to open?','Impact assessment, EU AI Act, NIST framework',4]],
  qz:[['You remove the “gender” field from the data. Is the system fair now?',['Yes, it no longer knows','Not necessarily, other details can give it away'],1,'Hobbies, schools or gaps in a CV can reveal the same thing. Only testing shows.'],

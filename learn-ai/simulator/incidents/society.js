@@ -1,4 +1,4 @@
-/* AI & society */
+/* Society */
 {
 const {R,rng,gauss,bar,li,cols,line,inc}=SX;
 

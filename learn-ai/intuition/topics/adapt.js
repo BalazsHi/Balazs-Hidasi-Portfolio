@@ -1,10 +1,10 @@
-/* Training & improving models: pre-training, fine-tuning, RLHF, distillation, self-improvement */
+/* Training: pre-training, fine-tuning, RLHF, distillation, self-improvement */
 {
 const{bars,say,paper,chat,tiles,line,pix,LH,rnd,rows,big,topic}=EN;
 
 /* ---------- pre-training ---------- */
 const shower=k=>{let t=14;const a=[t];for(let i=0;i<14;i++){t=t-k*(t-38);t=Math.max(0,Math.min(76,t));a.push(t)}return a};
-const chin=(share)=>{const C=3e23,N=10**(9+share*3.2),D=C/(6*N);return{N,D,L:1.69+406.4/N**.34+410.7/D**.28}};
+const chin=(share)=>{const C=3e23,N=10**(9+share*3.2),D=C/(6*N);return{N,D,L:1.8172+482.01/N**.3478+2085.43/D**.3658}};
 topic({id:'pretrain',name:'Pre-training',sec:'adapt',ch:[
 {id:'overheard',n:'The overheard language',k:'run',h:'Could you learn a language just by listening?',
  i:`You are stuck at a station abroad. Nobody teaches you anything, but the loudspeaker keeps talking. Before each last word, make your guess.`,btn:'Listen to one more',
@@ -40,7 +40,7 @@ topic({id:'pretrain',name:'Pre-training',sec:'adapt',ch:[
  r:[['s','Size of the brain',0,100,8,1,v=>chin(v/100).N>=1e12?(chin(v/100).N/1e12).toFixed(1)+' trillion':Math.round(chin(v/100).N/1e9)+' billion']],
  out(v){const c=chin(v.s/100),best=Math.min(...[...Array(101)].map((_,i)=>chin(i/100).L)),x=(c.L-best);return{sc:tiles([['chip',c.N>=1e12?(c.N/1e12).toFixed(1)+' trillion':Math.round(c.N/1e9)+' billion','connections'],['docs',c.D>=1e12?(c.D/1e12).toFixed(1)+' trillion':Math.round(c.D/1e9)+' billion','word pieces read']]),b:bars([['Avoidable mistakes',Math.min(100,4+x*170)]],100,''),ask:x<.008?'The sweet spot: big enough to learn, and well read.':v.s<50?'Well read, but too small to take it all in.':'A huge brain that has hardly read anything.',win:x<.008}},
  idea:'Brain and books have to grow together.',
- a:`<p>This is a real formula, measured by DeepMind in 2022. It showed that some famous early models were too large for the little they had read.</p><p>It also turned progress into something you can plan. Decide the budget, read off the best split, and predict the result before spending the money. That is why the investments became so large.</p><p>So now it is big enough, and very well read. Does that make it good company?</p>`,
+ a:`<p>This is a real formula, found by DeepMind in 2022 and corrected by other researchers in 2024. It showed that some famous early models were too large for the little they had read.</p><p>It also turned progress into something you can plan. Decide the budget, read off the best split, and predict the result before spending the money. That is why the investments became so large.</p><p>So now it is big enough, and very well read. Does that make it good company?</p>`,
  lim:`Labs now often pick a smaller brain than the formula says and let it read far more, because a small model is cheaper to run for millions of people.`},
 {id:'raw',n:'The well-read stranger',k:'run',h:'It has read everything. Is it helpful yet?',
  i:`Training is done. You ask your well-read machine a simple question.`,btn:'Ask something else',
