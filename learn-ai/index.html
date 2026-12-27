@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learn AI three ways</title>
+<title>Learn AI your way</title>
 <meta name="claude:search" content="A learning website about how AI works, with three routes through the same subject: an intuition route built on everyday problems, an explained route with 3D models and technical detail, and a simulator with one failing AI system to fix for each topic. Subjects include how LLMs work, training, building with AI, a full section on evaluating LLMs, RAG and agents, safety, robotics and society. Study cards and a quiz test what you know, and the AI risk lab lets you practise checking a bank's AI agent in 22 labs. A short level check suggests where to start, and a map of 30 topics opens each one in the chosen route. Teal and amber.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,7 +157,7 @@ const SRC={intuition:'intuition/index.html',explained:'explained/index.html',sim
 /* when the facts were last checked. The month also stands in the three routes; build.py makes sure that they agree */
 const ASOF='27 December 2026';document.querySelectorAll('[data-asof]').forEach(e=>e.textContent=ASOF);
 const ALONE={intuition:'intuition/index.html',explained:'explained/index.html',simulator:'simulator/index.html'};
-const NAME={home:'Learn AI three ways',cards:'Study cards',quiz:'Quiz',intuition:'Intuition',explained:'Explained',simulator:'Simulator',practice:'AI risk lab'},LAB=['Hidden instructions','Errors that build up','Unequal treatment','Rubber-stamping','Wrong or outdated policy','Invented figures','Scorecard decay','Excessive access','Misleading tests','Plan the validation','Small changes, different answers','The silent model update','Explaining a refusal','Sure but wrong','Personal data in the wrong place','The poisoned source','Incident and shutdown','From test to pilot','The overall opinion','Promises in the chat','Agents that copy errors','Good only in the test'];
+const NAME={home:'Learn AI your way',cards:'Study cards',quiz:'Quiz',intuition:'Intuition',explained:'Explained',simulator:'Simulator',practice:'AI risk lab'},LAB=['Hidden instructions','Errors that build up','Unequal treatment','Rubber-stamping','Wrong or outdated policy','Invented figures','Scorecard decay','Excessive access','Misleading tests','Plan the validation','Small changes, different answers','The silent model update','Explaining a refusal','Sure but wrong','Personal data in the wrong place','The poisoned source','Incident and shutdown','From test to pilot','The overall opinion','Promises in the chat','Agents that copy errors','Good only in the test'];
 const MAP=[['How LLMs work',[['before','Before Transformers'],['transformer','Transformers'],['reason','Reasoning models']]],
 ['Training',[['pretrain','Pre-training'],['finetune','Fine-tuning'],['rlhf','RLHF'],['distill','Distillation'],['rsi','Self-improvement']]],
 ['Building',[['fit','When to use AI'],['models','AI models'],['platforms','Platforms'],['tools','Prompts & tools'],['rag','RAG'],['agents','AI agents'],['traces','Agent traces']]],
