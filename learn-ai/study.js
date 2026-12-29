@@ -54,7 +54,7 @@ const words=q=>{const a=norm(q).split(' ').filter(Boolean),b=a.filter(w=>!STOP.h
 const rx=w=>new RegExp('(?:^| )'+w.replace(/[.$]/g,'\\$&')+(w.length<3?'(?= |$)':''),'g');
 C.forEach(c=>{c.nt=norm(c.t);c.na=[c.nt,...c.aka.map(norm)];c.nx=norm([c.t,...c.aka,c.m,c.pic].join(' '))});
 let IDX=null,wait=null,more={},last='';
-const load=()=>wait??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='search.js?v=8';s.onload=()=>{IDX=window.INDEX.map(([r,t,s,n,x,k])=>({r,t,s,n,x,nn:norm(n+' '+(TOPIC[t]||'')),nx:norm(x),nk:norm(k||'')}));ok()};s.onerror=()=>{wait=null;s.remove();no()};document.head.append(s)});
+const load=()=>wait??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='search.js?v=12';s.onload=()=>{IDX=window.INDEX.map(([r,t,s,n,x,k])=>({r,t,s,n,x,nn:norm(n+' '+(TOPIC[t]||'')),nx:norm(x),nk:norm(k||'')}));ok()};s.onerror=()=>{wait=null;s.remove();no()};document.head.append(s)});
 function find(q){const w=words(q);if(!w.length)return null;const ph=norm(q),pw=w.join(' '),R=w.map(rx),all=s=>R.every(r=>s.search(r)>=0),cnt=s=>R.reduce((n,r)=>n+Math.min(6,(s.match(r)||[]).length),0);
  const cs=C.map(c=>{let s=0;if(c.na.some(x=>x==ph||x==pw))s=1000;else if(c.nt.split(' ').some(x=>x==pw))s=700;else if(c.na.some(x=>all(x)))s=500-c.nt.length;else if(all(c.nx))s=20+cnt(c.nx);return[s,c]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);
  const top=cs.filter(x=>x[0]>400),cards=(top.length?top.slice(0,3):cs.slice(0,2)).map(x=>x[1]),lead=top[0]?.[0]>=700?top[0][1]:null;
@@ -67,7 +67,7 @@ function snip(d,w){const x=d.x,low=x.toLowerCase();let i=-1;for(const a of w){co
  let a=i<90?0:Math.max(x.lastIndexOf('. ',i-1)+2,i-90);if(a&&x[a-2]!='.')a=x.indexOf(' ',a)+1;const e=Math.min(x.length,a+190),z=e<x.length?x.lastIndexOf(' ',e):e;return(a&&x[a-2]!='.'?'… ':'')+x.slice(a,z)+(z<x.length?' …':'')}
 const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(p[j]+1,n[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=n}return p[b.length]};
 const near=q=>{const n=norm(q);if(n.length<3)return[];return C.map(c=>[Math.min(...c.na.flatMap(x=>[x,...x.split(' ')]).filter(x=>x.length>2).map(x=>dist(n,x))),c]).filter(x=>x[0]<=Math.max(1,Math.floor(n.length/4))).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])};
-const GR=[['intuition','In Intuition'],['explained','In Explained'],['simulator','In the Simulator'],['practice','In the AI risk lab']];
+const GR=[['intuition','In Intuition'],['explained','In Explained'],['simulator','In the Simulator'],['practice','In the AI risk lab'],['refs','In the references']];
 const chips=a=>`<div class="chips">${a.map(t=>`<button data-try="${esc(t)}">${t}</button>`).join('')}</div>`;
 function results(){const q=$('#fq').value.trim(),o=$('#fr');if(q!=last){more={};last=q}
  if(!q){o.innerHTML='<p>Type a word you have heard. Or start with one of these:</p>'+chips(['MCP','RAG','Hallucination','Tokens','Agents','Deepfake','Open source','Energy']);return}
