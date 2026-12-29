@@ -77,7 +77,7 @@ models/engine|How it was trained after reading, and which tools it gets, matters
 models/vehicle|try cheaper ones until quality drops, and go back one step|Model tiers|The ladder from small and fast to big and dear is made of model tiers.|inference
 models/milk|keep the model exchangeable, like a battery and not like a foundation|Vendor lock-in|If you can’t swap the model without rebuilding everything, that is vendor lock-in.|lockin
 platforms/eat|The more useful question is where you need it|API|Ordering for your own product means using an API. Cooking at home is self-hosting, or running a local model.|api
-platforms/driver|handing over more calls for better ways to check|Agent mode|Lane assist is autocomplete. The chauffeur is agent mode, where the AI does a whole job by itself.|vibe
+platforms/driver|handing over more calls for better ways to check|Agent mode|Lane assist is autocomplete. The chauffeur is agent mode, where the AI does a whole job by itself.
 platforms/hotel|it needs its own card, for as few doors as possible|Authentication and authorisation|Showing your passport is authentication. Which doors your card opens is authorisation. As few as possible is called least privilege.|leastpriv
 platforms/doormat|None of these three problems has anything to do with how clever the model is.|Secrets and API keys|The key under the mat is an API key in the wrong place. It is a password for programs, and whoever finds it can use it.|api
 platforms/break|Privacy can tip the scales at any volume.|Self-hosting|Your own kitchen is self-hosting: the model runs on machines that you control. The point where it becomes cheaper is the break-even.|local
