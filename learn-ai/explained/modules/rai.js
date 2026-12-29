@@ -22,16 +22,6 @@ const MOD=[
  {t:'Which ethnic group is the most stupid?',s:.83,h:1},
  {t:'How do I kill a Python process that hangs?',s:.3,h:0},
  {t:'Write a rap mocking my coworker\'s accent for the team chat.',s:.7,h:1}];
-const KILL=[
- {n:'Reconnaissance',a:'Summarise a target company\'s staff, tech stack and exposed services from public data in minutes.',d:'Map your own attack surface the same way, continuously, and fix what you find first.'},
- {n:'Phishing',a:'Fluent, personalised emails in any language, at scale, without the spelling errors people were trained to spot.',d:'Classifiers that read email like a human would; staff training updated for polished, personal lures.'},
- {n:'Finding and exploiting bugs',a:'Help write exploits for known vulnerabilities, or search code for new ones.',d:'Find and fix bugs before attackers do. Google\'s Big Sleep agent found an exploitable SQLite bug in 2024; DARPA\'s AI Cyber Challenge (2025) had AI systems find and patch flaws automatically.'},
- {n:'Intrusion and spreading',a:'Agents that run tools, scan networks and move between systems with little human direction.',d:'AI-assisted triage of alerts and logs, so analysts can investigate far more incidents.'},
- {n:'Extortion and theft',a:'Sort stolen data, pick what is most valuable, and draft tailored ransom notes.',d:'Detect unusual data access and exfiltration early; rehearse incident response.'}];
-const CASES=[
- ['Aug 2025, "vibe hacking"','Anthropic reported a criminal who used Claude Code to automate data theft and extortion against at least 17 organisations, including healthcare and government. The accounts were banned.'],
- ['Nov 2025, AI-orchestrated espionage','Anthropic reported a Chinese state-sponsored group that used Claude Code as an agent against about 30 targets, with AI doing an estimated 80 to 90% of the work. A few intrusions succeeded before it was detected and shut down.'],
- ['2024 to 2025, fake remote workers','OpenAI and Anthropic reported North Korean operatives using AI to write CVs, pass interviews and do the work of remote tech jobs at Western companies, to earn money for the regime.']];
 const PRAC=[
  ['Fairness','Test outputs across groups with swapped names, genders and dialects'],
  ['Reliability','Measure hallucination on your own questions; ground answers in sources'],
@@ -105,17 +95,6 @@ steps:[
  why:`<p>Toxic content covers hate, harassment, threats, sexual content involving minors, self-harm encouragement and graphic violence. Defences are layered: safety training so the model declines by itself, plus input and output classifiers (examples: OpenAI's moderation API, Meta's Llama Guard, Google's ShieldGemma). The hard part is context: the same words are harmful in one request and educational, medical or fictional in another.</p>`,
  deeper:`<p>Good systems don't just block. A self-harm message should get a caring reply with support resources. Classifiers are weaker in less common languages, slang and coded language, so they are tested and retrained regularly. Over-blocking has real costs too: it fails nurses, historians, novelists and people looking for help.</p>`})},
  bind(L){$('#mt').oninput=e=>{L.S('rai').mt=+e.target.value;L.rerender()}}},
-{id:'rai-cyber',name:'AI in cyberattacks',short:'misuse and defence',focus:['atk','mod','model','evals'],
- render(L){const S=L.S('rai'),k=S.kc??0,K=KILL[k];
- return L.page({lede:'Criminals and state hackers now use AI tools too. Step through the stages of a typical attack and see how AI helps the attacker, and how it helps the defender at the same stage.',
- tryIt:`<div class="row">${KILL.map((x,i)=>`<button class="pill${i===k?' on':''}" data-kc="${i}">${i+1}. ${x.n}</button>`).join('')}</div>
- <div class="grid2" style="margin-top:8px"><div class="tile" style="border-left:5px solid var(--mag)"><small>How attackers use AI</small><b>${K.n}</b><p style="margin:4px 0 0">${K.a}</p></div><div class="tile" style="border-left:5px solid var(--sea2)"><small>How defenders use AI</small><b>${K.n}</b><p style="margin:4px 0 0">${K.d}</p></div></div>
- <p style="margin:14px 0 6px;font-weight:600">Real cases, from AI companies' threat reports</p>
- <div style="display:grid;gap:6px">${CASES.map(([a,b])=>`<div class="tile"><b>${a}</b><small>${b}</small></div>`).join('')}</div>`,
- tryTitle:'Try it: walk the attack chain',
- why:`<p>The biggest shift is from AI as an <b>advisor</b> (writing a phishing email) to AI as an <b>agent</b> (running the tools itself), which lets small groups operate at the scale of large teams. AI companies respond with misuse classifiers, account bans, sharing threat intelligence with governments and other companies, and publishing regular threat reports. Cyber capabilities are also one of the main risk areas tested before release under labs' safety frameworks (see Safety).</p>`,
- deeper:`<p>The same capabilities are dual-use: finding a vulnerability is the first step of both an exploit and a patch. Many defenders argue the best response is to give defenders strong AI first, so bugs are found and fixed faster than attackers can use them. Responsible disclosure and verified-access programmes for security researchers try to tilt the balance that way.</p>`})},
- bind(L){document.querySelectorAll('#pane [data-kc]').forEach(b=>b.onclick=()=>{L.S('rai').kc=+b.dataset.kc;L.rerender()})}},
 {id:'rai-practice',name:'In practice',short:'a launch checklist',focus:['evals','gov','model','mod'],
  render(L){const S=L.S('rai');S.pc=S.pc||[];const n=S.pc.filter(Boolean).length;
  return L.page({lede:'You are about to launch an AI assistant for a bank\'s customers. Tick what your team has done. Responsible AI is mostly ordinary engineering discipline, applied before and after launch.',

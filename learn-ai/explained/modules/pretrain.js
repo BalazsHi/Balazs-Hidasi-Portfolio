@@ -28,10 +28,9 @@ const WHY=[
 const LCH=(N,D)=>1.8172+482.01/Math.pow(N,.3478)+2085.43/Math.pow(D,.3658);
 const fmt=n=>n>=1e12?(n/1e12).toFixed(n>=1e13?0:1)+' T':n>=1e9?(n/1e9).toFixed(n>=1e10?0:1)+' B':n>=1e6?(n/1e6).toFixed(0)+' M':String(Math.round(n));
 const sci=x=>{const e=Math.floor(Math.log10(x));return (x/Math.pow(10,e)).toFixed(1)+' × 10'+String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')};
-
-
-const bpF=(w1,w2)=>{const a=w1*1,h=a,z=w2*h,p=1/(1+Math.exp(-z));return{a,h,z,p,L:-Math.log(Math.max(p,1e-9))}};
-const bpG=(w1,w2,f)=>{const dz=f.p-1,dw2=dz*f.h,dh=dz*w2,dw1=dh*1;return{z:dz,w2:dw2,w1:dw1}};
+/* two weights and a valley, for the step Gradient descent */
+const f=(x,y)=>(x-2)**2+3*(y+1)**2;
+const gradF=(x,y)=>[2*(x-2),6*(y+1)];
 
 (window.MODS_EXT=window.MODS_EXT||[]).push({id:'pretrain',name:'Pre-training',
 scene:{nodes:[
@@ -57,42 +56,6 @@ steps:[
  why:`<p>Nobody labels anything. The text itself is the answer key: hide the next word, guess it, check, adjust. Read more and the guesses sharpen. This "self-supervised" trick is why pretraining can use almost all the text ever written.</p><p>To predict the next word really well across the whole internet, a model must pick up grammar, facts, styles, arithmetic, code and some reasoning, because all of those help predict text. That's where an LLM's broad knowledge comes from.</p>`,
  deeper:`<p>The loss is cross-entropy: −log of the probability the model gave the real next token, averaged over all tokens. A previous-word model like this one stops improving quickly because it can't use context; the Transformer's attention lets the guess depend on thousands of earlier tokens.</p>`})},
  bind(L){const S=L.S('pt');$('#nn').oninput=e=>{S.n=+e.target.value;L.meter('loss',Math.max(.12,.9-S.n/CORPUS.length*.75));L.rerender()};document.querySelectorAll('#pane [data-w]').forEach(b=>b.onclick=()=>{S.w=b.dataset.w;L.rerender()});$('#gen').onclick=()=>{S.seed=(S.seed||1)+13;L.rerender()}}},
-{id:'pt-backprop',name:'How the weights change',short:'backpropagation, step by step',focus:['gpu','loss','base'],
- render(L){const S=L.S('pt');if(S.w1==null){S.w1=.5;S.w2=-.4;S.ph=0;S.lh=[]}const lr=S.lr??1;const ph=S.ph,P=S.prev;
- const f=bpF(S.w1,S.w2),g=bpG(S.w1,S.w2,f);
- const fo=ph===3?bpF(P.w1,P.w2):f,go=ph===3?bpG(P.w1,P.w2,fo):g;
- const val=v=>ph>=1?v.toFixed(3):'?';
- const nd=(x,y,t,v)=>`<g><rect x="${x-40}" y="${y-23}" width="80" height="46" rx="10" fill="var(--card)" stroke="var(--sea2)" stroke-width="2" opacity="${ph===3?.5:1}"/><text x="${x}" y="${y-3}" font-size="15" text-anchor="middle" fill="currentColor" font-weight="700">${t}</text><text x="${x}" y="${y+15}" font-size="15" text-anchor="middle" fill="var(--sea2)" opacity="${ph===3?.5:1}">${v}</text></g>`;
- const ed=(x1,x2,y,t,w,wo,gw)=>`<line x1="${x1+40}" x2="${x2-40}" y1="${y}" y2="${y}" stroke="currentColor" opacity=".4" stroke-width="2"/><text x="${(x1+x2)/2}" y="${y-34}" font-size="15" text-anchor="middle" fill="${ph===3?'var(--sea2)':'currentColor'}" font-weight="${ph===3?800:400}">${ph===3?`${t}: ${wo.toFixed(2)} → ${w.toFixed(2)}`:`${t} = ${w.toFixed(2)}`}</text>${ph>=2?`<text x="${(x1+x2)/2}" y="${y+45}" font-size="15" text-anchor="middle" fill="var(--mag)" font-weight="700" opacity="${ph===3?.6:1}">∂L/∂${t} = ${gw.toFixed(3)}</text>`:''}`;
- let svg=`<svg class="svgc" viewBox="0 0 520 112" role="img" aria-label="Tiny two-weight network with forward values and gradients">`;
- svg+=ed(50,170,56,'w1',S.w1,P?P.w1:0,go.w1)+ed(170,290,56,'w2',S.w2,P?P.w2:0,go.w2)+`<line x1="330" x2="370" y1="56" y2="56" stroke="currentColor" opacity=".4" stroke-width="2"/><line x1="450" x2="462" y1="56" y2="56" stroke="currentColor" opacity=".4" stroke-width="2"/>`;
- svg+=nd(50,56,'input','1.000')+nd(170,56,'hidden',val(fo.h))+nd(290,56,'score',val(fo.z))+nd(410,56,'P("mat")',val(fo.p))+`<text x="492" y="61" font-size="15" text-anchor="middle" fill="var(--mag)" font-weight="700">${ph>=1?'L='+fo.L.toFixed(2):'L=?'}</text></svg>`;
- const nx=ph===1?'bb':ph===2?'bu':'bf';
- const msg=ph===0?'Press <b>1. Forward pass</b>: the input flows through the two weights to a probability for "mat", and the loss measures how wrong that is.'
-  :ph===1?`Forward pass done: P("mat") = ${f.p.toFixed(2)}, so the loss is ${f.L.toFixed(2)}. Now press <b>2. Backward pass</b>: the chain rule works out, for each weight, how the loss would change if that weight moved.`
-  :ph===2?`Gradients computed (in amber). A negative gradient means "increase this weight to lower the loss". Press <b>3. Update weights</b> to move each weight a step of ${lr} × its gradient the other way: w ← w − ${lr} × gradient.`
-  :`Weights updated: w1 ${P.w1.toFixed(2)} → ${S.w1.toFixed(2)}, w2 ${P.w2.toFixed(2)} → ${S.w2.toFixed(2)}. The faded numbers are from the old weights. Press <b>1. Forward pass</b> again to see the new loss (it was ${fo.L.toFixed(2)}).`;
- const lastDrop=S.lh.length>1?S.lh[S.lh.length-1][1]-S.lh[S.lh.length-2][1]:null;
- return L.page({lede:'"Learning" means nudging weights so the loss goes down. Here is a network with just two weights that should predict "mat" after "the cat sat on the". Run the three phases of one training step yourself, in order, then repeat.',
- tryIt:`${svg}
- <div class="row" style="margin-top:6px"><button class="btn${nx==='bf'?' mag':' alt'}" id="bf" ${nx!=='bf'?'disabled style="opacity:.45"':''}>1. Forward pass</button><button class="btn${nx==='bb'?' mag':' alt'}" id="bb" ${nx!=='bb'?'disabled style="opacity:.45"':''}>2. Backward pass</button><button class="btn${nx==='bu'?' mag':' alt'}" id="bu" ${nx!=='bu'?'disabled style="opacity:.45"':''}>3. Update weights</button></div>
- <div class="slider"><label for="lr">Learning rate</label><input type="range" id="lr" min="0.1" max="8" step="0.1" value="${lr}"><b>${lr}</b></div>
- <div class="verdict ${ph===3?'same':'diff'}">${msg}${ph===1&&lastDrop!=null?` <br>Compared with the previous forward pass, the loss ${lastDrop<0?'fell':'rose'} by ${Math.abs(lastDrop).toFixed(3)}.`:''}</div>
- <div class="row"><button class="btn alt" id="b10">Run 10 full steps</button><button class="btn alt" id="b0">Reset</button></div>
- ${L.line({series:[{pts:S.lh.length?S.lh:[[0,f.L]],col:'var(--mag)',dots:S.lh.length<25}],xr:[0,Math.max(10,S.lh.length)],yr:[0,1.5],yt:[0,.5,1,1.5],xl:'forward passes',h:150,aria:'Loss after each forward pass'})}
- <p class="note">All numbers are computed live: hidden = w1 × input, score = w2 × hidden, P = sigmoid(score), loss = −ln P. Each forward pass adds a point to the chart. Try a very large learning rate and watch the steps overshoot.</p>`,
- tryTitle:'Try it: one training step, by hand',
- why:`<p><b>Backpropagation</b> applies the chain rule from calculus backwards through the network: starting from the loss, each layer passes on how sensitive the loss is to its output, so every weight learns its own gradient in one backward sweep that costs about twice the forward pass. <b>Gradient descent</b> then moves each weight a small step against its gradient. Repeat millions of times and the loss falls.</p>`,
- deeper:`<p>In a real LLM the same three phases run on billions of weights at once, over batches of millions of tokens, with the optimizer <b>AdamW</b> (which adapts the step size per weight), a learning-rate schedule (warm-up, then slow decay), and 16 or 8-bit number formats for speed. The work is split across thousands of GPUs: each holds part of the batch (data parallel), part of each layer (tensor parallel), a range of layers (pipeline parallel) or some experts (expert parallel), and gradients are averaged over the network every step. Training runs save checkpoints regularly and restart after hardware failures or sudden loss spikes.</p>`})},
- bind(L){const S=L.S('pt');const cl=v=>Math.max(-6,Math.min(6,v));
-  const fwd=()=>{const f=bpF(S.w1,S.w2);S.lh.push([S.lh.length,f.L]);L.meter('loss',Math.min(1,f.L/1.2));S.ph=1};
-  const upd=()=>{const f=bpF(S.w1,S.w2),g=bpG(S.w1,S.w2,f),lr=S.lr??1;S.prev={w1:S.w1,w2:S.w2};S.w1=cl(S.w1-lr*g.w1);S.w2=cl(S.w2-lr*g.w2);S.ph=3};
-  $('#bf').onclick=()=>{if(S.ph===0||S.ph===3){fwd();L.rerender()}};
-  $('#bb').onclick=()=>{if(S.ph===1){S.ph=2;L.rerender()}};
-  $('#bu').onclick=()=>{if(S.ph===2){upd();L.rerender()}};
-  $('#b10').onclick=()=>{for(let i=0;i<10;i++){if(S.ph!==1)fwd();upd()}fwd();L.rerender()};
-  $('#b0').onclick=()=>{S.w1=.5;S.w2=-.4;S.ph=0;S.lh=[];S.prev=null;L.rerender()};
-  $('#lr').oninput=e=>{S.lr=+e.target.value;L.rerender()}}},
 {id:'pt-data',name:'The data',short:'what goes in',focus:['web','filter','tok','batch'],
  render(L){const S=L.S('pt');S.keep=S.keep||{};const done=Object.keys(S.keep).length,agree=SNIP.filter((s,i)=>S.keep[i]===s.k).length;
  return L.page({lede:'Training data is the biggest ingredient and the best-kept secret. Modern models read 15 to 40 trillion tokens or more: filtered web pages, code, books, papers and maths. Most raw web text is thrown away.',
@@ -104,6 +67,56 @@ steps:[
  why:`<p>Data pipelines extract text from web crawls (Common Crawl alone has petabytes), remove duplicates, filter for quality (often with small classifier models trained to spot "educational" text), strip personal data and toxic content, and decide how much of each source to include. Small changes in this recipe change the model more than most architecture tweaks.</p>`,
  deeper:`<p>Open datasets such as FineWeb (Hugging Face, 2024, 15 trillion tokens) document these steps publicly. Copyright, consent and licensing of training data are the subject of ongoing lawsuits and regulation, and labs increasingly license data from publishers.</p>`})},
  bind(L){document.querySelectorAll('#pane [data-i]').forEach(b=>b.onclick=()=>{L.S('pt').keep[+b.dataset.i]=+b.dataset.v;L.rerender()})}},
+{id:'pt-grad',name:'Gradient descent',short:'how weights get nudged',focus:['gpu','loss','base'],
+ render(L){const S=L.S('gd');S.p=S.p||[-2,2];S.path=S.path||[S.p.slice()];const lr=S.lr??.1;const P=S.p;const loss=f(P[0],P[1]);
+ const sx=x=>200+x*40,sy=y=>140-y*40;
+ const ell=[.5,2,5,10,20,40].map(c=>`<ellipse cx="${sx(2)}" cy="${sy(-1)}" rx="${Math.sqrt(c)*40}" ry="${Math.sqrt(c/3)*40}" fill="none" stroke="var(--sea2)" opacity="${.25+.1*(c<5)}"/>`).join('');
+ const path=S.path.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join('');
+ const hist=S.path.map((p,i)=>[i,Math.min(60,f(p[0],p[1]))]);
+ return L.page({lede:'Training is a search for the weights with the lowest loss. Gradient descent takes small steps downhill. A real model has billions of weights. Here are just two, so you can see the whole landscape.',
+ tryIt:`<svg class="svgc" viewBox="0 0 400 280" role="img" aria-label="Loss landscape"><clipPath id="cl"><rect width="400" height="280"/></clipPath><g clip-path="url(#cl)">${ell}
+ <circle cx="${sx(2)}" cy="${sy(-1)}" r="5" fill="var(--sea2)"/><text x="${sx(2)+8}" y="${sy(-1)+16}" font-size="12" fill="currentColor">lowest loss</text>
+ <path d="${path}" fill="none" stroke="var(--mag)" stroke-width="2"/>${S.path.map(p=>`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="3" fill="var(--mag)"/>`).join('')}
+ <circle cx="${sx(P[0])}" cy="${sy(P[1])}" r="7" fill="var(--mag)" stroke="#fff" stroke-width="2"/></g>
+ <text x="10" y="272" font-size="12" fill="currentColor" opacity=".7">weight 1 →</text><text x="10" y="18" font-size="12" fill="currentColor" opacity=".7">↑ weight 2</text></svg>
+ <div class="slider"><label for="lr">Learning rate</label><input type="range" id="lr" min="0.02" max="0.4" step="0.01" value="${lr}"><b>${lr.toFixed(2)}</b></div>
+ <div class="row"><button class="btn mag" id="st1">Take a step</button><button class="btn alt" id="st10">10 steps</button><button class="btn alt" id="rs">Reset</button></div>
+ <div class="stats"><div><b>${loss>999?'∞':loss.toFixed(2)}</b>loss</div><div><b>${S.path.length-1}</b>steps</div></div>
+ ${L.line({series:[{pts:hist,col:'var(--mag)',dots:hist.length<30}],xr:[0,Math.max(10,hist.length-1)],yr:[0,30],xl:'step',yt:[0,10,20,30],h:150,aria:'Loss over steps'})}
+ ${lr>1/3?'<div class="verdict same">Too big: each step overshoots the valley and the loss explodes. Real training runs crash like this.</div>':lr<.05?'<div class="verdict same">Safe but slow: it will get there after many steps.</div>':''}
+ <p class="note">Real math: loss = (w₁ − 2)² + 3(w₂ + 1)², step = − learning rate × gradient. Try 0.35.</p>`,
+ why:`<p>The gradient says which way is uphill for every weight at once; we step the other way. The learning rate sets the step size. A real model does the same thing in billions of dimensions, estimating the gradient from a small batch of examples at a time (stochastic gradient descent).</p><p>Here a short formula tells us which way is downhill. In a real network nobody has such a formula for each weight, so it has to be worked out from the loss. The next step shows how.</p>`,
+ deeper:`<p>Backpropagation computes the gradient for all weights efficiently with the chain rule. Modern training uses the Adam optimiser, which adapts the step size per weight, plus a learning-rate schedule (warm up, then decay). Fine-tuning later uses much smaller learning rates than pre-training, so the model doesn't forget what it knew.</p>`})},
+ bind(L){const S=L.S('gd');const step=n=>{for(let i=0;i<n;i++){const g=gradF(S.p[0],S.p[1]);S.p=[S.p[0]-(S.lr??.1)*g[0],S.p[1]-(S.lr??.1)*g[1]];if(Math.abs(S.p[1])>1e4)break;S.path.push(S.p.slice())}L.meter('loss',Math.min(1,f(S.p[0],S.p[1])/30));L.rerender()};
+  $('#lr').oninput=e=>{S.lr=+e.target.value;$('#lr').nextElementSibling.textContent=S.lr.toFixed(2)};$('#lr').onchange=()=>L.rerender();
+  $('#st1').onclick=()=>step(1);$('#st10').onclick=()=>step(10);$('#rs').onclick=()=>{S.p=[-2,2];S.path=[[-2,2]];L.meter('loss',.95);L.rerender()}}},
+window.BACKPROP,
+window.PARTS,
+{id:'pt-stop',name:'Knowing when to stop',short:'overfitting, or simply the budget',focus:['batch','loss','base'],
+ render(L){const S=L.S('stop'),big=S.big?1:0,e=S.ep??3,D=S.dd??1;
+ const tr=x=>.1+2.1*Math.exp(-.35*x),va=x=>.5+1.7*Math.exp(-.5*x)+.011*Math.max(0,x-4)**2,xs=Array.from({length:41},(_,i)=>i/2),best=xs.reduce((b,x)=>va(x)<va(b)?x:b,0);
+ const lo=d=>LCH(8e9,d*1e12),ds=Array.from({length:75},(_,i)=>.2+i*.2),gain=lo(D)-lo(2*D);
+ const verdict=big?(gain>.015?['diff','Keep going. Each further trillion tokens still brings a clear improvement.']:gain>.0085?['diff','Still improving, but ever more slowly. Now it is a question of money and time.']:['same','Another doubling hardly changes the loss. The same money may do more in the later training stages.'])
+  :e<2?['same','Underfit: it has not learned the patterns yet.']:Math.abs(e-best)<=1.5?['diff','About right: the loss on unseen text is near its lowest point.']:e>best?['same','Overfit: training loss keeps falling, but on unseen text it is getting worse. The model is memorising, not learning.']:['diff','Still improving on unseen text. Keep going.'];
+ return L.page({lede:'Training can go on for ever, so somebody has to decide when it is enough. The danger depends on how much data there is. With little data the model starts to learn it by heart. With a whole internet of text, the budget runs out first.',
+ tryIt:`<div class="row" style="margin-bottom:8px"><button class="pill${big?'':' on'}" data-big="0">Little data, read again and again</button><button class="pill${big?' on':''}" data-big="1">Pre-training: huge data, read about once</button></div>
+ ${big?`<div class="slider"><label for="dd">Tokens read</label><input type="range" id="dd" min="0.2" max="15" step="0.2" value="${D}"><b>${D.toFixed(1)}T</b></div>
+ ${L.line({series:[{pts:ds.map(d=>[d,lo(d)]),col:'var(--mag)',label:'loss on unseen text'}],xr:[0,15],yr:[1.95,2.2],xt:[0,5,10,15],yt:[2,2.1,2.2],xl:'trillion tokens read',vl:[{x:D,col:'var(--ink)',label:'now'}],aria:'Loss on unseen text against tokens read'})}
+ <div class="verdict ${verdict[0]}" id="stopmsg">${verdict[1]}</div>
+ <div class="grid2" style="margin-top:10px"><div class="tile"><small>Loss on unseen text now</small><span class="big">${lo(D).toFixed(3)}</span></div><div class="tile"><small>If you double the reading, for as much money again</small><span class="big">−${gain.toFixed(3)}</span></div></div>
+ <p class="note">Real formula: the same scaling law as in the next step, for a model with 8 billion parameters. Training loss would lie almost on the same line, because nearly every text is new to the model.</p>`
+ :`<div class="slider"><label for="ep">Rounds</label><input type="range" id="ep" min="0" max="20" step="0.5" value="${e}"><b>${e}</b></div>
+ ${L.line({series:[{pts:xs.map(x=>[x,tr(x)]),col:'var(--sea2)',label:'training loss'},{pts:xs.map(x=>[x,va(x)]),col:'var(--mag)',label:'validation loss'}],xr:[0,20],yr:[0,2.4],xt:[0,5,10,15,20],yt:[0,1,2],xl:'epochs (rounds through the same data)',vl:[{x:e,col:'var(--ink)',label:'now'},{x:best,col:'var(--mag)',label:'best',left:true}],aria:'Training and validation loss'})}
+ <div class="verdict ${verdict[0]}" id="stopmsg">${verdict[1]}</div>
+ <div class="grid2" style="margin-top:10px"><div class="tile"><small>Loss on the training text</small><span class="big">${tr(e).toFixed(2)}</span></div><div class="tile"><small>Loss on unseen text</small><span class="big">${va(e).toFixed(2)}</span></div></div>
+ <p class="note">Curves are a typical shape, not a real run.</p>`}`,
+ why:`<p>In both cases a part of the text is held back. This <b>validation set</b> shows how the model does on text it has never seen, and that is the only number that counts.</p>
+ <p>With little data, the usual rule is <b>early stopping</b>: stop where the validation loss is lowest and keep that version. This matters most in fine-tuning, where a few hundred examples are read several times.</p>
+ <p>Pre-training rarely gets that far, because most text is read only once. Labs decide the size of the run beforehand with scaling laws, and watch the validation loss to see whether something goes wrong.</p>`,
+ deeper:`<p>Good text is getting scarce, so labs do repeat some of it. Experiments found that reading the same data up to about four times is nearly as good as fresh data, and that the benefit fades after that (Muennighoff et al. 2023). Copies that slip through unnoticed are different: a text that occurs hundreds of times is learned by heart, which is one reason for removing duplicates.</p>`})},
+ bind(L){const S=L.S('stop');document.querySelectorAll('#pane [data-big]').forEach(b=>b.onclick=()=>{S.big=+b.dataset.big;L.rerender()});
+  if($('#ep'))$('#ep').oninput=e=>{S.ep=+e.target.value;L.meter('loss',Math.min(1,(.5+1.7*Math.exp(-.5*S.ep)+.011*Math.max(0,S.ep-4)**2)/2.2));L.rerender()};
+  if($('#dd'))$('#dd').oninput=e=>{S.dd=+e.target.value;L.meter('loss',Math.min(1,(LCH(8e9,S.dd*1e12)-1.8)*2));L.rerender()}}},
 {id:'pt-scale',name:'Scaling laws',short:'bigger, more data, more compute',focus:['batch','gpu','loss'],
  render(L){const S=L.S('pt'),lc=S.lc??23;const C=Math.pow(10,lc);const Ns=Array.from({length:60},(_,i)=>Math.pow(10,7.5+i*.08));const pts=Ns.map(N=>{const D=C/(6*N);return[Math.log10(N),LCH(N,D)]}).filter(p=>p[1]<6);
  const best=pts.reduce((a,b)=>b[1]<a[1]?b:a,pts[0]);const bN=Math.pow(10,best[0]),bD=C/(6*bN);

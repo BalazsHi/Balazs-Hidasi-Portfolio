@@ -125,7 +125,10 @@ svg text{font-family:Overpass,system-ui,sans-serif}
 .head.on{border-color:var(--ink)}
 .head b{display:block;font-size:14px;line-height:1.2;margin-bottom:6px}
 .neu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.neu .nm{font-size:15px;font-weight:600}
+.neu .nm{font-size:15px;font-weight:600;background:none;border:0;padding:0;min-height:44px;text-align:left;color:inherit;display:flex;gap:8px;align-items:center}.neu .nm i{flex:none;font-style:normal;font-size:13px;min-width:20px;text-align:center;border-radius:9px;background:light-dark(#e08a1c,#f2a541);color:#22180a}
+.lab.sm{font-size:12px;padding:0 3px}
+.lab.rank.dim{background:var(--chip);color:var(--ink)}
+.mults{display:grid;grid-template-columns:repeat(3,auto);gap:2px 12px;font-size:14px;font-variant-numeric:tabular-nums;margin-top:6px;justify-content:start;white-space:nowrap}@media(max-width:480px){.mults{grid-template-columns:repeat(2,auto)}}
 .neu .act{grid-column:1;height:8px;background:var(--chip);border-radius:4px;overflow:hidden}
 .neu .act i{display:block;height:100%;background:var(--brown)}
 .sw{grid-row:1/3;grid-column:2;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px}
@@ -217,37 +220,42 @@ label.chk{display:flex;gap:10px;align-items:center;min-height:44px;flex-wrap:now
 <div id="probe"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../narration.js"></script>
-<script src="modules/icons3d.js?v=17"></script>
-<script src="modules/before.js?v=17"></script>
-<script src="modules/rag-map.js?v=17"></script>
-<script src="modules/rag.js?v=17"></script>
-<script src="modules/finetune.js?v=17"></script>
-<script src="modules/rlhf.js?v=17"></script>
-<script src="modules/distill.js?v=17"></script>
-<script src="modules/agents.js?v=17"></script>
-<script src="modules/rsi.js?v=17"></script>
-<script src="modules/evals.js?v=17"></script>
-<script src="modules/grading.js?v=17"></script>
-<script src="modules/validation.js?v=17"></script>
-<script src="modules/pipeline.js?v=17"></script>
-<script src="modules/evalapps.js?v=17"></script>
-<script src="modules/redteam.js?v=17"></script>
-<script src="modules/safety.js?v=17"></script>
-<script src="modules/pretrain.js?v=17"></script>
-<script src="modules/tools.js?v=17"></script>
-<script src="modules/traces.js?v=17"></script>
-<script src="modules/platforms.js?v=17"></script>
-<script src="modules/models.js?v=17"></script>
-<script src="modules/interp.js?v=17"></script>
-<script src="modules/rai.js?v=17"></script>
-<script src="modules/reason.js?v=17"></script>
-<script src="modules/vision.js?v=17"></script>
-<script src="modules/media.js?v=17"></script>
-<script src="modules/society.js?v=17"></script>
-<script src="modules/dc.js?v=17"></script>
-<script src="modules/fit.js?v=17"></script>
-<script src="modules/econ.js?v=17"></script>
-<script src="modules/bench.js?v=17"></script>
+<script src="modules/icons3d.js?v=21"></script>
+<script src="modules/before.js?v=21"></script>
+<script src="modules/rag-map.js?v=21"></script>
+<script src="modules/ffn.js?v=21"></script>
+<script src="modules/rag.js?v=21"></script>
+<script src="modules/finetune.js?v=21"></script>
+<script src="modules/rlhf.js?v=21"></script>
+<script src="modules/distill.js?v=21"></script>
+<script src="modules/agents.js?v=21"></script>
+<script src="modules/rsi.js?v=21"></script>
+<script src="modules/evals.js?v=21"></script>
+<script src="modules/grading.js?v=21"></script>
+<script src="modules/validation.js?v=21"></script>
+<script src="modules/pipeline.js?v=21"></script>
+<script src="modules/evalapps.js?v=21"></script>
+<script src="modules/redteam.js?v=21"></script>
+<script src="modules/safety.js?v=21"></script>
+<script src="modules/backprop.js?v=21"></script>
+<script src="modules/parts.js?v=21"></script>
+<script src="modules/pretrain.js?v=21"></script>
+<script src="modules/tools.js?v=21"></script>
+<script src="modules/traces.js?v=21"></script>
+<script src="modules/platforms.js?v=21"></script>
+<script src="modules/models.js?v=21"></script>
+<script src="modules/interp.js?v=21"></script>
+<script src="modules/rai.js?v=21"></script>
+<script src="modules/reason.js?v=21"></script>
+<script src="modules/vision.js?v=21"></script>
+<script src="modules/media.js?v=21"></script>
+<script src="modules/society.js?v=21"></script>
+<script src="modules/dc.js?v=21"></script>
+<script src="modules/fit.js?v=21"></script>
+<script src="modules/econ.js?v=21"></script>
+<script src="modules/bench.js?v=21"></script>
+<script src="modules/design.js?v=21"></script>
+<script src="modules/threats.js?v=21"></script>
 <script>
 {
 /* ============================================================
@@ -403,7 +411,7 @@ function build(){
 }
 function clearGrp(g,name){for(const t in G.parts)G.parts[t]=G.parts[t].filter(e=>e.grp!==name);disposeGroup(g);clearLabels(name)}
 function drawArcs(){
- if(!R||st.mod!=='transformer')return;clearGrp(arcG,'arc');G.arcs=[];
+ if(!R||st.mod!=='transformer'||curStep().scene3d)return;clearGrp(arcG,'arc');G.arcs=[];
  const q=qIdx(),w=headW(st.head,q),y=YA(1)+.12,col=colors()[HEADS[st.head].col.slice(2)]||C.mag;
  const order=w.map((v,k)=>[v,k]).sort((a,b)=>b[0]-a[0]);
  w.forEach((wk,k)=>{if(wk<.03)return;
@@ -419,7 +427,7 @@ function drawArcs(){
  G.labels.forEach(L=>{if(L.el.dataset.i!=null)L.el.classList.toggle('on',+L.el.dataset.i===q)});
 }
 function drawBars(){
- if(!R||st.mod!=='transformer')return;clearGrp(barG,'bar');
+ if(!R||st.mod!=='transformer'||curStep().scene3d)return;clearGrp(barG,'bar');
  const ps=probsNow().slice(0,5);const by=TOP+.8,lastX=X(G.N-1);
  if(st.step==='gen'&&st.gen>0){lab('next token is computed from here',lastX,TOP+.9,0,'out','title','bar');return}
  ps.forEach((x,j)=>{const h=.15+x.p*4.5,bx=(j-2)*1.7;
@@ -484,7 +492,7 @@ function bindOrbit(){
 function pick(e){const r=cv.getBoundingClientRect();const m=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
  const rc=new THREE.Raycaster();rc.setFromCamera(m,cam);const hit=rc.intersectObjects(G.tokMeshes)[0];
  if(hit&&curStep().tap){curStep().tap(LX,hit.object.userData.i);return}
- if(hit){st.q=hit.object.userData.i;if(st.step==='gen')return;drawArcs();if(['attn','heads'].includes(st.step))renderPane()}}
+ if(hit&&!curStep().scene3d){st.q=hit.object.userData.i;if(st.step==='gen')return;drawArcs();if(['attn','heads'].includes(st.step))renderPane()}}
 function camFor(s){if(s.cam3d){Object.assign(goal,s.cam3d(LX,{W,H}));G.dirty=1;return}
  if(st.mod!=='transformer'){if(G.fit)fitFlow();G.dirty=1;return}
  goal.tx=0;const c=s.cam||[7.5,26,-.45,1.2];const wid=(G.N||5)*1.5+3.5;const hf=Math.atan(Math.tan(19*Math.PI/180)*(W/H));const need=(wid/2)/Math.tan(hf);goal.ty=c[0];goal.r=Math.max(c[1],need*(c[1]>20?1.15:1));goal.th=c[2];goal.ph=c[3];if(R){fitTransformer(s);G.dirty=1}}
@@ -608,17 +616,18 @@ const STEPS=[
  <section class="why"><h3>What's happening</h3><p>Heads work in parallel, each with its own query, key and value matrices. Their outputs are glued together and mixed back into the token's vector. GPT-2 small has 12 heads in each of 12 blocks: 144 different ways of looking. Some combine into circuits, such as "induction heads" that spot a repeated pattern and continue it.</p></section>
  <details><summary>Go deeper: the math</summary><p><code>MultiHead(x) = Concat(head₁ … head_h) · W_O</code>, with <code>headᵢ = Attention(xW_Qⁱ, xW_Kⁱ, xW_Vⁱ)</code>. With 768 dimensions and 12 heads, each head works in 64 dimensions.</p></details>`},
  bind(){document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{st.head=+b.dataset.h;drawArcs();renderPane()});document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{st.q=+b.dataset.q;drawArcs();renderPane()})}},
-{id:'mlp',name:'Feed-forward',short:'where facts seem to live',focus:['mlp','resid'],cam:[9,13,-.6,1.1],
- render(){const p=P();const pr=probsNow(1,8);const any=Object.values(st.ko).some(Boolean);
- return `<p class="lede">Attention moves information between tokens. The feed-forward layer then works on each token by itself, and it's where much of a model's knowledge seems to be stored.</p>
- <div class="try"><h3>Try it: switch neurons off</h3>
+{id:'mlp',name:'Feed-forward',short:'where facts seem to live',focus:['mlp','resid'],...FFN,
+ render(L){const p=P();const pr=probsNow(1,8);const any=Object.values(st.ko).some(Boolean);
+ return `<p class="lede">Attention moves information between tokens. The feed-forward layer then works on each token by itself, and it's where much of a model's knowledge seems to be stored. Zoom into one of these layers and you find a classic neural network.</p>
+ <div class="try"><h3>Try it: follow the connections, switch neurons off</h3>
+ ${FFN.panel(L)}
  <p style="margin:0 0 4px">Neurons that fire for the last token <b>${tokHTML(p.toks[p.toks.length-1][0])}</b>:</p>
- ${p.neurons.map(([n,a],i)=>`<div class="neu"><span class="nm">${esc(n)}</span><button class="sw${st.ko[i]?' off':''}" data-ko="${i}" aria-pressed="${!!st.ko[i]}">${st.ko[i]?'Switched off':'Switch off'}</button><span class="act"><i style="width:${a*100}%"></i></span></div>`).join('')}
+ ${p.neurons.map(([n,a],i)=>`<div class="neu"><button class="nm" data-nn="${i}"><i>${i+1}</i>${esc(n)}</button><button class="sw${st.ko[i]?' off':''}" data-ko="${i}" aria-pressed="${!!st.ko[i]}">${st.ko[i]?'Switched off':'Switch off'}</button><span class="act"><i style="width:${a*100}%"></i></span></div>`).join('')}
  <p style="margin:14px 0 0">Model's prediction${any?' with those neurons off':''}:</p>${bars(pr.slice(0,5))}
- <p class="note">Neuron names describe what they seem to respond to; real neurons are messier, and one neuron often mixes several ideas. The experiment mirrors research that located and edited facts inside feed-forward layers (Geva et al. 2021; Meng et al. 2022).</p></div>
- <section class="why"><h3>What's happening</h3><p>Each token's vector is blown up to four times its size (768 → 3,072 neurons), passed through a simple on/off-ish curve, and squeezed back down. Each neuron acts like a detector ("is this about the Eiffel Tower?") paired with something to write ("lean towards Paris"). About two-thirds of each block's parameters are here, a little under half of the whole model.</p></section>
+ <p class="note">The weights in the 3D view are made up for this example, but the sums are really worked out. Neuron names describe what they seem to respond to; real neurons are messier, and one neuron often mixes several ideas. The experiment mirrors research that located and edited facts inside feed-forward layers (Geva et al. 2021; Meng et al. 2022).</p></div>
+ <section class="why"><h3>What's happening</h3><p>Each token's vector is blown up to four times its size (768 numbers → 3,072 neurons), passed through a simple on/off-ish curve, and squeezed back down. Because every neuron is connected to everything below and above it, one such layer of GPT-2 small has about 4.7 million connections; the 3D view shows 288. Each neuron acts like a detector ("is this about the Eiffel Tower?") paired with something to write ("lean towards Paris"). About two-thirds of each block's parameters are here, a little under half of the whole model.</p><p>There is no line between two tokens here. The same network, with the same weights, runs once for every token; the 3D view shows it for the last one. The result is added to the token's vector and travels on to the next block.</p></section>
  <details><summary>Go deeper: the math</summary><p><code>FFN(x) = W₂ · GELU(W₁x + b₁) + b₂</code>, with W₁ of size 3,072×768 and W₂ of size 768×3,072. Newer models often use a gated variant (SwiGLU) or route each token to a few of many expert FFNs (mixture-of-experts).</p></details>`},
- bind(){document.querySelectorAll('[data-ko]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ko;st.ko[i]=!st.ko[i];drawBars();renderPane()})}},
+ bind(){document.querySelectorAll('[data-ko]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ko;st.ko[i]=!st.ko[i];build();G.dirty=1;renderPane()});FFN.bindNet(LX)}},
 {id:'moe',name:'Mixture of experts',short:'huge models, small cost per token',focus:['mlp','resid'],cam:[9,13,-.6,1.1],
  render(L){const S=L.S('moe'),k=S.k??1,bal=!!S.bal;const A=bal?MOE_B:MOE_U;const load=Array(8).fill(0);A.forEach(r=>r.slice(0,k).forEach(e=>load[e]++));const mx=Math.max(...load);
  return L.page({lede:'The feed-forward layer can also be split up. Most frontier models are now <b>mixtures of experts</b> (MoE): each layer has many small feed-forward "experts", and a router sends each token to only a few. Watch the router at work on a mixed sentence.',
@@ -680,16 +689,16 @@ const FULL={rlhf:'Reinforcement learning from human feedback (RLHF)',rag:'Retrie
 const SECTIONS=[
  {id:'how',name:'How LLMs work',mods:['before','transformer','reason']},
  {id:'adapt',name:'Training models',mods:['pretrain','finetune','rlhf','distill','rsi']},
- {id:'build',name:'Building with AI',mods:['fit','models','platforms','tools','rag','agents','traces']},
+ {id:'build',name:'Building with AI',mods:['fit','models','platforms','tools','rag','agents','traces','design']},
  {id:'eval',name:'Testing AI',mods:['evals','grading','validation','bench','pipeline','evalapps']},
- {id:'trust',name:'Trust & safety',mods:['redteam','safety','interp','rai']},
+ {id:'trust',name:'Trust & safety',mods:['redteam','threats','safety','interp','rai']},
  {id:'beyond',name:'Images, video & robots',mods:['vision','media']},
  {id:'soc',name:'AI & society',mods:['society','econ','dc']}];
 const ALL=[{id:'transformer',name:'Transformers',steps:STEPS},...EXT];
 const MODS=SECTIONS.flatMap(sec=>sec.mods.map(id=>{const m=ALL.find(x=>x.id===id);if(m)m.sec=sec.id;return m}).filter(Boolean));
 SECTIONS.forEach(sec=>sec.mods=sec.mods.filter(id=>MODS.some(m=>m.id===id)));
 const modOf=id=>MODS.find(m=>m.steps.some(s=>s.id===id))||MODS.find(m=>m.id===id);
-const MOVED={'pt-moe':'moe','pt-multi':'vr-multi'}; /* old links */
+const MOVED={'pt-moe':'moe','pt-multi':'vr-multi','ft-grad':'pt-grad','ft-stop':'pt-stop','rai-cyber':'th-cyber'}; /* old links */
 function curMod(){return MODS.find(m=>m.id===st.mod)||MODS[0]}
 function curStep(){const m=curMod();return m.steps.find(s=>s.id===st.step)||m.steps[0]}
 
@@ -722,10 +731,10 @@ function fitFlow(){const f={tx:0,ty:G.fit.ty,r:G.fit.r,th:-.2,ph:1.36},v=new THR
   const px=H/(2*Math.tan(19*Math.PI/180)*f.r),m=W<600?6:14,bt=H-(W<600?56:52),s=Math.max((b-a)/(W-2*m),(d-t)/(bt-12));
   f.tx+=((a+b)/2-W/2)/px;f.ty-=((t+d)/2-(12+bt)/2)/px;if(s>1)f.r*=s*1.004}
  Object.assign(goal,f)}
-/* a step with its own scene3d(L,tools) replaces the flow chart while it is open (RAG: the map of meaning) */
+/* a step with its own scene3d(L,tools) replaces the chart while it is open (RAG: the map of meaning; Transformers: the feed-forward network; Pre-training: backpropagation) */
 function buildOwn(s){C=colors();for(const t in G.parts)G.parts[t]=[];
  disposeGroup(root);disposeGroup(arcG);disposeGroup(barG);clearLabels();G.tokMeshes=[];G.risers=[];G.arcP=[];G.flowP=[];G.nodes={};
- s.scene3d(LX,{THREE,M,mesh,lab,cvar,root,dots:G.tokMeshes})}
+ s.scene3d(LX,{THREE,M,mesh,lab,cvar,root,dots:G.tokMeshes,flow:G.flowP,W,H})}
 function buildFlow(){
  if(!R)return;C=colors();const m=curMod(),sc=m.scene;
  for(const t in G.parts)G.parts[t]=[];
@@ -780,7 +789,7 @@ function lineChart(o){const w=400,h=o.h||210,pl=44,pr=14,pt=14,pb=34;const[x0,x1
   if(se.label){const p=se.pts[se.pts.length-1];s+=`<text x="${Math.min(w-pr-2,sx(p[0]))}" y="${sy(p[1])-7}" font-size="12" text-anchor="end" fill="${se.col}" font-weight="700">${esc(se.label)}</text>`}});
  (o.dots||[]).forEach(p=>s+=`<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="${p.r||4}" fill="${p.col||'var(--mag)'}" opacity="${p.op||1}"/>`);
  return s+'</svg>'}
-const LX=window.LX={st,esc,pct,softmax,bars,$,vecHTML,tokHTML,clean,line:lineChart,go:id=>go(id),
+const LX=window.LX={st,P,esc,pct,softmax,bars,$,vecHTML,tokHTML,clean,line:lineChart,go:id=>go(id),
  S:id=>st.m[id]||(st.m[id]={}),rerender:()=>renderPane(),redraw:cam=>{build();if(cam)camFor(curStep());G.dirty=1},
  meter(id,v){const sc=curMod().scene;const n=sc&&sc.nodes.find(n=>n.id===id);if(!n)return;n.value=v;const N=G.nodes[id];if(!N||!N.fill)return;const hh=Math.max(.06,Math.min(1,v)*1.85);N.fill.scale.set(.72,hh,.5);N.fill.position.y=-.94+hh/2},
  page:(o)=>`<p class="lede">${o.lede}</p><div class="try"><h3>${o.tryTitle||'Try it'}</h3>${o.tryIt}</div><section class="why"><h3>What's happening</h3>${o.why}</section>${o.deeper?`<details><summary>${o.deeperTitle||'Go deeper'}</summary>${o.deeper}</details>`:''}`};
@@ -813,17 +822,18 @@ function renderPane(){const m=curMod();const pane=$('#pane');
  const s=curStep(),i=m.steps.indexOf(s),nx=m.steps[i+1],pv=m.steps[i-1];
  const mi=MODS.indexOf(m),nm=MODS[mi+1];
  const tmp=document.createElement('div');tmp.innerHTML=`<p class="where">${esc((SECTIONS.find(x=>x.id===m.sec)||{}).name||"")} › ${esc(FULL[m.id]||m.name)} · step ${i+1} of ${m.steps.length} <span class="asof">Checked ${ASOF}</span></p><h2>${esc(s.name)}</h2>${self.LISTEN?.html('explained/'+s.id)||''}${s.render(LX)}
- <div class="nextbar">${pv?`<button class="btn alt" data-go="${pv.id}">← ${esc(pv.name)}</button>`:'<span></span>'}${nx?`<button class="btn" data-go="${nx.id}">${esc(nx.name)} →</button>`:PN?`<button class="btn mag" ${PN.id?`data-go="${MODS.find(x=>x.id===PN.id).steps[0].id}"`:'data-pathend'}>${PN.id?`Next on your path: ${esc(PN.name)} →`:`Path finished: ${esc(PN.end)}`}</button>`:nm?`<button class="btn mag" data-go="${nm.steps[0].id}">Next topic: ${esc(nm.name)} →</button>`:''}</div>`;
+ ${!nx&&parent!==self?'<button class="btn alt" data-refs style="margin-top:18px">Read further: the sources behind this topic</button>':''}<div class="nextbar">${pv?`<button class="btn alt" data-go="${pv.id}">← ${esc(pv.name)}</button>`:'<span></span>'}${nx?`<button class="btn" data-go="${nx.id}">${esc(nx.name)} →</button>`:PN?`<button class="btn mag" ${PN.id?`data-go="${MODS.find(x=>x.id===PN.id).steps[0].id}"`:'data-pathend'}>${PN.id?`Next on your path: ${esc(PN.name)} →`:`Path finished: ${esc(PN.end)}`}</button>`:nm?`<button class="btn mag" data-go="${nm.steps[0].id}">Next topic: ${esc(nm.name)} →</button>`:''}</div>`;
  if(paneFor===s.id)morph(pane,tmp);else{pane.replaceChildren(...tmp.childNodes);paneFor=s.id}
  s.bind&&s.bind(LX);
  const pe=pane.querySelector('[data-pathend]');if(pe)pe.onclick=()=>parent.postMessage({pathend:1},'*');
+ const rf=pane.querySelector('[data-refs]');if(rf)rf.onclick=()=>parent.postMessage({go:'refs',at:m.id},'*');
  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go);pane.scrollTop=0;if(matchMedia('(max-width:900px)').matches)stage.scrollIntoView({behavior:reduce?'auto':'smooth'})})}
 function go(id){const prev=st.step;st.seen[prev]=1;if(prev==='mlp'&&id!=='mlp')st.ko={};
  const m=modOf(id)||MODS[0];const modChanged=m.id!==st.mod;st.mod=m.id;st.step=m.steps.some(s=>s.id===id)?id:m.steps[0].id;st.last[m.id]=st.step;const s=curStep();
  if(s.enter&&prev!==st.step)s.enter(LX);
  if(location.hash!=='#'+st.step)history.replaceState(null,'','#'+st.step);
  $('#presets').style.display=st.mod==='transformer'?'':'none';
- $('#flowbtn').style.display=s.scene3d?'none':'';
+ $('#flowbtn').style.display=s.scene3d&&!s.flows?'none':'';
  $('#hint').textContent=s.hint?s.hint:st.mod==='transformer'?'Drag to rotate · scroll or pinch to zoom · tap a token to see where it looks':'Drag to rotate · scroll or pinch to zoom';
  const key=s.scene3d?s.id:st.mod;if(st.mod==='transformer'||G.builtFor!==key||s.rebuild){build();G.builtFor=key}
  renderAll();camFor(s)}

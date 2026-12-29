@@ -1,4 +1,4 @@
-/* Building with AI: when to use it, frontier & open models, platforms, prompts & tools, RAG, agents, traces */
+/* Building with AI: when to use it, frontier & open models, platforms, prompts & tools, RAG, agents, traces, system design */
 {
 const{bars,say,paper,chat,tiles,line,rows,big,topic}=EN;
 
@@ -9,6 +9,12 @@ topic({id:'fit',name:'When to use AI',sec:'build',ch:[
  items:[['Sum up 40 customer interviews into the main themes',0,`Lots of reading, and you can spot-check it against the transcripts.`],['Fix a bug, with tests that show whether it works',0,`The tests do the checking for you.`],['Draft a contract clause',1,`A useful head start. A lawyer stays responsible for the final wording.`],['Reject loan applications alone',2,`Someone has to answer for that decision, and hidden bias would go unnoticed.`],['Quote last quarter’s revenue from memory',2,`They were never told. They’d come up with something that sounds plausible.`],['Translate the website into ten languages',1,`Good drafts. Let a native speaker read whatever customers will see.`],['Sort 5,000 support tickets by topic',0,`Many small, simple decisions, and a sample shows how well it went.`]],
  idea:'Ask two things: can you check it, and what happens if it’s wrong?',
  a:`<p>You didn’t sort by how hard the tasks are. You sorted by how a mistake would come to light and who would pay for it.</p><p>That is a good first filter for AI too. Let’s look more closely at the checking.</p>`},
+{id:'rule',n:'The pocket calculator',k:'sort',h:'Who should do this: the calculator or the intern?',
+ i:`There is also a pocket calculator on the desk. It understands nothing, but it never gets a sum wrong and never asks for a break. Who gets which job?`,bins:['The calculator','The intern','The intern reads, the calculator counts'],need:5,
+ items:[['Add 19% tax to 5,000 prices',0,`The rule is known. The calculator is right 5,000 times out of 5,000.`],['Find out what an angry customer actually wants',1,`No rule covers this. You have to understand people.`],['Work out the total of a pile of crumpled receipts',2,`Someone has to read the scrawl first. After that it is only adding up.`],['Send a reminder 14 days after the due date',0,`A date and a condition. Nobody has to think about it.`],['Write a friendly reply to a compliment',1,`Every compliment is different, and there is no formula for warmth.`],['Check from a letter whether someone still has the right to return an item',2,`The intern finds the date in the letter. Whether 14 days have passed is a sum.`]],
+ idea:'If you can write the rule down, you don’t need anyone who thinks.',
+ a:`<p>The calculator is boring, and that is its strength. The same question always gets the same answer, at once and almost for free. The intern is clever and sometimes has an off day.</p><p>It is the same with AI. Many tasks that people now give to AI are done better by an ordinary program. And the best teams mix the two: AI reads what is messy, the program works out what must be exact.</p>`,
+ lim:`Rules can be known and still be hard to work out, for example the best route for 40 deliveries. For many such puzzles there are special programs. They are calculators too, only bigger ones.`},
 {id:'check',n:'The cost of checking',k:'tap',h:'Which one really saves you time?',
  i:`AI does each of these in ten seconds. By hand, each takes you an hour.`,col:1,need:2,
  sc:tiles([['clock','By hand','1 hour each'],['robot','AI','10 seconds each'],['eye','You','need to be sure']]),
@@ -29,10 +35,10 @@ topic({id:'fit',name:'When to use AI',sec:'build',ch:[
  a:`<p>Demos show the ten seconds. Real life adds the check and the repairs. Play with the sliders and you’ll see that the time spent checking usually matters most.</p>`,
  lim:`It leaves out setup, running costs, and what happens when a mistake slips past the check.`},
 {id:'names',n:'The proper names',k:'names',h:'You now know how to choose tasks for AI',i:`Your ideas, and the terms you’ll meet. Tap one to go back.`,
- rows:[['Can you check it, and who pays for mistakes?','Risk assessment, human in the loop',0],['Hard to do, easy to check','Verifiability',1],['Odd gaps between strengths','The jagged frontier',2],['Trusting it where it’s weak','Automation bias',2],['Count the checks and repairs','Total cost, return on investment',3]],
+ rows:[['Can you check it, and who pays for mistakes?','Risk assessment, human in the loop',0],['The pocket calculator','Deterministic software, rules, algorithms',1],['Hard to do, easy to check','Verifiability',2],['Odd gaps between strengths','The jagged frontier',3],['Trusting it where it’s weak','Automation bias',3],['Count the checks and repairs','Total cost, return on investment',4]],
  qz:[['A colleague wants AI to answer all legal letters unseen, because “it passed the bar exam”. What do you say?',['Passing an exam doesn’t show who catches its mistakes','Great, lawyers pass the same exam'],0,'The question isn’t only how good it is. It is how an error would be noticed, and who carries it.'],
  ['It fails at a task today. What do you conclude?',['It will never work','Try again with the next model, with the same examples'],1,'The line moves. Keep your test examples, and repeat the test every few months.']],
- idea:'Use it where mistakes are easy to notice and cheap to fix.',a:''}]});
+ idea:'Use a plain program where the rule is known, and AI where mistakes are easy to notice and cheap to fix.',a:''}]});
 
 /* ---------- models ---------- */
 topic({id:'models',name:'AI models',sec:'build',ch:[
@@ -251,4 +257,48 @@ topic({id:'traces',name:'Agent traces',sec:'build',ch:[
  qz:[['The answer was right, but it cost ten times as much as usual. What do you do?',['Nothing, it was right','Open the trace and look for the detour'],1,'Costs often show a problem before the answers do.'],
  ['When should you start recording?',['After the first incident','Before the first user'],1,'You can’t look back at something nobody recorded.']],
  idea:'Record every step, and you can explain, repair and improve what happened.',a:''}]});
+
+/* ---------- system design ---------- */
+topic({id:'design',name:'AI system design',sec:'build',ch:[
+{id:'door',n:'The door that sticks',k:'tap',h:'The shop door sticks. What do you do first?',
+ i:`Every winter, the door of your bicycle shop gets stuck. You ask around and get three offers.`,need:3,
+ sc:v=>tiles([['wrench','A plane','10 minutes',v===0?'hot':''],['house','A new door','two weeks, €900',v===1?'hot':''],['robot','A robot doorman','six months, €40,000',v===2?'hot':'']]),
+ o:[['Take two millimetres off the edge','The door closes. If it sticks again next winter, you know more than today.',1],['Fit a new door','Beautiful. Wood swells, though, so it may stick next winter as well.'],['Buy a robot that opens it','It works, as long as it has power, updates and somebody who understands it. And the door still sticks.']],
+ idea:'Begin with the simplest thing that could work.',
+ a:`<p>The robot isn’t a bad machine. It answers a question that nobody asked.</p><p>With AI the temptation is great to begin with the robot: several agents, a model of your own. The makers of these models advise the opposite: start simple, and add something only when you can see that it helps.</p>`},
+{id:'crew',n:'Who do you hire?',k:'mix',h:'What does your workshop need besides a good mechanic?',
+ i:`You run a bicycle workshop. The mechanic is excellent but new in town. Every day, 100 customers come in. Who or what helps the mechanic?`,
+ t:['A folder with your prices and rules','A key to the parts store','A till that works out the bill','Someone experienced for tricky cases','A course on “our tone of voice”','Four supervisors'],
+ out(on){let ok=24+(on[0]?20:0)+(on[1]?32:0)+(on[2]&&on[1]?9:0)+(on[3]?10:0);const c=1+(on[4]?.6:0)+(on[5]?4:0)+(on[3]?.4:0);return{sc:bars([['Customers served well',Math.min(96,ok)]])+bars([['Cost per customer',c,c>3]],6,'×'),ask:on[5]?'Four supervisors in the workshop, one mechanic at work. Everything takes longer and costs more.':on[4]&&!on[0]?'Very politely, customers are told that nobody knows the price.':ok>90?'Four helpers, each for a different gap. That is all it takes.':!on[1]?'Most customers want something repaired. Without parts, the mechanic can only talk about it.':'Better. Which customers still leave without help?',win:ok>90&&!on[5]}},
+ idea:'Each addition should close one particular gap.',
+ a:`<p>The folder gives knowledge, the key allows action, the till is exact, and the old hand takes over when it gets difficult. None of them can replace another.</p><p>An AI system is built in the same way. The model is the mechanic. Around it stand documents, tools, ordinary software and people. And the question is never “what else could we add?” but “which customers still leave without help?”</p>`},
+{id:'recipe',n:'Recipe or chef?',k:'sort',h:'Would you give out a recipe, or hire a chef?',
+ i:`With a recipe, the steps are fixed. A chef looks into the fridge and decides as they go. What fits which job?`,bins:['A recipe','A chef'],need:5,
+ items:[['Two hundred identical pizzas for the station',0,`The same steps 200 times. Any improvising would only do harm.`],['A dinner from whatever is left in the fridge',1,`Nobody knows beforehand what is in there.`],['Check every invoice: read it, compare it, file it',0,`Three steps, always in the same order.`],['Find out why the oven keeps failing at night',1,`Each clue decides where to look next.`],['Translate a menu and check it against a list of allergens',0,`Translate, then check. The order is fixed.`],['Plan a trip for eight people who keep changing their minds',1,`The plan has to change with every answer.`]],
+ idea:'If the steps are known, write them down. If not, let someone decide on the way.',
+ a:`<p>A recipe is cheap, and you notice at once when a step is missing. A chef copes with surprises, costs more and now and then does something odd.</p><p>Many people hire a chef for the pizzas, because chefs are impressive. In software, the recipe is called a workflow, and the chef is an agent.</p>`,
+ lim:`In practice the two are mixed: a fixed recipe with one step in which the chef has a free hand.`},
+{id:'cooks',n:'Too many cooks',k:'dial',h:'Do eight cooks cook eight times as fast?',
+ i:`Some jobs can be shared out, others can’t. Choose how much of the work can be divided, and how many cooks you employ.`,
+ r:[['n','Cooks',1,12,1,1],['p','Work that can be divided',0,100,30,5,v=>v+'%']],
+ out(v){const p=v.p/100,t=60*(1-p)+60*p/v.n+1.5*(v.n-1),pay=t*v.n;return{b:bars([['Until dinner is ready',t,t>60]],100,' min'),sc:big(Math.round(t)+' min',v.n==1?'one cook, no discussion':Math.round(pay/60*10)/10+' times the wages of one cook'),ask:v.n==1?'Your yardstick. Now hire more.':t>60?'Slower than one cook alone. They stand in each other’s way and have to talk everything over.':v.p>=70?'Here it pays off. Everyone peels their own potatoes.':'A little faster, and much more expensive.',win:v.n>=4&&t<60||t>60}},
+ idea:'A team helps only if the work can be split.',
+ a:`<p>Sixty potatoes can be shared out. One sauce can’t. And every extra cook has to be told what the others are doing.</p><p>It is the same with teams of AI agents. In a large test by Google in 2026, teams did about 80% better on a task that could be divided. On a task where each step depended on the one before, all of them did worse than a single agent.</p>`,
+ lim:`The times are made up. They count one and a half minutes of talking for each extra cook.`},
+{id:'where',n:'Where does the diary live?',k:'sort',h:'Where would you keep it?',
+ i:`Not everything belongs in the same place. Three options: a storage company that does everything for you, a locker in your own bank, or a drawer at home.`,bins:['Storage company','Locker at my bank','Drawer at home'],need:5,
+ items:[['Boxes of advertising leaflets',0,`Nobody minds who sees them. Convenience wins.`],['Customer contracts that must stay in the country',1,`Someone else looks after them, but in a place and under rules that you choose.`],['Your diary',2,`It leaves the house under no circumstances.`],['A thousand photos for the website, needed by tomorrow',0,`Quick and easy. They will be public anyway.`],['The spare key that has to work during a power cut',2,`It must be there when everything else is out of reach.`],['The accounts, which the auditor checks every year',1,`Your bank already knows the auditor, and every access is written down.`]],
+ idea:'First ask where something may be kept, and then what it costs.',
+ a:`<p>An AI system also needs a home. The model maker’s own service is the most convenient. Your usual cloud company offers the same behind your own rules. And a model that you can download runs on your own machines, even without a network.</p><p>Each step brings more control and more work. The price is seldom what decides, because a machine of your own costs money even while it is waiting.</p>`},
+{id:'plumber',n:'Water in the cellar',k:'tap',h:'Which kitchen would you rather have?',
+ i:`Pipes burst one day. Two kitchens were built by the same company, with the same pipes.`,need:2,
+ sc:v=>tiles([['house','Kitchen A','beautiful, no shut-off valve',v===0?'hot':''],['wrench','Kitchen B','a valve, a number to call, a camping stove',v===1?'hot':'']]),
+ o:[['Kitchen A','When the pipe bursts on a Sunday, the water runs until Monday.'],['Kitchen B','You turn the valve, call the number and cook on the camping stove. Dinner is simple, but there is dinner.',1]],
+ idea:'Don’t ask whether something breaks. Ask what happens then.',
+ a:`<p>No pipe in kitchen B is any better. It was only planned by somebody who expected a burst.</p><p>In an AI system, the valve is a limit on steps and money. The camping stove is a second model or a simpler answer. And the number to call is a person who takes over. All three have to be tried out before you need them.</p>`},
+{id:'names',n:'The proper names',k:'names',h:'You now know how to plan an AI system',i:`Your ideas, and what engineers call them. Tap one to go back.`,
+ rows:[['The simplest thing first','Simplest viable architecture',0],['Folder, key, till, old hand','Retrieval, tools, code, human in the loop',1],['The recipe','Workflow',2],['The chef','Agent',2],['Too many cooks','Multi-agent systems, coordination cost',3],['Where the diary lives','Deployment, data residency, open weights',4],['The camping stove','Fallback, graceful degradation',5]],
+ qz:[['A colleague proposes six agents for sorting incoming mail into four folders. What do you ask first?',['What does a single prompt achieve on 100 old letters?','Which six agents are the best ones?'],0,'Without a yardstick and a simple version, nobody can tell whether the six bring anything.'],
+ ['The steps of a task never change. What do you build?',['A fixed workflow','An agent that plans the steps itself'],0,'Known steps belong in a recipe. That is cheaper, and easier to test.']],
+ idea:'Start small, close one gap at a time, and know what happens when something breaks.',a:''}]});
 }

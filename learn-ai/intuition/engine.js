@@ -35,6 +35,7 @@ const INC={"before": "The translator that lost the second half",
 "rag": "The invented refund",
 "agents": "The agent that never stops",
 "traces": "The zeros that disappeared",
+"design": "Seven agents for one form",
 "evals": "The assistant everyone loved",
 "grading": "The judge who liked long letters",
 "bench": "The champion that failed",
@@ -42,6 +43,7 @@ const INC={"before": "The translator that lost the second half",
 "pipeline": "The small fix on Friday",
 "evalapps": "The booking that never happened",
 "redteam": "The letter that gave orders",
+"threats": "The crowd that nobody saw",
 "safety": "The health line that says no",
 "interp": "The ruler in the picture",
 "rai": "The fair-looking shortlist",
@@ -142,7 +144,7 @@ const doneT=t=>t.ch.every(c=>S.open[t.id+'/'+c.id]);
 const tell=()=>{save();if(inSite)parent.postMessage({route:'intuition',at:T.id,s:C.id,n:C.n,done:TP.filter(doneT).map(t=>t.id)},'*')};
 function after(){const open=C.k=='names'||shown(C.id),L=S.step==T.ch.length-1,nx=TP[TP.indexOf(T)+1];
  const h=(open?`<h3>${C.k=='names'?'The whole idea in one sentence':'What you just noticed'}</h3><p class="idea">${C.idea}</p>${lit(C.a||'',TM[key()]?.[0])}${TM[key()]?`<div class="term"><small>The technical term</small><b>${TM[key()][1]}</b><p>${TM[key()][2]}</p>${inSite&&TM[key()][3]?`<button data-a="out:cards:${TM[key()][3]}">Open the study card</button>`:''}</div>`:''}${C.lim?`<details><summary>Where this picture is too simple</summary><p style="margin-top:6px">${C.lim}</p></details>`:''}`:`<p style="color:var(--soft)">Try it first. What it tells you will appear here.</p>`)
- +(L?`<div class="on2">${INC[T.id]?`<button data-a="out:simulator:${T.id}"><b>Now fix one: ${INC[T.id]}</b><span>Diagnose a failing system in the simulator</span></button>`:''}${T.sec=='start'?'':`<button data-a="out:explained:${T.id}"><b>See ${T.name} in the explained route</b><span>The same topic with a 3D model and more detail</span></button>`}</div>`:'')
+ +(L?`<div class="on2">${INC[T.id]?`<button data-a="out:simulator:${T.id}"><b>Now fix one: ${INC[T.id]}</b><span>Diagnose a failing system in the simulator</span></button>`:''}${T.sec=='start'?'':`<button data-a="out:explained:${T.id}"><b>See ${T.name} in the explained route</b><span>The same topic with a 3D model and more detail</span></button>`}${inSite?`<button data-a="out:refs:${T.id}"><b>Read further</b><span>The papers, books and reports behind this topic</span></button>`:''}</div>`:'')
  +`<div class="nav">${S.step?'<button class="btn alt" data-a="back">Back</button>':''}${open?(L?(PN?`<button class="btn" data-a="${PN.id?'topic:'+PN.id:'pathend'}">${PN.id?'Next on your path: '+PN.name:'Path finished: '+PN.end}</button>`:nx?`<button class="btn" data-a="topic:${nx.id}">Next topic: ${nx.name}</button>`:'<button class="btn" data-a="topic:map">Back to the first topic</button>'):`<button class="btn" data-a="next">Next: ${T.ch[S.step+1].n}</button>`):'<button class="btn alt" data-a="reveal">Skip to the explanation</button>'}</div>`;
  const A=$('#after');if(A.dataset.h!==h){A.innerHTML=h;A.dataset.h=h;rail();if(open)tell()}}
 function rail(){$('#rail').innerHTML=T.ch.map((x,i)=>`<button data-a="ch:${i}" class="${i==S.step?'on':S.open[T.id+'/'+x.id]?'done':''}" ${i==S.step?'aria-current="step"':''}><i>${i+1}</i>${x.n}</button>`).join('')}
@@ -171,7 +173,7 @@ addEventListener('hashchange',()=>{const p=parse();if(p&&(p[0]!=T.id||(p[1]!=nul
 let onTf=()=>{};
 return{topic:t=>TP.push(t),terms,TP,SECS,bars,opt,show,shown,say,paper,chat,tiles,ic,line,pix,LH,PAL,rnd,rows,big,get tf(){return S.tf},set onTf(f){onTf=f},
  start(){document.body.classList.toggle('in',inSite);if(inSite)$('#ttl').hidden=true;
-  const order=['map','before','transformer','reason','pretrain','finetune','rlhf','distill','rsi','fit','models','platforms','tools','rag','agents','traces','evals','grading','validation','bench','pipeline','evalapps','redteam','safety','interp','rai','vision','media','society','econ','dc'];
+  const order=['map','before','transformer','reason','pretrain','finetune','rlhf','distill','rsi','fit','models','platforms','tools','rag','agents','traces','design','evals','grading','validation','bench','pipeline','evalapps','redteam','threats','safety','interp','rai','vision','media','society','econ','dc'];
   TP.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
   const boot=d=>{try{const o=d?.S||JSON.parse(localStorage.getItem('intuition-v2')||'null');if(o?.open)S={...fresh(),...o,tf:{...tf0(),...o.tf}}}catch{}if(S.open['pretrain/hospital'])S.open['transformer/hospital']=1;if(S.open['bench/coin'])S.open['validation/coin']=1;onTf(S.tf);const p=parse();p?go(...p):go(S.t)};
   const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));if(hot?.ready)hot.ready(boot);else boot(hot?.data)}};

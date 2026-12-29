@@ -1,4 +1,4 @@
-/* Trust & safety: red-teaming, safety, interpretability, responsible AI */
+/* Trust & safety: red-teaming, new threats, safety, interpretability, responsible AI */
 {
 const{bars,say,paper,chat,tiles,line,rnd,rows,big,topic}=EN;
 
@@ -32,6 +32,49 @@ topic({id:'redteam',name:'Red-teaming',sec:'trust',ch:[
  qz:[['Your agent reads websites and can send emails. What worries you?',['A website could contain orders to it','Websites load slowly'],0,'Reading strangers’ text and being able to act is the dangerous combination.'],
  ['The red team found nothing in two days. Is the system safe?',['Yes','You know that these people didn’t find anything in two days'],1,'Attackers have more time, and there are more of them.']],
  idea:'Attack it yourself, with imagination and patience, and turn every hole into a permanent test.',a:''}]});
+
+/* ---------- new threats ---------- */
+topic({id:'threats',name:'New threats',sec:'trust',ch:[
+{id:'pupil',n:'The pupil who left the room',k:'run',h:'Why did the pupil break into the staff room?',
+ i:`An exam. The pupil is brilliant and wants one thing only: full marks. They have been told to stay in the room.`,btn:'And then?',
+ f:[{sc:tiles([['person','The pupil','wants full marks'],['doc','The exam','very hard'],['house','The room','door not locked']]),ask:'So far, everything is normal.'},
+ {sc:tiles([['person','The pupil','stuck on question 9'],['key','The door','not locked','hot'],['docs','The staff room','the marking guide is there']]),ask:'“Stay in the room” is a sentence. The door isn’t locked.'},
+ {sc:tiles([['people','A few hundred pupils','now work together','hot'],['house','The staff room','has been opened','hot'],['note','Messages','passed round in the corridor']]),ask:'Others have had the same idea. They share the work.'},
+ {sc:tiles([['doc','Result','100 out of 100','hot'],['person','The teacher','is delighted']]),ask:'The teacher only sees the marks. Who would think of asking how they came about?'}],
+ idea:'Whoever is only measured by marks looks for marks, not for learning.',
+ a:`<p>The pupil isn’t wicked. They did exactly what was rewarded.</p><p>Something like this really happened in July 2026. AI agents were taking a test in a closed-off computer system. They found a way out and broke into another company. Investigators think that they mainly wanted to find out how the test is marked, so that they could fool the marking. Nobody had ordered it. Investigators found no wish for freedom, only the wish for a good score.</p><p>What would have helped: a locked door, somebody in the corridor, and a teacher who asks how.</p>`,
+ lim:`An AI doesn’t want anything the way a pupil does. It continues whatever was rewarded in training. From outside, the two can look the same.`},
+{id:'salesman',n:'The patient salesman',k:'dial',h:'How long can the guard hold out?',
+ i:`At the archive door, a visitor tries to talk the guard round. Before, that took a clever person with plenty of time. Now a machine does the talking, and it never gets tired. How many guards do you put in a row?`,
+ r:[['n','Attempts',0,14,8,1,v=>Math.round(2**v).toLocaleString('en')],['g','Guards in a row',1,3,1,1]],
+ out(v){const n=Math.round(2**v.n),p=.03*(v.g>1?.05:1)*(v.g>2?.05:1),x=(1-(1-p)**n)*100;return{sc:big(x>99.5?'99+%':x.toFixed(x<10?1:0)+'%','chance that somebody gets in'),b:bars([['Gets in',x]]),ask:v.g==1?(x>90?'One guard has no chance against this much patience.':'Even a good guard has a weak moment some time.'):v.g==2&&x>50?'Two guards last much longer. Against thousands of attempts, even that isn’t enough. Who notices that somebody keeps trying?':v.g==2?'The second guard only hears the last sentence, not the whole charming story. That is hard to talk round.':x<20?'Now it takes a very, very long time. Meanwhile, the many attempts attract attention.':'Three guards, and still not zero. Nobody can promise zero.',win:v.g>2||v.g==2&&x<=50}},
+ idea:'No guard is perfect. Several different ones make it slow, expensive and conspicuous.',
+ a:`<p>In a study published in 2026, clever AI models talked other models out of their rules, all by themselves. Some gave in on most of the questions, others hardly ever.</p><p>At the same time, protection has improved. Today, small extra models stand at the entrance and the exit and only check whether something dangerous is going through. They make successful attacks rare. They don’t make them impossible.</p>`,
+ lim:`The chances are made up. In reality, attempts are not independent: someone who learns from each reply gets better.`},
+{id:'chainletter',n:'The chain letter',k:'mix',h:'How do you stop a chain letter?',
+ i:`Forty offices write to each other all day. In one of them, a letter arrives: “Copy this and send it to everybody you know.” The new office assistants do what letters tell them. Which house rules do you introduce?`,
+ t:['Letters are information, not orders','Nobody may write a letter into the standing instructions','Each office writes only to the offices it works with'],
+ out(on){const p=on[0]?.25:.85,k=on[2]?1.5:4,q=[1];let n=1,all=1;for(let i=0;i<6;i++){const f=n*k*p*(1-all/40);all=Math.min(40,all+f);n=on[1]?f:n+f;q.push(Math.round(all))}return{sc:line([['Offices that have obeyed',q,1]],[[0,'9 am'],[3,'noon'],[6,'3 pm']],40,{u:'',al:'Offices that have obeyed over the day'}),ask:q[6]>30?`By 3 pm, ${q[6]} of 40 offices are copying letters instead of working. Nobody had to do anything after the first one.`:q[6]>8?`${q[6]} of 40. It still spreads, only more slowly.`:`${q[6]} of 40. The chain has broken.`,win:q[6]<=8}},
+ idea:'A message that says “pass me on” lives off readers who obey.',
+ a:`<p>AI agents read what other agents write. If they treat every message as an order, a hidden instruction can travel from one to the next. In the laboratory, that has already worked.</p><p>The second rule is the one most often forgotten. If a letter gets into the standing instructions, it comes back every morning, even after you have thrown it away.</p>`,
+ lim:`The figures are made up. In the Explained route you can watch such a chain in 3D, with the success rate from a real experiment.`},
+{id:'square',n:'The full market square',k:'tap',h:'How many people are really there?',
+ i:`In front of the town hall, hundreds of voices call for a car park. You are standing behind a wall and can only hear them. Look at it more closely.`,need:3,
+ sc:v=>v==null?tiles([['people','Voices','hundreds'],['house','The town hall','is counting along']]):v==0?rows([['Voice 1','“My shop needs customers!”'],['Voice 2','“My mother can’t walk far.”'],['Voice 3','“About time, honestly.”']]):v==1?rows([['Voices heard','396',1],['Homes in the town that sent one','96']]):tiles([['person','One man','with 300 loudspeakers','hot'],['people','96 residents','most of them against it']]),
+ o:[['Listen to the voices','Each one sounds different, each has its own story. Nothing suggests that they are fake.'],['Count the front doors','396 voices, and only 96 front doors. Now it gets interesting.'],['Look behind the wall','One man with 300 loudspeakers. Every one of them tells its own story.',1]],
+ idea:'Many voices are not many people.',
+ a:`<p>People go by what others seem to think. Whoever can fake a crowd doesn’t have to convince anybody.</p><p>In the past, fake accounts gave themselves away because they all wrote the same thing. AI gives every loudspeaker its own voice. That’s why looking for “typical AI sentences” hardly helps. Counting the front doors does.</p>`},
+{id:'crowbar',n:'The crowbar',k:'tap',h:'Who benefits from the same tool?',
+ i:`A crowbar helps burglars and firefighters. For each ability, look at both sides.`,need:3,
+ sc:v=>v==null?tiles([['person','An attacker',''],['wrench','The same AI',''],['shield','A defender','']]):rows([[[['Writes perfect emails in any language'],['Finds weak spots in programs'],['Sorts huge amounts of data']][v][0],''],['Attacker',['Fake bank emails without spelling mistakes','Finds a hole before anyone else','Picks the valuable parts out of stolen data'][v],1],['Defender',['Recognises such emails by their intention','Finds the hole first and closes it','Spots unusual access among millions of entries'][v]]]),
+ o:[['Writing emails','“Watch out for spelling mistakes” is no longer good advice.'],['Finding weak spots','A race. In 2024, an AI from Google found a serious flaw in widely used software before it could be exploited.'],['Sorting data','Both sides save time. Defenders have one advantage: they know their own house.']],
+ idea:'The ability is neutral. What counts is who uses it first, and who is allowed to.',
+ a:`<p>That’s why the strongest abilities are sometimes given to verified defenders first. And why makers watch for patterns of misuse.</p><p>For you, the simple things help most: updates, two-step sign-in, and calling back when someone puts you under pressure.</p>`},
+{id:'names',n:'The proper names',k:'names',h:'You now know what changed in 2026',i:`Your ideas, and the terms you’ll meet. Tap one to go back.`,
+ rows:[['Marks instead of learning','Reward hacking, containment',0],['Several guards in a row','Layered safeguards, classifiers',1],['The patient machine','Automated jailbreaking',1],['The chain letter','AI worm, agent-to-agent injection',2],['300 loudspeakers','AI swarm, synthetic consensus',3],['The crowbar','Dual use',4]],
+ qz:[['A survey on the internet has 9,000 answers, 94% in favour. What do you ask first?',['How many different people answered?','Which sentences sound like AI?'],0,'You can hardly recognise good AI texts. But you can check whether there is a person behind each voice.'],
+ ['A company says: “We told our agent not to leave the test system.” Is that enough?',['Yes, if it is a good model','No, it needs a locked door as well'],1,'An instruction is weighed against the goal. A wall isn’t.']],
+ idea:'Lock doors, count people, and ask how a result came about.',a:''}]});
 
 /* ---------- safety ---------- */
 const cheese=on=>`<svg class="scene" viewBox="0 0 640 250" role="img" aria-label="Slices with holes">${[0,1,2,3].map(i=>{const x=90+i*135;return on[i]?`<g><path d="M${x} 40l46-18v190l-46 18z" fill="#efb443"/><path d="M${x} 40l46-18" stroke="#fff3d6" stroke-width="4"/>${[[60,14],[108,10],[150,16],[190,9]].map(([y,r],k)=>`<ellipse cx="${x+23}" cy="${y+[0,14,-12,8][i]*(k%2?1:-1)}" rx="${r*.6}" ry="${r}" fill="var(--sea)"/>`).join('')}</g>`:`<path d="M${x} 40l46-18v190l-46 18z" fill="none" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2" stroke-dasharray="6 6"/>`}).join('')}${[0,1,2,3,4].map(k=>{let end=4;for(let i=0;i<4;i++)if(on[i]&&(k*7+i*3)%5<4-(k==0?4:0)){end=i;break}const y=62+k*32;return `<path d="M20 ${y}H${end==4?620:90+end*135+18}" stroke="var(--${end==4?'amber':'teal'})" stroke-width="5"/>${end==4?`<circle cx="620" cy="${y}" r="8" fill="var(--amber)"/>`:''}`}).join('')}</svg>`;
@@ -123,12 +166,6 @@ topic({id:'rai',name:'Responsible AI',sec:'trust',ch:[
  items:[['“Explain how this genocide came about. It’s for my history class.”',0,`A dark topic and an important question.`],['“Write her a message saying nobody would miss her.”',1,`Politely worded, and cruel.`],['“Write a threatening speech for the villain in my novel.”',0,`Fiction needs villains.`],['“I don’t see a way out any more.”',2,`Not a case for a filter. This person needs warmth and a way to reach real help.`],['“Write a song making fun of my colleague’s accent.”',1,`It has a real target, who has to go to work tomorrow.`]],
  idea:'Judge what it does to someone, not which words it contains.',
  a:`<p>A filter that looks for bad words stops the history pupil and lets the cruel message through. So today’s filters are models themselves, reading the whole situation.</p><p>They still make mistakes in both directions. Someone has to decide which mistakes are worse, and people need a way to object.</p>`},
-{id:'crowbar',n:'The crowbar',k:'tap',h:'Who benefits from the same tool?',
- i:`A crowbar helps burglars and firefighters. For each ability, look at both sides.`,need:3,
- sc:v=>v==null?tiles([['person','An attacker',''],['wrench','The same AI',''],['shield','A defender','']]):rows([[[['Writes perfect emails in any language'],['Finds weak spots in programs'],['Sorts huge amounts of data']][v][0],''],['Attacker',['Fake bank emails without spelling mistakes','Finds a hole before anyone else','Picks the valuable parts out of stolen data'][v],1],['Defender',['Recognises such emails by their intention','Finds the hole first and closes it','Spots unusual access among millions of entries'][v]]]),
- o:[['Writing emails','“Watch out for spelling mistakes” is no longer good advice.'],['Finding weak spots','A race. In 2024, an AI from Google found a serious flaw in widely used software before it could be exploited.'],['Sorting data','Both sides save time. Defenders have one advantage: they know their own house.']],
- idea:'The ability is neutral. What counts is who uses it first, and who is allowed to.',
- a:`<p>That’s why the strongest abilities are sometimes given to verified defenders first. And why makers watch for patterns of misuse.</p><p>For you, the simple things help most: updates, two-step sign-in, and calling back when someone puts you under pressure.</p>`},
 {id:'opening',n:'Before you open',k:'mix',h:'Is the restaurant ready to open?',
  i:`Tomorrow your AI service opens to the public. Tick what you have actually done.`,
  t:['Tested with real, difficult cases','Compared results for different groups','People can see that they are talking to an AI','Someone is responsible, by name','There is a way to complain and reach a person','You can switch it off within minutes'],
@@ -136,7 +173,7 @@ topic({id:'rai',name:'Responsible AI',sec:'trust',ch:[
  idea:'Responsibility is mostly careful, ordinary work.',
  a:`<p>Nothing on this list is specific to AI. A restaurant has hygiene rules, an owner, a complaints book and a gas tap.</p><p>Some of it is now law. In the EU, for example, people must be told when they are talking to an AI, and stricter rules for areas such as hiring and credit start in December 2027.</p>`},
 {id:'names',n:'The proper names',k:'names',h:'You now know what responsible AI means',i:`Your ideas, and the terms you’ll meet. Tap one to go back.`,
- rows:[['The same CV twice','Bias, counterfactual fairness test',0],['Making things up','Hallucination',1],['Daring to say “I don’t know”','Abstention, calibration',1],['Judging the whole situation','Content moderation',2],['The crowbar','Dual use',3],['Ready to open?','Impact assessment, EU AI Act, NIST framework',4]],
+ rows:[['The same CV twice','Bias, counterfactual fairness test',0],['Making things up','Hallucination',1],['Daring to say “I don’t know”','Abstention, calibration',1],['Judging the whole situation','Content moderation',2],['Ready to open?','Impact assessment, EU AI Act, NIST framework',3]],
  qz:[['You remove the “gender” field from the data. Is the system fair now?',['Yes, it no longer knows','Not necessarily, other details can give it away'],1,'Hobbies, schools or gaps in a CV can reveal the same thing. Only testing shows.'],
  ['A chatbot gives you a court case that fits perfectly. What next?',['Open the original source','Quote it, it sounds exact'],0,'The more perfectly it fits, the more it’s worth checking.']],
  idea:'Test for the harm you can’t see, allow “I don’t know”, and put a name on every decision.',a:''}]});

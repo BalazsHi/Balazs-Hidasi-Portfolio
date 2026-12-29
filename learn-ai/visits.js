@@ -4,7 +4,7 @@
 (() => {
   const SECTIONS = {
     intuition: 'Intuition', explained: 'Explained', simulator: 'Simulator',
-    cards: 'Study cards', quiz: 'Quiz', practice: 'AI risk lab',
+    cards: 'Study cards', quiz: 'Quiz', practice: 'AI risk lab', refs: 'References',
   };
   const counted = new Set();
   const waiting = [];

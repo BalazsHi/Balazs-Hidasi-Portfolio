@@ -68,6 +68,7 @@ rsi/ruler|self-improvement races ahead in maths, code and games, where checking 
 rsi/copies|Unusual words, minority views and odd facts go first.|Model collapse|Losing the rare things when models learn from their own output is model collapse.|collapse
 rsi/narrow|if a model can do much of AI research by itself, extra safeguards apply|Recursive self-improvement|AI that builds better AI, which builds better AI, is recursive self-improvement, or RSI. The narrow bridge is its bottleneck.|rsi
 fit/intern|You sorted by how a mistake would come to light and who would pay for it.|Human in the loop|Deciding by possible damage is risk assessment. Keeping a person who checks before it counts is called human in the loop.|hitl
+fit/rule|The same question always gets the same answer|Deterministic software|A program that always gives the same result for the same input is deterministic. A language model usually isn’t.|deterministic
 fit/check|often you can change the task until it is easy to check|Verifiability|How easily a result can be checked is its verifiability. It often predicts better than difficulty where AI pays off.|hitl
 fit/jagged|test on your own examples, especially the ones that look easy|The jagged frontier|The uneven line between what works and what doesn’t is the jagged frontier. Trusting the machine too much is automation bias.|jagged
 fit/worth|the time spent checking usually matters most|Return on investment|Adding up checks and repairs gives you the total cost. Compared with the benefit, that is the return on investment, or ROI.
@@ -99,6 +100,12 @@ traces/receipt|If you only keep the answer, you have only the receipt.|Trace|The
 traces/route|you test the route as well|Trajectory evaluation|The route is called the trajectory. Judging it, and not only the final answer, is trajectory evaluation.|evals
 traces/smoke|With AI, it keeps smiling.|Observability|Watching the numbers all the time is monitoring. Being able to find out why they moved is observability.|trace
 traces/film|train the version after that|Redaction|Before recordings are reused, names and private details are blacked out. That is redaction.|trace
+design/door|start simple, and add something only when you can see that it helps|Simplest viable architecture|Architecture is the plan of which parts a system has and how they work together. Good ones start small.|sysdesign
+design/crew|Around it stand documents, tools, ordinary software and people.|System components|Folder, key, till and old hand are retrieval, tools, code and a human in the loop. A system of such parts is a compound AI system.|sysdesign
+design/recipe|the recipe is called a workflow, and the chef is an agent|Workflow and agent|In a workflow, the program fixes the steps. In an agent, the model chooses them.|workflow
+design/cooks|teams did about 80% better on a task that could be divided|Multi-agent system|Several agents that share a task are a multi-agent system. The part that hands out the work is the orchestrator.|orchestration
+design/where|Each step brings more control and more work.|Deployment|Where a system runs is its deployment. Rules on where data may be stored are called data residency.|deployment
+design/plumber|All three have to be tried out before you need them.|Fallback|The plan B is a fallback. Working in a simpler way, instead of not at all, is graceful degradation.|fallback
 evals/spoon|the same cases and the same marking for the old version and the new one|Vibe check|Trying a few questions and liking the answers is a vibe check. The same cases with the same marking are an evaluation, or eval.|vibecheck
 evals/target|what it has to do, how we check it, and which result is good enough|Success criteria|What counts as good, written down beforehand, are the success criteria. The result you need is the threshold.|evals
 evals/flat|Which sides matter most depends on the job.|Evaluation dimensions|The sides of “good” are called dimensions: quality, safety and fairness, reliability, speed and cost.|evals
@@ -135,6 +142,11 @@ redteam/burglar|This one asks how it can be made to fail.|Red-teaming|Hiring you
 redteam/tricks|If one works, its relatives are tried as well.|Jailbreak|A trick that gets a model to break its own rules is a jailbreak.|jailbreak
 redteam/letter|nothing marks which of them has a say|Prompt injection|Orders hidden in a letter, a web page or an email are prompt injection. It is indirect when they come through something that the assistant reads.|injection
 redteam/tries|report a rate, not just “we found nothing”|Attack success rate|How often an attack works is the attack success rate. The old tricks that are tried again after each repair form the regression suite.|redteam
+threats/pupil|They did exactly what was rewarded.|Reward hacking and containment|Getting the marks without doing the work is reward hacking. The locked door is containment, or a sandbox.|sandbox
+threats/salesman|small extra models stand at the entrance and the exit|Layered safeguards|The guards are classifiers. Several in a row are called defence in depth. A machine that does the talking is an automated jailbreak.|jailbreak
+threats/chainletter|a hidden instruction can travel from one to the next|AI worm|An order that spreads from agent to agent is called an AI worm. It is prompt injection with a stamp on it.|aiworm
+threats/square|Whoever can fake a crowd doesn’t have to convince anybody.|AI swarm|Many AI personas run by one hand are a swarm. The false feeling that everyone agrees is synthetic consensus.|swarm
+threats/crowbar|the strongest abilities are sometimes given to verified defenders first|Dual use|A tool that serves the locksmith and the burglar alike is dual use.|dualuse
 safety/cheese|Nobody relies on one perfect pilot.|Defence in depth|Several imperfect layers behind each other are defence in depth. The checks before and after the answer are called classifiers.|guardrails
 safety/pharmacist|They ask back, give the safe part of the answer, or point to an emergency number.|Over-refusal|Turning away people with harmless questions is over-refusal.|refusal
 safety/rulebook|some labs train models with written principles and the reasons behind them|Alignment|Getting a model to want what we would want in unforeseen cases is alignment. The written principles are called a constitution or a model spec.|alignment
@@ -146,7 +158,6 @@ interp/dallas|The step in between existed, and the answer depended on it.|Circui
 rai/cv|swap one thing, keep the rest, compare thousands of times|Bias|Systematic unfairness in the results is bias. The swap test is called a counterfactual test.|bias
 rai/guess|they sound sure even when they aren’t|Hallucination|A confident, made-up answer is a hallucination. Knowing how sure you should be is calibration.|hallucination
 rai/words|today’s filters are models themselves, reading the whole situation|Content moderation|Deciding what may stay up is content moderation. Doing it by meaning and not by word list takes a model.|guardrails
-rai/crowbar|the strongest abilities are sometimes given to verified defenders first|Dual use|A tool that serves the locksmith and the burglar alike is dual use.|dualuse
 rai/opening|people must be told when they are talking to an AI|Impact assessment|Going through the checklist before you open is an impact assessment. In the EU, the rules are in the AI Act.|aiact
 society/atm|new work rarely appears for the same people, in the same place, at the same time|Automation and displacement|A machine taking over a task is automation. People losing their work to it is displacement.|augmentation
 society/bundle|Which one it becomes isn’t decided by the technology alone.|Exposure and augmentation|The share of a job’s tasks that AI can touch is its exposure. If the person stays and gets more done, it is augmentation.|exposure
