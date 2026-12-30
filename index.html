@@ -443,14 +443,19 @@
             flex-shrink: 0; /* Prevents the icon from squeezing on smaller screens */
         }
 
-        /* Featured app link under the page title */
+        /* Featured app links under the page title */
+        .featured-apps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+            gap: 16px;
+            grid-column: 1 / -1;
+        }
         .featured-app {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 12px 24px;
-            grid-column: 1 / -1;
             padding: 1rem 1.5rem;
             background-color: var(--light-blue);
             border: 1px solid #BEE3F8;
@@ -490,13 +495,22 @@
     </header>
 
     <div class="grid-container">
-        <a class="featured-app" href="learn-ai/">
-            <span class="featured-text">
-                <strong>Learn AI your way</strong>
-                My free interactive app: learn AI through everyday problems, explanations or simulations, then test a fictional bank’s AI agent in the risk lab.
-            </span>
-            <span class="featured-action">Open the app</span>
-        </a>
+        <div class="featured-apps">
+            <a class="featured-app" href="learn-ai-light/">
+                <span class="featured-text">
+                    <strong>Learn AI: see what happens, understand why</strong>
+                    My free interactive app, the light version: see what AI does in three everyday tasks at a fictional bank, then learn why in short topics.
+                </span>
+                <span class="featured-action">Start here</span>
+            </a>
+            <a class="featured-app" href="learn-ai/">
+                <span class="featured-text">
+                    <strong>Learn AI your way</strong>
+                    The deeper, longer version: more topics through everyday problems, explanations or simulations, and a risk lab to test a fictional bank’s AI agent.
+                </span>
+                <span class="featured-action">Go deeper</span>
+            </a>
+        </div>
         
         <div class="grid-section" style="display: contents;">
             <div class="tile photo-tile desk-span-1">
@@ -628,7 +642,8 @@
                             <a href="https://github.com/BalazsHi/AI-Projects/tree/main/BANKING%20use%20cases">AI agent prototypes for Bank use cases</a> 
                             <a href="https://github.com/BalazsHi/AI-Projects/blob/main/TRADING%20use%20cases/LLM%20Fine-tune%20projects/LLM_finetuning_experimentation_for_trading.pdf">Fine-tune open source LLM for trading</a> 
                             <a href="https://github.com/BalazsHi/AI-Projects/">GitHub</a>
-                            <a href="learn-ai/">Learn AI your way (interactive app)</a>
+                            <a href="learn-ai-light/">Learn AI: see what happens, understand why (light app)</a>
+                            <a href="learn-ai/">Learn AI your way (deeper app)</a>
                             <a href="https://huggingface.co/BalazsH">AI apps for everyday use cases - Hugging Face</a>
                         </div>
                     </li>
