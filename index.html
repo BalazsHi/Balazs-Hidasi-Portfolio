@@ -457,19 +457,23 @@
         .featured-intro {
             grid-column: 1 / -1;
             margin: 0;
-            color: var(--text-grey);
-            font-size: 0.95rem;
+            font-size: 1rem;
+        }
+        .featured-intro strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--primary-blue);
         }
         .featured-app {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 1rem 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-content: start;
+            align-items: baseline;
+            gap: 2px 10px;
+            padding: 0.65rem 1rem;
             background-color: var(--light-blue);
             border: 1px solid #BEE3F8;
-            border-radius: 12px;
+            border-radius: 10px;
             color: var(--text-dark);
             text-decoration: none;
             transition: border-color 0.2s ease;
@@ -478,27 +482,25 @@
             border-color: var(--primary-blue);
         }
         .featured-app strong {
-            display: block;
-            font-family: 'Playfair Display', serif;
-            font-size: 1.25rem;
+            font-size: 1rem;
+            line-height: 1.35;
             color: var(--primary-blue);
         }
-        .featured-app .featured-text {
-            font-size: 0.92rem;
+        .featured-app strong::after {
+            content: " \2192";
         }
         .featured-app .featured-level {
-            display: block;
-            color: var(--text-grey);
-            font-size: 0.8rem;
+            padding: 1px 9px;
+            background-color: #FFFFFF;
+            border-radius: 999px;
+            color: var(--primary-blue);
+            font-size: 0.75rem;
             font-weight: 600;
+            white-space: nowrap;
         }
-        .featured-app .featured-action {
-            padding: 8px 18px;
-            background-color: var(--primary-blue);
-            border-radius: 6px;
-            color: #FFFFFF;
-            font-size: 0.92rem;
-            font-weight: 600;
+        .featured-app .featured-text {
+            grid-column: 1 / -1;
+            font-size: 0.88rem;
         }
     </style>
 </head>
@@ -511,30 +513,21 @@
 
     <div class="grid-container">
         <div class="featured-apps">
-            <p class="featured-intro">My free interactive apps for learning AI, in three levels. The bank in the examples is fictional.</p>
+            <p class="featured-intro"><strong>Learn AI</strong> with my free interactive apps</p>
             <a class="featured-app" href="learn-ai-picture/">
-                <span class="featured-text">
-                    <span class="featured-level">1. Basics</span>
-                    <strong>Learn AI in one picture</strong>
-                    Understand the basics of AI through a single use case.
-                </span>
-                <span class="featured-action">Start here</span>
+                <strong>In one picture</strong>
+                <span class="featured-level">Basics</span>
+                <span class="featured-text">The basics through a single use case</span>
             </a>
             <a class="featured-app" href="learn-ai-light/">
-                <span class="featured-text">
-                    <span class="featured-level">2. Light</span>
-                    <strong>Learn AI: see what happens, understand why</strong>
-                    Three use cases, plus a Learn section that explains more.
-                </span>
-                <span class="featured-action">Go further</span>
+                <strong>See what happens, understand why</strong>
+                <span class="featured-level">Light</span>
+                <span class="featured-text">Three use cases, with a Learn section for more</span>
             </a>
             <a class="featured-app" href="learn-ai/">
-                <span class="featured-text">
-                    <span class="featured-level">3. In depth</span>
-                    <strong>Learn AI your way</strong>
-                    The most comprehensive: more topics, more depth and a risk lab, yet not at an advanced level.
-                </span>
-                <span class="featured-action">Go deeper</span>
+                <strong>Your way</strong>
+                <span class="featured-level">In depth</span>
+                <span class="featured-text">The most comprehensive, with a risk lab</span>
             </a>
         </div>
         
@@ -622,7 +615,7 @@
                     </li>
                     <li class="standalone-block flex-row-align" style="letter-spacing: -0.15px; padding-right: 4px;">
                         <span class="icon"><i class="fa-solid fa-laptop-code"></i></span> 
-                        <div><strong>Hands-on Prototyping:</strong> Building ML/LLM applications focused on high-ROI use cases.</div>
+                        <div><strong>Hands-on Building:</strong> Developing ML/LLM applications focused on high-ROI use cases.</div>
                     </li>
                     <li class="standalone-block flex-row-align">
                         <span class="icon"><i class="fa-solid fa-shield-halved"></i></span> 
