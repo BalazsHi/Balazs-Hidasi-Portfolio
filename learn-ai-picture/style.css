@@ -117,7 +117,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:0;transition:o
 /* the LLM is the core of the picture: stronger blue, a ring and one line that says so */
 .card.model{background:linear-gradient(160deg,#b4cdfcf5,#8fb4f8f5)}.card.model:not(.hot){box-shadow:0 0 0 2px var(--teal),0 0 0 7px #1559d31f,inset 0 1px 0 #ffffff90,var(--shade)}.core{display:flex;align-items:center;gap:7px;margin:6px 0 0;font-size:13.5px;line-height:1.3;font-weight:500;color:#123a86}.core b{flex:none;background:var(--teal);color:#fff;border-radius:7px;padding:2px 7px;font-size:13px;letter-spacing:.4px}
 /* prompt, search, tool and loop have exactly the same, opaque background, wherever they stand on the page */
-.card{background:#cbdffe;backdrop-filter:none;transform:none}.card.model{background:linear-gradient(160deg,#b4cdfc,#8fb4f8)}.card.off>*:not(.open){opacity:.75}
+.card{background:#cbdffe;backdrop-filter:none;transform:none}.chat{backdrop-filter:none}.card.model{background:linear-gradient(160deg,#b4cdfc,#8fb4f8)}.card.off>*:not(.open){opacity:.75}
 /* the small Welcome button in the chat's header, and "Start over" next to "Next" */
 .wb2{margin:-8px -8px -8px auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 10px;border:0;border-radius:22px;background:none;font-size:14.5px;font-weight:500;color:var(--teal)}.wb2 svg{width:18px;fill:currentColor}.wb2:hover,.sov:hover{background:#1559d31a}.ct{align-items:center}[hidden].wb2,[hidden].sov{display:none}
 .sov{border:0;border-radius:22px;min-height:44px;padding:4px 16px;background:none;font-weight:500;color:var(--teal);flex:none}.foot{gap:10px 14px}
