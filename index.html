@@ -446,16 +446,26 @@
         /* Featured app links under the page title */
         .featured-apps {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-            gap: 16px;
+            gap: 12px 16px;
             grid-column: 1 / -1;
+        }
+        @media (min-width: 900px) {
+            .featured-apps {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .featured-intro {
+            grid-column: 1 / -1;
+            margin: 0;
+            color: var(--text-grey);
+            font-size: 0.95rem;
         }
         .featured-app {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
+            flex-direction: column;
+            align-items: flex-start;
             justify-content: space-between;
-            gap: 12px 24px;
+            gap: 12px;
             padding: 1rem 1.5rem;
             background-color: var(--light-blue);
             border: 1px solid #BEE3F8;
@@ -474,8 +484,13 @@
             color: var(--primary-blue);
         }
         .featured-app .featured-text {
-            flex: 1 1 260px;
             font-size: 0.92rem;
+        }
+        .featured-app .featured-level {
+            display: block;
+            color: var(--text-grey);
+            font-size: 0.8rem;
+            font-weight: 600;
         }
         .featured-app .featured-action {
             padding: 8px 18px;
@@ -496,17 +511,28 @@
 
     <div class="grid-container">
         <div class="featured-apps">
-            <a class="featured-app" href="learn-ai-light/">
+            <p class="featured-intro">My free interactive apps for learning AI, in three levels. The bank in the examples is fictional.</p>
+            <a class="featured-app" href="learn-ai-picture/">
                 <span class="featured-text">
-                    <strong>Learn AI: see what happens, understand why</strong>
-                    My free interactive app, the light version: see what AI does in three everyday tasks at a fictional bank, then learn why in short topics.
+                    <span class="featured-level">1. Basics</span>
+                    <strong>Learn AI in one picture</strong>
+                    Understand the basics of AI through a single use case.
                 </span>
                 <span class="featured-action">Start here</span>
             </a>
+            <a class="featured-app" href="learn-ai-light/">
+                <span class="featured-text">
+                    <span class="featured-level">2. Light</span>
+                    <strong>Learn AI: see what happens, understand why</strong>
+                    Three use cases, plus a Learn section that explains more.
+                </span>
+                <span class="featured-action">Go further</span>
+            </a>
             <a class="featured-app" href="learn-ai/">
                 <span class="featured-text">
+                    <span class="featured-level">3. In depth</span>
                     <strong>Learn AI your way</strong>
-                    The deeper, longer version: more topics through everyday problems, explanations or simulations, and a risk lab to test a fictional bank’s AI agent.
+                    The most comprehensive: more topics, more depth and a risk lab, yet not at an advanced level.
                 </span>
                 <span class="featured-action">Go deeper</span>
             </a>
@@ -642,8 +668,9 @@
                             <a href="https://github.com/BalazsHi/AI-Projects/tree/main/BANKING%20use%20cases">AI agent prototypes for Bank use cases</a> 
                             <a href="https://github.com/BalazsHi/AI-Projects/blob/main/TRADING%20use%20cases/LLM%20Fine-tune%20projects/LLM_finetuning_experimentation_for_trading.pdf">Fine-tune open source LLM for trading</a> 
                             <a href="https://github.com/BalazsHi/AI-Projects/">GitHub</a>
-                            <a href="learn-ai-light/">Learn AI: see what happens, understand why (light app)</a>
-                            <a href="learn-ai/">Learn AI your way (deeper app)</a>
+                            <a href="learn-ai-picture/">Learn AI in one picture (basics)</a>
+                            <a href="learn-ai-light/">Learn AI: see what happens, understand why (light)</a>
+                            <a href="learn-ai/">Learn AI your way (in depth)</a>
                             <a href="https://huggingface.co/BalazsH">AI apps for everyday use cases - Hugging Face</a>
                         </div>
                     </li>
